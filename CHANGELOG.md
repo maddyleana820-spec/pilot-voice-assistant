@@ -26,7 +26,7 @@ New:
 Better:
 
 - An installed app opens before its website
-- The small language model knows 67 kinds of request (it was 32)
+- The small language model knows 81 kinds of request (it was 32)
 
 ## 1.0.0 (25 December 2026)
 

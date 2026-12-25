@@ -8310,3 +8310,268 @@ other	What can I cook with eggs and rice
 other	Go back two steps
 other	Read step three again
 other	Convert two cups to milliliters
+pause the timer	Pause the timer
+pause the timer	Hold the timer
+pause the timer	Put the timer on hold
+pause the timer	Freeze the timer for a moment
+pause the timer	Can you pause my timer
+pause the timer	Stop the timer for a second but keep it
+pause the timer	Halt the countdown for a bit
+pause the timer	I need a break from the timer, pause it
+pause the timer	Pause my countdown
+pause the timer	Timer on hold please
+pause the timer	Let the timer wait
+pause the timer	Hold the countdown
+pause the timer	Pause that timer please
+pause the timer	Keep the timer but pause it
+pause the timer	Suspend the timer
+pause the timer	Give me a timer pause
+resume the timer	Resume the timer
+resume the timer	Continue the timer
+resume the timer	Carry on with the timer
+resume the timer	Let the timer run again
+resume the timer	Unpause the timer
+resume the timer	Start the timer again where it stopped
+resume the timer	Keep the timer going now
+resume the timer	Continue my countdown
+resume the timer	Resume my countdown
+resume the timer	Go on with the timer
+resume the timer	Timer can continue now
+resume the timer	Restart the paused timer
+resume the timer	Let the countdown go on
+resume the timer	The timer can run again
+resume the timer	Unfreeze the timer
+resume the timer	Get the paused timer going
+what's on my to do list	What's on my to do list
+what's on my to do list	What do I still have to do
+what's on my to do list	Read my to do list
+what's on my to do list	Which tasks are open
+what's on my to do list	What tasks are left
+what's on my to do list	What do I need to get done
+what's on my to do list	Tell me my to dos
+what's on my to do list	Go through my to do list
+what's on my to do list	What's left on my list of tasks
+what's on my to do list	Do I have any tasks left
+what's on my to do list	My to do list please
+what's on my to do list	What are my open tasks
+what's on my to do list	Read out my tasks
+what's on my to do list	What was I supposed to do
+what's on my to do list	Anything left on my to do list
+what's on my to do list	What's still open for me to do
+what's on my to do list	List my to dos
+switch to dark mode	Switch to dark mode
+switch to dark mode	Make Windows dark
+switch to dark mode	Turn on the dark theme
+switch to dark mode	I want dark mode
+switch to dark mode	Dark mode please
+switch to dark mode	Use the dark theme
+switch to dark mode	Make everything dark
+switch to dark mode	Put the computer in dark mode
+switch to dark mode	Change Windows to dark
+switch to dark mode	Give me the dark look
+switch to dark mode	Turn dark mode on
+switch to dark mode	The windows are too white, use dark mode
+switch to dark mode	Go dark mode
+switch to dark mode	Enable the dark theme
+switch to dark mode	Set Windows to the dark look
+switch to dark mode	White backgrounds hurt my eyes, dark mode please
+switch to light mode	Switch to light mode
+switch to light mode	Make Windows light again
+switch to light mode	Turn on the light theme
+switch to light mode	I want light mode
+switch to light mode	Light mode please
+switch to light mode	Use the light theme
+switch to light mode	Turn off dark mode
+switch to light mode	Go back to light mode
+switch to light mode	Change Windows to light
+switch to light mode	Give me the light look
+switch to light mode	No more dark mode
+switch to light mode	Turn the dark theme off
+switch to light mode	I don't like dark mode, turn it off
+switch to light mode	Set Windows to the light look
+switch to light mode	Leave dark mode
+switch to light mode	End dark mode
+run a speed test	Run a speed test
+run a speed test	How fast is my internet
+run a speed test	Test my internet speed
+run a speed test	Check my connection speed
+run a speed test	Is my internet slow
+run a speed test	What's my internet speed
+run a speed test	Do a speed test
+run a speed test	How quick is the wifi
+run a speed test	My internet feels slow, test it
+run a speed test	Measure my download speed
+run a speed test	How many megabits do I get
+run a speed test	Check how fast the internet is
+run a speed test	Speed test please
+run a speed test	Test the wifi speed
+run a speed test	What speed am I getting online
+run a speed test	See if my connection is fast enough
+go to top	Scroll to the top
+go to top	Go to the top of the page
+go to top	Take me to the top
+go to top	Back to the top
+go to top	All the way up
+go to top	Go to the beginning of the page
+go to top	Jump to the top
+go to top	Scroll all the way up
+go to top	Up to the very top please
+go to top	Show me the start of the page
+go to top	Return to the top of the page
+go to top	Go back up to the top
+go to bottom	Scroll to the bottom
+go to bottom	Go to the bottom of the page
+go to bottom	Take me to the bottom
+go to bottom	Down to the bottom
+go to bottom	All the way down
+go to bottom	Go to the end of the page
+go to bottom	Jump to the bottom
+go to bottom	Scroll all the way down
+go to bottom	Down to the very end please
+go to bottom	Show me the end of the page
+go to bottom	Go to the end of the document
+go to bottom	Bring me to the bottom of this page
+new tab	Open a new tab
+new tab	New tab please
+new tab	I need another tab
+new tab	Give me a fresh tab
+new tab	Add a tab
+new tab	Open another tab
+new tab	Make a new tab
+new tab	Start a new tab
+new tab	Open up a new browser tab
+new tab	Can I get a new tab
+new tab	One more tab
+new tab	Tab, a new one please
+record screen	Record my screen
+record screen	Start recording the screen
+record screen	Make a video of my screen
+record screen	Screen recording please
+record screen	Capture a video of the screen
+record screen	Begin a screen recording
+record screen	Film my screen
+record screen	Record what's happening on my screen
+record screen	I want to record the screen
+record screen	Start a screen recording
+record screen	Take a video of what I do on screen
+record screen	Record a clip of my screen
+print page	Print this page
+print page	Print this
+print page	I need this on paper
+print page	Print the document
+print page	Send this to the printer
+print page	Can you print this out
+print page	Print out this page
+print page	Make a printout of this
+print page	Print it please
+print page	Get this printed
+print page	I want to print this
+print page	Put this page on paper
+bookmark page	Bookmark this page
+bookmark page	Save this page as a favorite
+bookmark page	Add this to my bookmarks
+bookmark page	Remember this website for later
+bookmark page	Add this site to my favorites
+bookmark page	Make a bookmark of this
+bookmark page	Bookmark this site
+bookmark page	Keep this page in my bookmarks
+bookmark page	Put this page in my favorites
+bookmark page	Mark this page as a favorite
+bookmark page	Save this website to my bookmarks
+bookmark page	I want to bookmark this
+how big is my downloads folder	How big is my downloads folder
+how big is my downloads folder	How much space do my downloads take
+how big is my downloads folder	What's the size of my downloads
+how big is my downloads folder	How many files are in my downloads
+how big is my downloads folder	How large is the downloads folder
+how big is my downloads folder	How much is in my downloads folder
+how big is my downloads folder	Size of the downloads folder please
+how big is my downloads folder	How heavy is my downloads folder
+how big is my downloads folder	How much room do my downloads use
+how big is my downloads folder	Count the files in my downloads
+how big is my downloads folder	How full is my downloads folder
+how big is my downloads folder	Total size of my downloads
+what's my name	What's my name
+what's my name	Do you know my name
+what's my name	Who am I
+what's my name	Do you remember what I'm called
+what's my name	What do you call me
+what's my name	Say my name
+what's my name	Tell me my name
+what's my name	You remember my name, right
+what's my name	What am I called
+what's my name	Do you know who I am
+what's my name	Can you say my name
+what's my name	What name did I give you
+chat	The timer on my oven is broken
+chat	Pausing sometimes helps me think
+chat	I need a break from everything
+chat	My to do list never ends
+chat	I never finish my tasks
+chat	Tasks at work pile up
+chat	I hate dark rooms
+chat	It gets dark so early now
+chat	Dark chocolate is the best
+chat	The light in this room is nice
+chat	I love light colors
+chat	Our internet was down all day yesterday
+chat	Internet in the village is terrible
+chat	Speed limits are annoying
+chat	He reached the top of the mountain
+chat	She's at the top of her class
+chat	Things hit rock bottom last year
+chat	The bottom of the pool was blue
+chat	I collect vinyl records
+chat	She broke the world record
+chat	My printer never works
+chat	Printers are the worst machines
+chat	He gave me a bookmark for my birthday
+chat	My favorite page is the first one
+chat	Do you like your name
+chat	My name is hard to pronounce
+chat	People always misspell my name
+chat	Folders on my desk are everywhere
+chat	How big is the universe
+chat	How big do elephants get
+other	Pause the pasta timer
+other	Pause the music and the timer
+other	Add ten minutes to the timer
+other	Take five minutes off the timer
+other	Move my dentist reminder to five
+other	Mark buy milk as done
+other	Add call Tom to my to do list
+other	Turn on dark mode at eight
+other	Is dark mode better for my eyes
+other	Turn on night light
+other	Turn on the light in the kitchen
+other	What's a good internet speed
+other	Who makes the fastest computer
+other	Scroll down a bit
+other	Scroll up three times
+other	Go to the second page
+other	Open the third tab
+other	Close the other tabs
+other	Record a voice message
+other	Play the recording
+other	Print ten copies
+other	Print the file budget
+other	Open my bookmarks
+other	Delete the bookmark
+other	How big is my documents folder
+other	How many files are in the folder photos
+other	Call me captain
+other	My name is Rosa
+other	Change my name to Ben
+other	What's the name of this song
+other	What does my name mean
+other	Rename the file budget
+other	Copy the file budget to documents
+other	Turn off bluetooth
+other	Turn on airplane mode
+other	Open Netflix
+other	Put my phone number in the notes
+other	I put my keys in the drawer
+other	Where are my keys
+other	Where did I park
+other	Create a folder called taxes
+other	What's the tip on fifty dollars
