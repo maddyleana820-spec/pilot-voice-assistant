@@ -76,7 +76,7 @@ Speech is not a password. Anyone near the microphone can give commands. See [SEC
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     mic([Microphone]) --> clean[Noise and echo removal]
     clean --> whisper[Whisper<br>speech to text]
     whisper --> rules{Known request?}
