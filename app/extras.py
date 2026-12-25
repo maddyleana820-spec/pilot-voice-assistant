@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 from urllib.request import Request
 
 import calm
+import clever
 import desk
 import everyday
 import handy
@@ -27,8 +28,8 @@ import youtube
 from organizer import NUMBERS, TENS, number
 from outside import urlopen
 
-ONLINE = {"currency","time_in",*wordplay.ONLINE,*kitchen.ONLINE,*handy.ONLINE}
-PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy)  # Where the other do_ functions are.
+ONLINE = {"currency","time_in",*wordplay.ONLINE,*kitchen.ONLINE,*handy.ONLINE,*clever.ONLINE}
+PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever)  # Where the other do_ functions are.
 SWITCHES = queue.Queue()  # Menu entries to turn on or off, handled by the robot.
 SHOW = queue.Queue()  # ("pet", what it should do) or ("game", which one), also for the robot.
 
@@ -420,7 +421,7 @@ def request(text):
     """(name, details) for one of these requests, or None."""
     t = re.sub(r"^(?:(?:please|can you|could you|would you|tell me)\s+)+|,? please$","",text.replace("’","'").strip().rstrip(".!?"),flags=re.I).strip()
     key = " ".join(t.lower().split())
-    found = calm.request(t,key) or youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key)
+    found = calm.request(t,key) or youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key)
     if found:
         return found
     m = re.fullmatch(r"(?:read|show|list|what are|check)(?: me)?(?: my| the| all my)? notes(?: (?:about|on) (.+))?|what did i (?:note|write down)(?: about (.+))?",key)

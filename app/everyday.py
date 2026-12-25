@@ -32,6 +32,12 @@ def _add(kind, label, due, repeat=""):
         con.execute("INSERT INTO timers(kind,label,due,repeat) VALUES (?,?,?,?)",(kind,label,due,repeat))
 
 
+def next_timer():
+    """(label, when it ends) of the timer that ends first, or None."""
+    with closing(db()) as con:
+        return con.execute("SELECT label,due FROM timers WHERE kind='timer' AND due>? ORDER BY due LIMIT 1",(time.time(),)).fetchone()
+
+
 def duration(seconds):
     seconds = max(0,round(seconds))
     if seconds >= 600:

@@ -6,6 +6,7 @@ import logging
 import math
 import os
 import re
+import sqlite3
 import threading
 import time
 from pathlib import Path
@@ -17,6 +18,7 @@ from PySide6.QtWidgets import QApplication, QLabel, QWidget, QMenu, QSystemTrayI
 from avatar import Avatar, COLORS
 from extras import SHOW, SWITCHES
 import access
+import everyday
 import prefs
 from services import SITES, SETTINGS
 
@@ -164,6 +166,12 @@ class Companion(QWidget):
         self.bubble.setTextFormat(Qt.PlainText)
         self.bubble.setWordWrap(True)
         self.bubble.setFixedWidth(300)
+        self.countdown = Bubble(None,flags | Qt.WindowTransparentForInput)
+        self.countdown.setAttribute(Qt.WA_ShowWithoutActivating)
+        self.countdown.setAttribute(Qt.WA_TranslucentBackground)
+        self.countdown.setTextFormat(Qt.PlainText)
+        self.countdown.edge = "#3f7f9a"
+        self.next_timer, self.looked = None, 0.
         self.add_switch("Show what you heard","captions",path.with_name("captions.txt"),self)
         self.add_switch("Subtitles when you talk","subtitles",path.with_name("subtitles.txt"),self)
         self.default_icon = QIcon(icon)
@@ -319,6 +327,32 @@ class Companion(QWidget):
             self.bubble.adjustSize()
         self.place_bubble()
 
+    def show_timer(self):
+        """How long the next timer still runs, below the robot."""
+        now = time.time()
+        if time.monotonic()>=self.looked:
+            self.looked = time.monotonic()+1.5
+            try:
+                self.next_timer = everyday.next_timer() if prefs.get("countdown") else None
+            except (OSError,sqlite3.Error):
+                self.next_timer = None
+        if not self.next_timer or not self.isVisible() or not 0<self.next_timer[1]-now<=6*3600:
+            if self.countdown.isVisible():
+                self.countdown.hide()
+            return
+        label, due = self.next_timer
+        left = math.ceil(due-now)
+        text = "⏱ "+(f"{left//3600}:{left//60%60:02}:{left%60:02}" if left>=3600 else f"{left//60}:{left%60:02}")+(f"  {label[:18]}" if label else "")
+        if self.countdown.text()!=text:
+            self.countdown.setStyleSheet("QLabel {color:%s; padding:5px 11px; font:%dpt 'Segoe UI';}" % (access.color("#e3ecfc"),max(10,prefs.get("subtitle"))))
+            self.countdown.setText(text)
+            self.countdown.adjustSize()
+        area = (QApplication.screenAt(self.geometry().center()) or QApplication.primaryScreen()).availableGeometry()
+        y = self.y()+self.height()+2
+        self.countdown.move(max(area.left(),min(self.x()+(self.width()-self.countdown.width())//2,area.right()-self.countdown.width())),y if y+self.countdown.height()<=area.bottom() else self.y()-self.countdown.height()-2)
+        if not self.countdown.isVisible():
+            self.countdown.show()
+
     def resize_bubble(self):
         self.bubble.setFixedWidth(round(300*max(1,prefs.get("subtitle")/11)))
 
@@ -364,6 +398,7 @@ class Companion(QWidget):
         self.look_after_cat()
         self.perform()
         self.show_caption()
+        self.show_timer()
         active = self.live.state=="speak" or self.live.level>.005 or self.moving or self.live.trick[0]
         rate = 33 if active and not prefs.get("still") else 65
         if self.timer.interval()!=rate:
@@ -550,6 +585,7 @@ class Companion(QWidget):
 
     def closeEvent(self,event):
         self.live.stop.set()
+        self.countdown.close()
         if self.settings:
             self.settings.close()
         if self.arcade:

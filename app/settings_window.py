@@ -83,6 +83,8 @@ EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left ·
             ("Cooking","Give me a recipe for pancakes · What can I cook with chicken? · Next step · Repeat that step · What are the ingredients? · Put the ingredients on my shopping list"),
             ("Move and focus","Start a 10 minute workout · Let's do a stretching break · Stop the workout · Focus for 25 minutes · How much did I focus this week?"),
             ("Handy","Make a QR code for what I copied · How far is Paris from London? · Monthly payment for a loan of 500000 at 8 percent over 5 years · How long does it take to drive 240 km at 80 km per hour? · What's SOS in Morse code? · Start a metronome at 100 beats per minute"),
+            ("Sums and planning","Solve 2x plus 5 equals 15 · What's the average of 4, 8 and 15? · Split Anna, Ben, Cara and Dan into two teams · When it's 5 PM in London, what time is it here? · Make a packing list for a beach trip"),
+            ("Looking back","Good night · How was my week?"),
             ("Just for fun","Give me a quote · Word of the day · Tell me a tongue twister · Would you rather · What should we talk about?"),
             ("Texts you use often","Copy a text, then: Save my clipboard as address · Paste my address"),
             ("Cat and games","Feed the cat · Throw the ball for the cat · Play Snake · Play minesweeper · Play connect four · Play 2048"),
@@ -694,6 +696,7 @@ class Settings(QWidget):
         page.row("Subtitles when it talks","",self.linked("Subtitles",robot.switches["subtitles"]))
         page.row("Show what it heard","",self.linked("Show what it heard",robot.switches["captions"]))
         page.row("Text size","",Combo([("Small",9),("Normal",11),("Large",14),("Very large",18)],prefs.get("subtitle"),lambda v:self.save("subtitle",v)))
+        page.row("Show running timers","A small countdown by the robot",self.switch("Show running timers",prefs.get("countdown"),lambda on:self.save("countdown",on)))
         page.group("Tricks")
         page.row("Show me","",*(button(t.title(),lambda t=t:self.live.ask(t)) for t in ("dance","jump","spin","wave")))
         return page

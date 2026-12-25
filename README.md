@@ -94,7 +94,7 @@ flowchart TB
     voice --> robot([Speakers and robot])
 ```
 
-A small model trained on about 7,900 example sentences handles common requests straight away. Everything else goes to a language model on the same computer, and its plan is checked against what you said before anything runs.
+A small model trained on about 8,300 example sentences handles common requests straight away. Everything else goes to a language model on the same computer, and its plan is checked against what you said before anything runs.
 
 ## Project layout
 

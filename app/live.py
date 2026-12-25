@@ -181,6 +181,7 @@ class Live:
         self.practice = None  # A round of reading aloud. Nothing that is said then is a request.
         self.notes = None  # Notes of a meeting. What is said then is written down, not answered.
         self.recording = None  # A file that is being written out in the background.
+        self.most, self.weak = None, False  # The fullest the battery was on this charger, and whether that was mentioned.
         self.news = handy.SAY = deque()  # Sentences to say at the next quiet moment.
         self.written = []  # Lengths of what was dictated, for "scratch that".
         self.mic_level = 0  # For the meter in the settings.
@@ -257,7 +258,13 @@ class Live:
         battery = psutil.sensors_battery()
         if not battery or battery.power_plugged:
             self.warned = False
-        elif battery.percent<=LOW and not self.warned and prefs.get("battery"):
+            self.most = max(self.most,battery.percent) if battery and self.most is not None else battery.percent if battery else None
+            if battery and battery.percent<=self.most-5 and not self.weak and prefs.get("battery"):
+                self.weak = True  # Once is enough, until another charger is tried.
+                return Due("battery","",f"You're plugged in, but the battery is still going down. It's at {battery.percent:.0f} percent. This charger may be too weak for what the computer is doing.",False)
+            return None
+        self.most, self.weak = None, False
+        if battery.percent<=LOW and not self.warned and prefs.get("battery"):
             self.warned = True
             return Due("battery","",f"Your battery is at {battery.percent:.0f} percent. Time to plug in.",False)
 

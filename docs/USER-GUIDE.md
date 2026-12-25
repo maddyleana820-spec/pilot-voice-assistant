@@ -138,6 +138,11 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 - **Texts and words.** Select text and say "Make this uppercase", "Sort these lines" or "Turn this into bullet points". Ask for spellings, meanings, rhymes, or the word of the day.
 - **Games.** Snake, Star Catcher, Pairs, Tic-tac-toe, 2048, Bricks, Four in a Row, Mines and Echo in a window. Capitals, sums, true or false, riddles, spelling bee, hangman, word chain and a quiz by voice.
 
+- **Sums and planning.** "Solve 2x plus 5 equals 15", "What's the average of 4, 8 and 15?", "Split Anna, Ben, Cara and Dan into two teams", "When it's 5 PM in London, what time is it here?" and "Make a packing list for a beach trip". The time in another city needs the internet.
+- **Looking back.** "Good night" tells you when your alarm rings and what's planned for the morning. "How was my week?" sums up water, habits, focus time, spending and screen time.
+- **Timers on the screen.** A running timer counts down beside the robot. Turn it off in Settings, Robot.
+- **Weak charger.** Pilot tells you once when the battery goes down although the laptop is plugged in.
+
 ## Control your computer
 
 - **Apps and windows.** “Minimize Discord”, “Switch to Chrome”, “Put Spotify on the left”, “Is Word open?”, “What apps are open?” or “Close Discord”.

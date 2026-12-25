@@ -13,11 +13,15 @@ New:
 - Clipboard history and screen time, both off until you turn them on
 - Changing selected text: capital letters, sorting, numbering, bullet points
 - Window layouts, keeping a window on top, tidying Downloads and finding duplicate files
+- Equations, averages, random teams, times in other cities and packing lists
+- "Good night" and "How was my week?"
+- Running timers count down beside the robot
+- A warning when the charger is too weak for the laptop
 - Switches for eye breaks, stretching and water reminders
 
 Better:
 
-- The small language model knows 64 kinds of request (it was 32)
+- The small language model knows 67 kinds of request (it was 32)
 
 ## 1.0.0 (25 December 2026)
 

@@ -189,11 +189,15 @@ def _own_words(value, said):
     elif name=="play":
         named = [details[0]]
     elif name in ("habit_add","habit_done","habit_read","habit_drop","birthday_add","birthday_read","birthday_drop","card_add","snippet_add","snippet_paste","snippet_drop",
-                  "layout_save","layout_use","layout_drop","zip","spell","meaning","recipe","cook_with","far","morse","qr","apptime"):
+                  "layout_save","layout_use","layout_drop","zip","spell","meaning","recipe","cook_with","far","morse","qr","apptime","pack","their_time"):
         named = [d for d in details if isinstance(d,str) and d and (name,d)!=("layout_save","usual")]
+    elif name=="teams":
+        named = details[0]
+    elif name=="solve":
+        return bool(re.search(r"\d",said)) and "x" in details  # An equation can't be made up.
     elif name in ("alike","spent"):
         named = [d for d in details[1:] if d]
-    elif name in ("trip","loan","saving","bmi"):
+    elif name in ("trip","loan","saving","bmi","figures"):
         numbers = {float(x) for x in re.findall(r"\d+(?:\.\d+)?",said.replace(",",""))}
         return len(numbers)>=2  # These need figures the user gave.
     elif name in ("spend","water_add"):
