@@ -144,7 +144,7 @@ def request(text):
     for pattern, name, arg in [
         (r"(?:add (?:a )?task|new task|add to my list)[: ,]+(.+)","add_task","title"),
         (r"(?:take (?:a )?note|save (?:a )?note|remember this)[: ,]+(.+)","save_note","text"),
-        (r"(?:find|search for) (?:a |my )?files? (?:named |called |containing )?(.+)","find_files","query")]:
+        (r"(?:find|search for|look for|where is) (?:a |my |the )?files? (?:named |called |containing )?(.+)","find_files","query")]:
         m=re.fullmatch(pattern,t,re.I)
         if m:
             return name,{arg:m[1]}

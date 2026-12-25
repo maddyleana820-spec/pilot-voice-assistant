@@ -19,10 +19,13 @@ New:
 - A warning when the charger is too weak for the laptop
 - "Where are my keys?", tips and bills, number systems, shapes, folder sizes, new folders, dark mode, a speed test and pictures
 - The weather, or almost anything else, every day at a set time
+- Pausing, extending and shortening timers, moving reminders, ticking off tasks by name
+- Renaming and copying files, printing, private windows, screen recording, and more websites
 - Switches for eye breaks, stretching and water reminders
 
 Better:
 
+- An installed app opens before its website
 - The small language model knows 67 kinds of request (it was 32)
 
 ## 1.0.0 (25 December 2026)

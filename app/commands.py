@@ -30,6 +30,7 @@ KEYS = {
     "volume up": "volumeup", "volume down": "volumedown", "mute": "volumemute",
     "play pause": "playpause", "next track": "nexttrack",
     "previous track": "prevtrack", "take screenshot": "win printscreen",
+    "go to top": "ctrl home", "go to bottom": "ctrl end", "bookmark page": "ctrl d", "print page": "ctrl p", "private window": "ctrl shift n", "record screen": "win alt r",
     "task manager": "ctrl shift esc", "lock computer": "win l",
 }
 MOUSE = {"click", "right click", "double click", "scroll up", "scroll down"}
@@ -41,7 +42,12 @@ QUICK = {*GLOBAL, "scroll up", "scroll down",
          "new tab", "next tab", "previous tab", "zoom in", "zoom out", "find",
          "address bar",
          *(c for c in COMMANDS if c.startswith("open "))}-pc.RISKY
-ALIASES = {"open windows settings":"open settings", "open the windows settings":"open settings", "copy that":"copy", "copy this":"copy", "copy it":"copy", "paste it":"paste", "paste that":"paste", "paste here":"paste", "save it":"save", "save this":"save", "save the file":"save", "undo that":"undo", "lock the computer":"lock computer", "lock my computer":"lock computer", "lock the pc":"lock computer", "lock my pc":"lock computer", "lock the screen":"lock computer", "lock my laptop":"lock computer", "close the tab":"close tab", "close this tab":"close tab", "take a screenshot":"take screenshot", "minimize everything":"show desktop", "minimise everything":"show desktop", "minimize all windows":"show desktop", "minimise all windows":"show desktop", "minimize all my windows":"show desktop", "hide all windows":"show desktop", "hide everything":"show desktop", "clear my screen":"show desktop", "open x":"open twitter","open tik tok":"open tik tok","open tiktok":"open tik tok",
+ALIASES = {"open windows settings":"open settings", "open the windows settings":"open settings", "copy that":"copy", "copy this":"copy", "copy it":"copy", "paste it":"paste", "paste that":"paste", "paste here":"paste", "save it":"save", "save this":"save", "save the file":"save", "undo that":"undo", "lock the computer":"lock computer", "lock my computer":"lock computer", "lock the pc":"lock computer", "lock my pc":"lock computer", "lock the screen":"lock computer", "lock my laptop":"lock computer", "close the tab":"close tab", "close this tab":"close tab", "take a screenshot":"take screenshot", "minimize everything":"show desktop", "minimise everything":"show desktop", "minimize all windows":"show desktop", "minimise all windows":"show desktop", "minimize all my windows":"show desktop", "hide all windows":"show desktop", "hide everything":"show desktop", "clear my screen":"show desktop", "scroll to the top":"go to top", "go to the top":"go to top", "go to the top of the page":"go to top", "scroll to the top of the page":"go to top", "back to the top":"go to top", "scroll all the way up":"go to top",
+           "scroll to the bottom":"go to bottom", "go to the bottom":"go to bottom", "go to the bottom of the page":"go to bottom", "go to the end":"go to bottom", "scroll to the end":"go to bottom", "scroll all the way down":"go to bottom",
+           "bookmark this page":"bookmark page", "bookmark this":"bookmark page", "add this page to my favorites":"bookmark page", "save this page as a bookmark":"bookmark page", "print this":"print page", "print this page":"print page", "print the page":"print page", "print this document":"print page",
+           "open an incognito window":"private window", "open incognito":"private window", "open a private window":"private window", "open an incognito tab":"private window", "incognito mode":"private window",
+           "record my screen":"record screen", "record the screen":"record screen", "start recording the screen":"record screen", "open recording the screen":"record screen", "start screen recording":"record screen", "open screen recording":"record screen", "stop recording the screen":"record screen", "stop screen recording":"record screen", "stop recording my screen":"record screen",
+           "reload the page":"refresh", "reload":"refresh", "reload this page":"refresh", "refresh the page":"refresh", "refresh this page":"refresh", "open a new tab":"new tab", "open new tab":"new tab", "open another tab":"new tab", "open task manager":"task manager", "open the task manager":"task manager", "show the task manager":"task manager", "open x":"open twitter","open tik tok":"open tik tok","open tiktok":"open tik tok",
            "open whats app":"open whatsapp","open git hub":"open github","open linked in":"open linkedin",
            "open wi-fi settings":"open wifi settings","open wi fi settings":"open wifi settings",
            "open onedrive":"open one drive","open google chrome": "open chrome", "open chrome browser": "open chrome",
@@ -60,6 +66,7 @@ ALIASES = {"open windows settings":"open settings", "open the windows settings":
 MOVE = r"move (left|right|up|down) ([1-9][0-9]{0,3})"
 
 SHORTCUTS = {}
+WEB_ONLY = {"youtube","gmail"}  # Pilot does more with these in the browser.
 PREFERRED = ("gemma4:12b","qwen3.5:9b","qwen2.5:7b")  # Best first. The first one that is installed and fits is used.
 ROOM = 11500  # Megabytes of graphics memory Gemma needs next to the listening model and the desktop.
 
@@ -129,7 +136,7 @@ def load_shortcuts():
         folder = Path(os.environ[variable]) / "Microsoft/Windows/Start Menu/Programs"
         for path in folder.rglob("*.lnk"):
             cmd = "open " + path.stem.lower()
-            if cmd not in COMMANDS and cmd not in ALIASES:
+            if cmd not in ALIASES and (cmd not in COMMANDS or cmd[5:] in SITES and cmd[5:] not in WEB_ONLY):  # An installed app is nicer than its website.
                 SHORTCUTS[cmd] = path
 
 def direct(text):
@@ -166,7 +173,7 @@ CLASSIFY = (" First set kind. chat: conversation, advice, jokes, maths, explanat
             "When the user says it, there, he or she, topic is what your last answer named, such as the city and not its country. "
             "Only a command may have actions. Never approximate an unsupported request with clicks, key presses or by opening something nearby. "
             "Questions about this computer itself, such as its battery, memory, speed, storage, specs, clipboard, games or what is running, are a command. "
-            "Examples: could you check how my laptop is doing on memory is a command, computer usage. I want to shut this computer down is a command, shut down computer. Turn on dark mode is unsupported. Print this is unsupported. Who is the prime minister of Japan is a fact, topic Prime Minister of Japan. How many people live there, after talking about Canberra, is a fact, topic Canberra. "
+            "Examples: could you check how my laptop is doing on memory is a command, computer usage. I want to shut this computer down is a command, shut down computer. Water my plants is unsupported. Print this is a command, print page. Who is the prime minister of Japan is a fact, topic Prime Minister of Japan. How many people live there, after talking about Canberra, is a fact, topic Canberra. "
             "Is there anything running that I could close is a command, list open apps. Open YouTube is a command. Turn it up is a command. How do I boil an egg is chat.")
 
 
@@ -263,12 +270,12 @@ def execute(cmd, gui):
         return pc.run(cmd)
     if cmd.startswith("open "):
         name = cmd[5:]
-        if name in SITES or name in SETTINGS:
+        if cmd in SHORTCUTS:
+            os.startfile(str(SHORTCUTS[cmd]))
+        elif name in SITES or name in SETTINGS:
             os.startfile(APPS[name])
         elif name in PROGRAMS:
             launch_program(name)
-        elif cmd in SHORTCUTS:
-            os.startfile(str(SHORTCUTS[cmd]))
         elif name in FOLDERS:
             os.startfile(str(known_folder(name)))
         elif name in ("browser", "settings"):

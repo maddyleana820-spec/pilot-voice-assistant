@@ -617,7 +617,7 @@ _WORDS = {"volume up":"loud|louder|volume|sound|turn.* up","volume down":"quiet|
           "scroll up":"scroll|page","scroll down":"scroll|page","new tab":"tab","close tab":"tab","next tab":"tab","previous tab":"tab","reopen tab":"tab",
           "switch windows":"switch|window|windows|app|apps","show desktop":"desktop","maximize window":"maximi[sz]e|full ?screen|bigger","minimize window":"minimi[sz]e|hide",
           "close window":"(?:close|shut|quit|exit)","snap left":"left","snap right":"right","zoom in":"zoom|bigger|larger","zoom out":"zoom|smaller",
-          "refresh":"refresh|reload","go back":"back|previous","go forward":"forward","address bar":"address|url","find":"find|search",
+          "refresh":"refresh|reload","go back":"back|previous","go forward":"forward","go to top":"top|start|beginning","go to bottom":"bottom|end","bookmark page":"bookmark|favou?rites?","print page":"print","private window":"private|incognito","record screen":"record|recording","address bar":"address|url","find":"find|search",
           "copy":"copy","paste":"paste","undo":"undo","redo":"redo","select all":"select|everything","save":"save","press enter":"enter","press escape":"escape",
           "press tab":"press tab|tab key","backspace":"backspace","take screenshot":"screenshot|screen shot|(?:picture|photo|image|snap|shot|capture|grab)\\b.*\\b(?:screen|this)","task manager":"task manager","lock computer":"lock|secure",
           "click":"click","right click":"right.click","double click":"double.click","open browser":"browser|internet|web|edge","open file explorer":"explorer|files",

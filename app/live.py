@@ -58,7 +58,7 @@ ROOT = Path(__file__).resolve().parent
 HINT = "Hey Pilot. Okay, Pilot. An error message, a song, the volume, a reminder."
 DONE = {"close window":"Closed it","close tab":"Closed the tab","new tab":"Here's a new tab","volume up":"Louder","volume down":"Quieter","take screenshot":"Screenshot saved",
         "play pause":"Okay","next track":"Next one","previous track":"Going back","copy":"Copied","paste":"Pasted","save":"Saved","undo":"Undone","mute":"Okay",
-        "show desktop":"Here's your desktop","lock computer":"Locking up","reopen tab":"It's back","refresh":"Refreshed"}
+        "show desktop":"Here's your desktop","lock computer":"Locking up","reopen tab":"It's back","refresh":"Refreshed","go to top":"Here's the top","go to bottom":"Here's the end","bookmark page":"Choose where to keep it","print page":"Here's the print window","private window":"Here's a private window","record screen":"Okay"}
 SILENCE = re.compile(r"\b(?:stop|okay|ok|thanks|thank you|dismiss|cancel|off|quiet|enough|got it|i'm up|i'm awake)\b",re.I)
 
 

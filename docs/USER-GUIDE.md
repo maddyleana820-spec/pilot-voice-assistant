@@ -143,6 +143,9 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 - **Around the house.** "I put my keys in the drawer", later "Where are my keys?" Also "I parked on level 3". This stays on your computer.
 - **Quick answers.** "What's the tip on 48 dollars?", "Split 90 euros between 4 people with 10 percent tip", "What's 255 in binary?", "What's the volume of a box 2 by 3 by 4?"
 - **Folders and Windows.** "How big is my downloads folder?", "Create a folder called holiday", "Make a text file called ideas", "Switch to dark mode", "Show me pictures of a red panda" and "Run a speed test". The test downloads a few megabytes from Cloudflare.
+- **Changing plans.** "Add 5 minutes to the timer", "Pause the timer", "Move my dentist reminder to 5 PM", "What's on my to do list?" and "Mark buy milk as done".
+- **Files and pages.** "Rename the file ideas to plans", "Copy the file ideas to documents", "Open a new tab", "Scroll to the top", "Print this page", "Record my screen". For Bluetooth, Wi-Fi and airplane mode Pilot opens the right Windows switch.
+- **Installed apps first.** "Open Netflix" starts the app if you have it, otherwise the website.
 - **Every day.** "Every day at 7 am tell me the weather" now works too, and "Start my morning routine" reads your briefing.
 - **Timers on the screen.** A running timer counts down beside the robot. Turn it off in Settings, Robot.
 - **Weak charger.** Pilot tells you once when the battery goes down although the laptop is plugged in.

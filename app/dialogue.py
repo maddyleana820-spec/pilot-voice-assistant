@@ -339,7 +339,7 @@ class Dialogue:
     def _sleeping(self, said):
         """Going quiet or to sleep."""
         key = said.key
-        if key in ("go to sleep", "stop listening"):
+        if key in ("go to sleep", "stop listening", "mute the microphone", "turn off the microphone", "mute my microphone", "mute yourself"):
             self.sleep()
             return "mute", ""
         if key == "goodbye":
@@ -688,6 +688,8 @@ class Dialogue:
             if cmd.startswith("open "):
                 self.opened = cmd[5:]
             return self.offer([cmd],spoken=True)
+        if key.startswith("press ") and (learning.resolve(text) or ("",))[0]=="keys":
+            return self.run_taught([text])
         control = pc.request(text)
         if control:
             return "pc",control

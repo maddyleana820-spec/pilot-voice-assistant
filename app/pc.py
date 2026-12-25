@@ -97,8 +97,9 @@ def request(text):
     if m:
         return "brightness",m[1]
     m = re.fullmatch(r"(?:turn |make |put )?(?:the |my )?(?:screen )?(?:brightness )?(up|down|brighter|dimmer|darker)(?: the brightness)?|(?:turn (up|down) the brightness)|(?:make (?:the |my )?screen (brighter|dimmer|darker))|(dim) (?:the |my )?screen",key)
+    m = m or re.fullmatch(r"(increase|raise|lower|decrease|reduce) (?:the |my )?(?:screen )?brightness",key)
     if m and re.search("bright|dim|dark",key):
-        return "brightness","+" if re.search("up|brighter",key) else "-"
+        return "brightness","+" if re.search("up|brighter|increase|raise",key) else "-"
     m = re.fullmatch(r"play (.{2,60}?)(?: on steam)?",key)
     if m and "open "+m[1] in _games():
         return "app","open "+m[1]

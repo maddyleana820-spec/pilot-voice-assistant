@@ -131,6 +131,11 @@ def cancel_schedule(kind: str, label: str = "", everything: bool = False) -> str
     """Cancel a timer, alarm or repeating reminder."""
     rows = _rows(kind,label)+(_rows("confirmed",label) if kind=="action" else [])
     kind = "plan" if kind=="action" else kind
+    if kind=="timer" and not label:  # Paused ones are gone as well.
+        import planner
+        with closing(planner._db()) as con:
+            if con.execute("DELETE FROM paused").rowcount and not rows:
+                return "Cancelled the timer."
     if not rows:
         return f"I couldn't find that {kind}."
     if len(rows)>1 and not everything:
@@ -388,7 +393,7 @@ def _label(text):
 
 def _timer(t):
     m = re.fullmatch(r"(?:set|start|create|make|give me|begin)?(?: me)? ?(.*?)\btimer\b(.*)",t,re.I)
-    if not m or re.match(r"(?:what|how|why|is|does|do|where|when)\b",t,re.I):
+    if not m or re.match(r"(?:what|how|why|is|does|do|where|when|add|put|extend|shorten|take|remove|pause|resume|continue|hold)\b",t,re.I):
         return None
     seconds, rest = take_duration(m[1]+" | "+m[2])
     if seconds:
