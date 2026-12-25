@@ -5,6 +5,7 @@ import logging
 import re
 import time
 
+import agenda
 import everyday
 import learning
 import tracker
@@ -46,7 +47,11 @@ def today(online=True, now=None):
     with closing(everyday.db()) as con:
         tasks = con.execute("SELECT title,due FROM tasks WHERE done=0 ORDER BY due IS NULL,due,id").fetchall()
         later = con.execute("SELECT kind,label,due FROM timers WHERE due BETWEEN ? AND ? AND kind!='timer' ORDER BY due",(now.timestamp(),end)).fetchall()
-    planned = [(due,title) for title,due in tasks if due and due<=end]+[(due,label or kind) for kind,label,due in later]
+    events = agenda.day_events(now.date())
+    whole = [title for _,title,_,whole in events if whole]
+    if whole:
+        said.append(f"On your calendar: {', '.join(whole[:3])}.")
+    planned = [(start,title) for _,title,start,whole in events if not whole and start>=now.timestamp()]+[(due,title) for title,due in tasks if due and due<=end]+[(due,label or kind) for kind,label,due in later]
     if planned:
         said.append("Today: "+", ".join(f"{title} at {time.strftime('%H:%M',time.localtime(due))}" for due,title in sorted(planned)[:5])+".")
     loose = [title for title,due in tasks if not due]
@@ -55,7 +60,7 @@ def today(online=True, now=None):
     birthday = tracker.birthday_note(now.date())
     if birthday:
         said.append(birthday)
-    if not planned and not loose and not birthday:
+    if not planned and not loose and not birthday and not whole:
         said.append("Nothing is planned.")
     try:
         import psutil

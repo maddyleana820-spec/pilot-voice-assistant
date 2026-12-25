@@ -523,5 +523,6 @@ def backup():
 
 def export():
     """Everything here as readable text, for the user's own backup."""
-    with closing(_db()) as con:
-        return json.dumps({"saved":datetime.now().isoformat(timespec="minutes"),**{{"kept":"habits"}.get(name,name):con.execute(f"SELECT * FROM {name}").fetchall() for name in ("counted","kept","spent","birthdays","cards","snippets","places")}},ensure_ascii=False,indent=1)
+    import agenda
+    with closing(agenda._db()), closing(_db()) as con:
+        return json.dumps({"saved":datetime.now().isoformat(timespec="minutes"),**{{"kept":"habits"}.get(name,name):con.execute(f"SELECT * FROM {name}").fetchall() for name in ("counted","kept","spent","birthdays","cards","snippets","places","events","links")}},ensure_ascii=False,indent=1)

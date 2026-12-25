@@ -144,6 +144,11 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 - **Quick answers.** "What's the tip on 48 dollars?", "Split 90 euros between 4 people with 10 percent tip", "What's 255 in binary?", "What's the volume of a box 2 by 3 by 4?"
 - **Folders and Windows.** "How big is my downloads folder?", "Create a folder called holiday", "Make a text file called ideas", "Switch to dark mode", "Show me pictures of a red panda" and "Run a speed test". The test downloads a few megabytes from Cloudflare.
 - **Pressing things by name.** "Click on sign in", "Press the save button", "What can I click?" in the window in front. Anything that pays, sends, deletes or agrees asks first.
+- **A calendar of your own.** "Add an event tomorrow at 3 called dentist", "What's on my calendar this week?", "How many days until my exam?" Pilot speaks up 15 minutes before, and the briefing and "Good night" mention what's on.
+- **Sleep, mood and weight.** "I slept 7 hours", "Log my mood as good", "How was my mood this week?" It all stays on your computer.
+- **One app's sound.** "Mute Chrome", "Turn down Spotify", "Set Chrome volume to 50".
+- **Out and about.** "Directions to the airport", "Find a pharmacy nearby", "What's the bitcoin price?", "Tech news".
+- **Saved links.** Copy an address and say "Save this link as recipes", later "Open my recipes link".
 - **Changing plans.** "Add 5 minutes to the timer", "Pause the timer", "Move my dentist reminder to 5 PM", "What's on my to do list?" and "Mark buy milk as done".
 - **Reminders that wait for an app.** "When I open Chrome, remind me to check my mail."
 - **Quiet time.** "Be quiet for an hour" stops ideas, news and mail. Timers, alarms, reminders and battery warnings still come through.

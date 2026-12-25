@@ -86,8 +86,12 @@ EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left ·
             ("Sums and planning","Solve 2x plus 5 equals 15 · What's the average of 4, 8 and 15? · Split Anna, Ben, Cara and Dan into two teams · When it's 5 PM in London, what time is it here? · Make a packing list for a beach trip"),
             ("Around the house","I put my keys in the drawer · Where are my keys? · Split 90 euros between 4 people with 10 percent tip · What's the tip on 48 dollars? · What's 255 in binary? · What's the area of a circle with radius 5?"),
             ("Pressing things","Click on sign in · Press the save button · Click the second link · Tick the remember me box · What can I click?"),
+            ("Calendar","Add an event tomorrow at 3 called dentist · What's on my calendar this week? · When is my next event? · My exam is on March 5 · How many days until my exam? · Cancel the dentist appointment"),
+            ("How you are","I slept 7 hours · Log my mood as good · How was my mood this week? · I weigh 70 kilos"),
+            ("Out and about","Directions to the airport · Find a pharmacy nearby · What's the bitcoin price? · Tech news · Save this link as recipes · Open my recipes link"),
+            ("One app's sound","Mute Chrome · Turn down Spotify · Set Chrome volume to 50"),
             ("Changing plans","Add 5 minutes to the timer · Pause the timer · Resume the timer · Move my dentist reminder to 5 PM · What's on my to do list? · Mark buy milk as done · When I open Chrome, remind me to check my mail · Be quiet for an hour"),
-            ("Folders and Windows","How big is my downloads folder? · Rename the file ideas to plans · Delete the file ideas · Turn on Bluetooth · Print this page · Scroll to the top · Record my screen · Create a folder called holiday · Make a text file called ideas · Switch to dark mode · Run a speed test · Show me pictures of a red panda"),
+            ("Folders and Windows","How big is my downloads folder? · Rename the file ideas to plans · Delete the file ideas · Turn on Bluetooth · Print this page · Scroll to the top · Record my screen · Close everything except Chrome · Create a new Word document · Press enter twice · Move this window to the other screen · Create a folder called holiday · Make a text file called ideas · Switch to dark mode · Run a speed test · Show me pictures of a red panda"),
             ("Looking back","Good night · How was my week?"),
             ("Just for fun","Give me a quote · Word of the day · Tell me a tongue twister · Would you rather · What should we talk about?"),
             ("Texts you use often","Copy a text, then: Save my clipboard as address · Paste my address"),
@@ -857,6 +861,7 @@ class Settings(QWidget):
 
     def page_tracker(self):
         from datetime import date
+        import agenda
         import desk
         import handy
         import tidy
@@ -866,6 +871,16 @@ class Settings(QWidget):
         had, goal = tracker.water(), prefs.get("water")
         page.row("Today",f"{had:g} of {goal} glasses",button("One more",lambda:(tracker.do_water_add(1),self.rebuild(["Tracker"]))))
         page.row("Goal for a day","",Combo([(f"{n} glasses",n) for n in range(4,17)],goal,lambda n:(self.save("water",n),self.rebuild(["Tracker"]))))
+        page.group("Calendar")
+        coming = agenda.between(time.time()-3600,time.time()+86400*400)[:20]
+        for i,title,start,whole in coming:
+            day = date.fromtimestamp(start)
+            page.row(title,f"{day:%A, %B} {day.day}"+("" if whole else time.strftime(", %H:%M",time.localtime(start))),button("Remove",lambda i=i:self.erase("tracker","DELETE FROM events WHERE id=?",i)))
+        if not coming:
+            page.row("Nothing here","Try “Add an event tomorrow at 3 called dentist”. Pilot tells you 15 minutes before.")
+        page.group("Sleep, mood and weight")
+        for name, said, example in (("Sleep",agenda.do_sleep_read(),"I slept 7 hours"),("Mood",agenda.do_mood_read(),"Log my mood as good"),("Weight",agenda.do_weight_read(),"I weigh 70 kilos")):
+            page.row(name,f"Try “{example}”" if said.startswith("Nothing yet") else said)
         page.group("Habits")
         for name in tracker.habits():
             days = tracker.streak(name)
@@ -902,6 +917,11 @@ class Settings(QWidget):
             page.row(name[0].upper()+name[1:],text[:80]+("…" if len(text)>80 else ""),button("Remove",lambda n=name:self.erase("tracker","DELETE FROM snippets WHERE name=?",n)))
         if not tracker.snippets():
             page.row("Nothing here","Copy a text, then say “Save my clipboard as address”")
+        page.group("Saved links")
+        for name, address in agenda.links():
+            page.row(name,address[:80],button("Open",lambda n=name:agenda.do_link_open(n)),button("Remove",lambda n=name:self.erase("tracker","DELETE FROM links WHERE name=?",n)))
+        if not agenda.links():
+            page.row("Nothing here","Copy an address, then say “Save this link as recipes”")
         page.group("Window layouts")
         for name in tidy.layouts():
             page.row(name[0].upper()+name[1:],"",button("Use",lambda n=name:self.live.ask(f"Use my {n} layout")),button("Remove",lambda n=name:(tidy.do_layout_drop(n),self.rebuild(["Tracker"]))))

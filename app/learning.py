@@ -152,6 +152,9 @@ def split_steps(text):
     text = text.strip().rstrip(".!?")
     if resolve(text):
         return [text], None
+    both = re.fullmatch(r"(open|close|launch|start) (.{2,40}?),? and (?!then\b|open\b|close\b)(.{2,40})",text,re.I)  # "Open Word and Excel."
+    if both and all(resolve(f"{both[1]} {name}") for name in both.groups()[1:]) and not resolve(both[3]):
+        return [f"{both[1]} {name}" for name in both.groups()[1:]], None
     steps, _unknown = [], None
     pieces = [p for p in re.split(r"\s*(?:,\s*(?:and\s+)?(?:then\s+)?|\s+and\s+then\s+|\s+and\s+|\s+then\s+|\.\s+)",text) if p and p.strip()]
     while pieces:
@@ -189,7 +192,7 @@ def _own_words(value, said):
     elif name=="play":
         named = [details[0]]
     elif name in ("habit_add","habit_done","habit_read","habit_drop","birthday_add","birthday_read","birthday_drop","card_add","snippet_add","snippet_paste","snippet_drop",
-                  "layout_save","layout_use","layout_drop","zip","spell","meaning","recipe","cook_with","far","morse","qr","apptime","pack","their_time"):
+                  "layout_save","layout_use","layout_drop","zip","spell","meaning","recipe","cook_with","far","morse","qr","apptime","pack","their_time","event_add","event_drop","event_move","event_until","link_open","app_volume","map","close_all","rename","copy_file","press_name"):
         named = [d for d in details if isinstance(d,str) and d and (name,d)!=("layout_save","usual")]
     elif name=="teams":
         named = details[0]

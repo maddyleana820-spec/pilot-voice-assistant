@@ -657,6 +657,11 @@ class Dialogue:
             self.private_request = ("extra",("recycle",(str(path),)))
             self.confirm_by = time.monotonic()+12
             return "say",f"Should I move {path.name} from {path.parent.name} to the recycle bin?"
+        if extra and extra[0]=="close_all":
+            self.pending = ["close all windows"]
+            self.private_request = ("extra",("close_all",(*extra[1],True)))
+            self.confirm_by = time.monotonic()+12
+            return "say",f"That closes every window{' except '+extra[1][0] if extra[1][0] else ''}. Should I go ahead?"
         if extra and extra[0]=="press_name" and press.CAREFUL.search(extra[1][0]):
             self.pending = ["press a button"]
             self.private_request = ("extra",("press_name",(*extra[1],True)))

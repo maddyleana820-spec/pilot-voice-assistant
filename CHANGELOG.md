@@ -1,5 +1,15 @@
 # Changelog
 
+## Coming next
+
+- A calendar on your own computer, with a spoken note 15 minutes before each event
+- A log of sleep, mood and weight
+- The volume of a single app, such as "mute Chrome"
+- Directions, places nearby, coin prices and news about a topic
+- Saved links, new Office documents, keys pressed several times
+- Wind, UV and weather for the weekend or the whole week
+- "Close everything except Chrome", always after a question
+
 ## 1.1.0 (26 December 2026)
 
 New:

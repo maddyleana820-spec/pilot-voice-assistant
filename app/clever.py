@@ -9,6 +9,7 @@ import re
 import statistics
 import time
 
+import agenda
 import briefing
 import everyday
 from organizer import NUMBERS, TENS, number
@@ -152,6 +153,9 @@ def do_night(now=None):
     said.append(f"Your alarm is set for {time.strftime('%H:%M',time.localtime(alarm[0]))}." if alarm else "You have no alarm set.")
     if planned:
         said.append(f"{'Tomorrow' if morning>now else 'Today'}: "+", ".join(f"{label} at {time.strftime('%H:%M',time.localtime(due))}" for label,due in planned)+".")
+    events = agenda.day_events(morning.date())
+    if events:
+        said.append(f"On your calendar: {agenda.listed(events[:4])}.")
     birthday = tracker.birthday_note(morning.date())
     if "is today" in birthday:
         said.append(birthday.replace("is today","is then"))

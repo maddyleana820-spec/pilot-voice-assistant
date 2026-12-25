@@ -42,6 +42,7 @@ import fixes
 import learning
 import mind
 import papers
+import agenda
 import pc
 import planner
 import practice
@@ -293,6 +294,9 @@ class Live:
             return None
         if item or self.dialogue.dictation() or self.notes:
             return item
+        event = agenda.soon()
+        if event:
+            return Due("missed","",event,False)
         hushed = planner.hushed()
         if self.news and not hushed:
             return Due("missed","",self.news.popleft(),False)

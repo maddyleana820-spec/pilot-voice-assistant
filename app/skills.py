@@ -289,5 +289,8 @@ def news_request(text):
     key = re.sub(r"^(?:please |can you |could you )+","",text.lower().replace("’","'").strip(" .!?"))
     if re.fullmatch(r"(?:what's|what is|whats|tell me|read me|read|give me|any)?\s*(?:in |on )?(?:the |today's |todays )?(?:latest |top )?(?:news|headlines)(?: today)?|what's happening (?:today|in the world)",key):
         return ""
+    m = re.fullmatch(r"(?:(?:what's|what are|tell me|read me|give me|show me|any|check) )?(?:the )?(?:latest |newest |today's )?(sports?|tech|technology|business|science|health|entertainment|gaming|world|football|cricket|basketball|tennis|film|movie|music|ai|space|climate) (?:news|headlines|scores|results)",key)
+    if m:
+        return m[1]+(" results" if key.endswith(("scores","results")) else "")
     m = re.fullmatch(r"(?!i ).*?\b(?:news|headlines) (?:about|on|from|for) (?:the )?(.{2,80})|what's (?:new|happening) (?:with|in) (.{2,80})",key)
     return (m[1] or m[2]) if m else None
