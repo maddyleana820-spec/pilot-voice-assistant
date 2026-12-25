@@ -7,6 +7,7 @@ from commands import direct, named, plan, routine
 from streaming import Reply
 from extensions import aliases
 import access
+import around
 import background
 import briefing
 import extras
@@ -21,6 +22,7 @@ import planner
 import prefs
 import press
 import recall
+import reflex
 import scribe
 import skills
 import talents
@@ -112,6 +114,10 @@ MY_VOICE = {"learn":r"(?:please )?(?:learn|remember|memori[sz]e|recogni[sz]e|sav
             "mine":r"(?:please )?(?:only |just )(?:listen|respond|react|answer|pay attention) to (?:me|my voice)(?: only)?|(?:please )?(?:listen|respond|answer) (?:only|just) to (?:me|my voice)|(?:please )?(?:ignore|don't listen to) (?:everyone|everybody|anyone|the) (?:else|others?|other (?:people|voices))|ignore other (?:people|voices)",
             "everyone":r"(?:please )?(?:listen|respond|answer) to (?:everyone|everybody|anyone|all of us|other people)(?: again| too)?",
             "forget":r"(?:please )?(?:forget|delete|erase|remove) (?:the recording of )?my voice(?: (?:sample|recording))?"}
+
+
+# "Check the weather for me": the last two words mean nothing.
+FOR_ME = re.compile(r"^(\s*(?:please |(?:can|could|would|will) you (?:please )?)*(?:open|launch|start|close|cancel|delete|stop|check|turn|show|play|find|look|get|take|lock|mute|pause|set|clear|remove|kill|search|put|end|shut|read)\b.{3,}?),? for me(?=(?: please| now)?[ .!?]*$)",re.I)
 
 
 class Said:
@@ -324,6 +330,7 @@ class Dialogue:
         # "Pilot, close Spotify" can sound like "Pilot closed Spotify".
         text = re.sub(r"^(?:thanks|thank you)[,.!]+ (?=\w)","",text,flags=re.I)
         text = re.sub(r"\b(?:yt|you tube)\b","YouTube",text,flags=re.I)
+        text = FOR_ME.sub(r"\1",text)
         text = re.sub(r"^\s*(close|open|mute|pause|minimize|maximize|lock|skip|start|turn)e?d (?=\w)(?!out\b|into\b)",lambda m:m[1]+" ",text,flags=re.I)
         return Said(text)
 
@@ -335,8 +342,36 @@ class Dialogue:
         for stage in self.STAGES:
             found = stage(self,said)
             if found:
-                return found
+                return self._better(said,found)
         return "ask", said.text
+
+    def _better(self, said, found):
+        """A guess such as closing an app called "clock" gives way when the small model knows what was meant."""
+        kind, what = found
+        limit = .8
+        if kind=="close":
+            unsure = what and not windows.match(what,windows.windows())[0]
+        elif kind=="pc":
+            unsure = what[0]=="window" and len(what)>2 and what[2] and not windows.match(what[2],windows.windows())[0]
+        elif kind=="say":
+            unsure = what.startswith("I don't know how to")
+        elif kind=="extra":
+            unsure = what[0]=="app_volume" and what[1][0] not in around.LOUD or what[0]=="list_read" and not extras.items(what[1][0])
+            if what[0]=="play":
+                unsure, limit = True, .95
+        elif kind=="screen":
+            unsure, limit = True, .9
+        elif kind=="tool":
+            unsure = what[0]=="find_files"
+        else:
+            unsure = False
+        if not unsure:
+            return found
+        name, chance = reflex.guess(said.text)
+        if name in ("chat","other") or chance<limit or name==said.key:
+            return found
+        self.teaching = None
+        return next(filter(None,(stage(self,Said(name)) for stage in self.STAGES)),found)
 
     def _sleeping(self, said):
         """Going quiet or to sleep."""

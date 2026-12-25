@@ -16,7 +16,7 @@ from organizer import number
 ONLINE = {"price","sky"}
 COINS = {"bitcoin":"BTC","ethereum":"ETH","ether":"ETH","dogecoin":"DOGE","solana":"SOL","litecoin":"LTC","cardano":"ADA","ripple":"XRP"}
 MONEY = {"dollars":"USD","euros":"EUR","pounds":"GBP","rupees":"INR"}
-_LOUD = {*windows._PROGRAMS,"spotify","discord","steam","vlc","zoom","teams","youtube","brave","opera","itunes","roblox","minecraft","obs"}
+LOUD = {*windows._PROGRAMS,"spotify","discord","steam","vlc","zoom","teams","youtube","brave","opera","itunes","roblox","minecraft","obs"}
 _TIMES = {"once":1,"twice":2,"thrice":3}
 
 
@@ -164,7 +164,7 @@ def do_sky(what):
 # Requests ------------------------------------------------------------------------------
 
 _KEYS = {"enter":"enter","return":"enter","tab":"tab","escape":"esc","backspace":"backspace","delete":"delete","space":"space","up":"up","down":"down","left":"left","right":"right","page down":"pagedown","page up":"pageup"}
-_NOT_APPS = re.compile(r"\b(?:it|that|this|all|everything|sound|volume|speakers?|music|mic|microphone|me|yourself|myself|computer|pc|laptop|lights?|heat|heating|tv|video|notifications?|alarms?|timers?|you|brightness|page|screen|call)\b")
+_NOT_APPS = re.compile(r"\b(?:system|desktop|output|audio|noise|whole|speaker|for|it|that|this|all|everything|sound|volume|speakers?|music|mic|microphone|me|yourself|myself|computer|pc|laptop|lights?|heat|heating|tv|video|notifications?|alarms?|timers?|you|brightness|page|screen|call)\b")
 
 
 def _times(words):
@@ -185,10 +185,10 @@ def request(t, key):
     if m and not _NOT_APPS.search(m["app"]):
         return "app_volume",(m["app"],"on" if m["how"]=="unmute" else "off")
     m = re.fullmatch(r"(?:set|put|turn) "+app+r"(?:'s)?(?: volume)? to (?P<level>\d{1,3})(?: ?%| percent)?",key) or re.fullmatch(r"(?:set|put) the volume (?:of|for|in) "+app+r" to (?P<level>\d{1,3})(?: ?%| percent)?",key)
-    if m and not _NOT_APPS.search(m["app"]) and int(m["level"])<=100 and ("volume" in key or m["app"] in _LOUD):
+    if m and not _NOT_APPS.search(m["app"]) and int(m["level"])<=100 and ("volume" in key or m["app"] in LOUD):
         return "app_volume",(m["app"],int(m["level"]))
     m = re.fullmatch(r"turn (?P<how>up|down) "+app+r"(?P<only> only)?",key) or re.fullmatch(r"turn "+app+r" (?P<how>up|down)(?P<only> only)?",key) or re.fullmatch(r"make "+app+r" (?P<how>louder|quieter)(?P<only> only)?",key)
-    if m and not _NOT_APPS.search(m["app"]) and (m["only"] or m["app"] in _LOUD):
+    if m and not _NOT_APPS.search(m["app"]) and (m["only"] or m["app"] in LOUD):
         return "app_volume",(m["app"],{"louder":"up","quieter":"down"}.get(m["how"],m["how"]))
     m = re.fullmatch(r"(?:close|quit|exit) (?:all|everything|all (?:the |my )?(?:open )?(?:windows|apps|programs)|all of them)(?: (?:except|but)(?: for)? (?:the |my )?(.{2,30}))?",key)
     if m:

@@ -61,7 +61,7 @@ ALIASES = {"open windows settings":"open settings", "open the windows settings":
            "pause music": "play pause", "pause the music": "play pause", "resume music": "play pause",
            "resume the music": "play pause", "next song": "next track", "skip song": "next track",
            "skip this song": "next track", "skip this": "next track", "skip": "next track", "previous song": "previous track",
-           "make it louder":"volume up","louder":"volume up","turn it up":"volume up","make it quieter":"volume down","quieter":"volume down","turn it down":"volume down","mute the sound":"mute","mute it":"mute","turn off the sound":"mute","unmute":"mute","play something":"play pause","play music":"play pause","play some music":"play pause",
+           "make it louder":"volume up","louder":"volume up","turn it up":"volume up","make it quieter":"volume down","quieter":"volume down","turn it down":"volume down","mute the sound":"mute","turn the sound off":"mute","turn off the audio":"mute","turn the audio off":"mute","turn off the volume":"mute","turn the volume off":"mute","mute the audio":"mute","mute everything":"mute","mute the computer":"mute","mute the system":"mute","mute the whole system":"mute","mute the volume":"mute","silence the computer":"mute","mute it":"mute","turn off the sound":"mute","unmute":"mute","play something":"play pause","play music":"play pause","play some music":"play pause",
            "screenshot": "take screenshot", "maximize": "maximize window", "minimize": "minimize window", "maximise": "maximize window", "minimise": "minimize window", "open note pad": "open notepad"}
 MOVE = r"move (left|right|up|down) ([1-9][0-9]{0,3})"
 
@@ -150,6 +150,7 @@ def direct(text):
     cmd = re.sub(r"^(?:(?:can|could|would) you )?(?:please )?", "", cmd)
     cmd = re.sub(r",? please$", "", cmd)
     cmd = re.sub(r"^(?:launch|start) ", "open ", cmd)
+    cmd = re.sub(r"^open (?:up )?(?:the |my )?("+"|".join(FOLDERS)+")(?: folder)?$", r"open \1", cmd)
     cmd = ALIASES.get(cmd, cmd)
     if cmd in COMMANDS or cmd in SHORTCUTS:
         return cmd

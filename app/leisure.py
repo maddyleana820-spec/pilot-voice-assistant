@@ -134,7 +134,7 @@ def request(t, key):
     m = re.fullmatch(r"uninstall (?:the |my )?(.{2,40})",key)
     if m:
         return "settings_page",("uninstall",m[1].title())
-    for name, pattern in (("sound",r"(?:change|switch|set|choose|pick) (?:the |my )?(?:sound |audio )?(?:output|speakers?|sound device|audio device)(?: device)?(?: to .{2,30})?|(?:play the sound|put the sound) (?:through|on) (?:the |my )?.{2,30}"),
+    for name, pattern in (("sound",r"(?:change|switch|set|choose|pick) (?:the |my )?(?:sound |audio )?(?:output|speakers?|sound device|audio device)(?: device)?(?: to .{2,30})?|(?:play|put) the sound (?:through|on) (?:the |my )?(?:headphones|headset|earbuds|speakers?|tv|monitor|other .{3,20})"),
                           ("camera",r"(?:take|make) a (?:photo|picture|selfie)(?: (?:of me|with (?:the |my )?(?:webcam|camera)))?|open (?:the |my )?(?:webcam|camera)(?: app)?"),
                           ("wifi password",r"(?:what's|what is|show(?: me)?|tell me) (?:the |my )?(?:wi-?fi|wi fi|network|internet) password"),
                           ("text size",r"(?:make|set) (?:the |my )?(?:text|letters|font)(?: size)? (?:in|of|on) windows (?:bigger|larger|smaller)|change the text size"),

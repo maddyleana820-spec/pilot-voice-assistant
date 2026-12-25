@@ -1,7 +1,7 @@
 """Timers, alarms, repeating reminders and weather."""
 from collections import namedtuple
 from contextlib import closing
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 import json
 import re
 import time
@@ -109,6 +109,30 @@ def _rows(kind="", label=""):
     return [r for r in rows if (not kind or r[1]==kind) and (not label or label.casefold() in r[2].casefold())]
 
 
+def _at(kind, said):
+    """The ones that are due when these words say, such as "7 am", "tomorrow" or "morning"."""
+    said = said.casefold()
+    clock = re.search(r"(?<!\w)(\d{1,2}|noon|midnight|"+"|".join(NUMBERS[1:13])+r")(?::(\d\d))?(?: ?([ap])m| o'?clock)?(?!\w)",said)
+    part = re.search(r"\b(morning|afternoon|evening|night)\b",said)
+    day = date.today()+timedelta(days=1) if "tomorrow" in said else date.today() if re.search(r"\b(?:today|tonight)\b",said) else None
+    if not (clock or part or day):
+        return []
+    def fits(due):
+        at = datetime.fromtimestamp(due)
+        if day and at.date()!=day:
+            return False
+        if part and not {"morning":3<=at.hour<12,"afternoon":12<=at.hour<18,"evening":17<=at.hour<=23,"night":at.hour>=19 or at.hour<4}[part[1]]:
+            return False
+        if clock:
+            hour = {"noon":12,"midnight":0}.get(clock[1],number(clock[1]))
+            if clock[3]:
+                hour = hour%12+(12 if clock[3]=="p" else 0)
+            half = clock[3] or clock[1] in ("noon","midnight") or hour>12
+            return at.minute==int(clock[2] or 0) and (at.hour==hour%24 if half else at.hour%12==hour%12)
+        return True
+    return [r for r in _rows(kind) if fits(r[3])]
+
+
 def list_schedule(kind: str = "") -> str:
     """List running timers, alarms or repeating reminders."""
     text = []
@@ -129,7 +153,11 @@ def list_reminders() -> str:
 
 def cancel_schedule(kind: str, label: str = "", everything: bool = False) -> str:
     """Cancel a timer, alarm or repeating reminder."""
-    rows = _rows(kind,label)+(_rows("confirmed",label) if kind=="action" else [])
+    if label.casefold() in ("current","running","active","upcoming","next","last","first","me","the next one"):
+        label = ""
+        rows = _rows(kind)[:1]
+    else:
+        rows = _rows(kind,label)+(_rows("confirmed",label) if kind=="action" else []) or _at(kind,label)
     kind = "plan" if kind=="action" else kind
     if kind=="timer" and not label:  # Paused ones are gone as well.
         import planner
@@ -522,9 +550,9 @@ _CORE = [(r"(?:(?:what|how)(?:'s| is| will)|tell me|check|get|give me|show me)?(
 
 def _weather(t):
     text, day = t, "today"
-    m = re.search(r",? ?\b(?:(?:on|for|this|next) )?(today|tomorrow|tonight|right now|"+_DAY+r")(?: (?:morning|afternoon|evening|night))?\b",text,re.I)
+    m = re.search(r",? ?\b(?:(?:on|for|this|next) )?(today|tomorrow|tonight|right now|(?:later )?this (?:morning|afternoon|evening)|"+_DAY+r")(?: (?:morning|afternoon|evening|night))?\b",text,re.I)
     if m:
-        day = m[1].lower() if m[1].lower() not in ("tonight","right now") else "today"
+        day = m[1].lower() if m[1].lower() not in ("tonight","right now") and "this" not in m[1].lower() else "today"
         text = text[:m.start()]+text[m.end():]
     text = re.sub(r" (?:outside|now)\b","",text,flags=re.I).strip(" ,")
     city = ""
@@ -564,9 +592,9 @@ def request(text):
         return ("snooze",{"minutes":max(1,round(seconds/60))}) if seconds else ("say","For how long?")
     if re.fullmatch(r"(?:what's|what is|what|name|which) (?:is )?(?:this song|song is this|song is playing|song's playing|playing|playing now|playing right now|this track|track is this|the name of this song|this song called)",key):
         return "now_playing",{}
-    m = re.fullmatch(r"(?:cancel|delete|remove|clear|stop|turn off|end) (?P<all>all |every )?(?:of )?(?:my |the )?(?P<label>.*?) ?(?P<kind>timer|alarm|reminder)(?P<s>s)?(?: (?:to|for|called|named) (?P<more>.+))?",key)
+    m = re.fullmatch(r"(?:cancel|delete|remove|clear|stop|turn off|end|kill|quit|shut down|shut off|get rid of) (?P<all>all |every )?(?:of )?(?:my |the |that |this )?(?P<label>.*?) ?(?P<kind>timer|alarm|reminder|countdown)(?P<s>s)?(?: (?:to|for|called|named) (?P<more>.+))?",key)
     if m:
-        return "cancel_schedule",{"kind":m["kind"],"label":m["more"] or _label(m["label"]),"everything":bool(m["all"] or m["s"])}
+        return "cancel_schedule",{"kind":"timer" if m["kind"]=="countdown" else m["kind"],"label":m["more"] or _label(m["label"]),"everything":bool(m["all"] or m["s"])}
     m = re.fullmatch(r"(?:(?:list|show|read|check|what are|what|do i have)(?: (?:any|all))?(?: of)?(?: my| the)? )(?:active |running |repeating |recurring )?(timer|alarm)s?(?: (?:are|do i have|are set|are running|have i set)(?: set| running)?)?",key)
     if m:
         return "list_schedule",{"kind":m[1]}

@@ -19,6 +19,8 @@
 - Wind, UV and weather for the weekend or the whole week
 - "Close everything except Chrome", always after a question
 
+- About 80 kinds of sentences that did the wrong thing now do the right one, found by sending all 8,800 training sentences through Pilot. Examples: "open the downloads folder", "check the weather for me", "kill the timer", "cancel the 7 am alarm"
+
 ## 1.1.0 (26 December 2026)
 
 New:

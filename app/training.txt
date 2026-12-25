@@ -3029,7 +3029,7 @@ lock computer	lock my workstation
 lock computer	lock the computer
 lock computer	please lock the pc
 lock computer	please lock the screen
-lock computer	put the computer to sleep
+other	put the computer to sleep
 lock computer	secure the desktop
 lock computer	status: success
 mute	I need some peace and quiet
@@ -5650,7 +5650,7 @@ read my notes	Read out these scribbles for me
 read my notes	Read the points I've captured
 read my notes	Read these scrawls for me
 read my notes	Read this bit of text for me
-read my notes	Read this out loud please
+other	Read this out loud please
 read my notes	Read this over to me
 read my notes	Read this stuff to me
 read my notes	Run through these scribbles
@@ -6093,7 +6093,7 @@ take screenshot	save a screenshot of this window
 take screenshot	save a snapshot of this window
 take screenshot	save a visual of this page
 take screenshot	save the current view
-take screenshot	save this layout
+other	save this layout
 take screenshot	save this view as a picture
 take screenshot	save what is on my monitor
 take screenshot	save what is showing on my display

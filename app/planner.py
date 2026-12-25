@@ -284,7 +284,7 @@ def request(t, key):
         seconds, rest = everyday.take_duration(m["time"].replace("another ",""))
         if seconds and not rest.strip():
             return "timer_change",(-seconds if m.groupdict().get("minus") else seconds,m["label"])
-    m = re.fullmatch(r"(pause|hold|freeze|resume|continue|unpause|restart) (?:the |my )?(.{0,30}?) ?timer",key)
+    m = re.fullmatch(r"(pause|hold|freeze|resume|continue|unpause|restart) (?:the |my |that |this )?(.{0,30}?) ?timer",key)
     if m and m[1]!="restart":
         return "timer_pause" if m[1] in ("pause","hold","freeze") else "timer_resume",(m[2],)
     m = re.fullmatch(r"(?:move|change|push|shift|reschedule|postpone|delay) (?:the |my )?(.{2,60}?)(?: (?P<word>reminder|task))?(?: back)? (?P<how>to|by|until|till|for) (?P<when>.{2,40})",key)

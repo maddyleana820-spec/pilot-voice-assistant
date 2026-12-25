@@ -331,7 +331,7 @@ def request(t, key):
     if re.fullmatch(r"(?:what's|what is|what was) my (?:last )?weight|how much do i weigh",key):
         return "weight_read",()
     m = re.fullmatch(r"(?:save|keep|remember) (?:this|the|that) (?:link|address|url|website|page)(?: as (.{2,40}))?",key)
-    if m:
+    if m and not re.search(r"favou?rite|bookmark",key):
         return "link_save",(m[1] or "",)
     if re.fullmatch(r"(?:open|show|list|read|what are)(?: me)? my (?:saved )?links",key):
         return "link_list",()

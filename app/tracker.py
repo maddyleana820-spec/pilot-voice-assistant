@@ -464,7 +464,7 @@ def request(t, key):
         return found
     m = re.fullmatch(r"how much (?:money )?(?:did i spend|have i spent)(?: on (?:the |my )?(.{2,40}?))?((?: so far)?(?: today| yesterday| (?:this|last) (?:week|month)| this year)?)(?: on (?:the |my )?(.{2,40}))?|(?:what are|show|read|list)(?: me)? my (?:expenses|spending)(?: (?:for |from )?((?:today|yesterday|(?:this|last) (?:week|month)|this year)))?",key)
     if m:
-        return "spent",((m[2] or m[4] or ("month" if "how much" not in key else "today")).strip() or "today",m[1] or m[3] or "")
+        return "spent",((m[2] or m[4] or ("month" if "how much" not in key else "today")).replace("so far","").strip() or "today",m[1] or m[3] or "")
     if re.fullmatch(r"(?:delete|remove|undo|cancel) (?:my |the |that )?(?:last |latest )?expense",key):
         return "spend_undo",()
     m = re.fullmatch(r"((?:my )?[^\W\d_][\w -]{0,30}?)'s birthday (?:is|'s|will be)(?: on)? (.{3,30})",t,re.I)

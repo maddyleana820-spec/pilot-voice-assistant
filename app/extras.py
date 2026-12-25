@@ -300,7 +300,7 @@ def play(text):
     if windows.ALSO.search(key) or re.search(r"\bwith me\b|\b(?:mode|disturb|lights?|headphones|captions|subtitles)$",key,re.I):
         return None
     m = re.fullmatch(r"play (?:me )?(?:the song |some |a song by |songs by |music by )?(.{2,80}?)(?: (?:on|in) (youtube|spotify)(?: music)?)?",key,re.I)
-    if m and not re.fullmatch(r"(?:(?:the |my |some |a |any )?(?:music|song|songs|video|something|anything|it|this|that|game|games|next|previous|pause)(?: .*)?|with .+|.*\bgames?|dead|along)",m[1],re.I):
+    if m and not re.fullmatch(r"(?:(?:the |my |some |a |any )?(?:music|song|songs|video|something|anything|it|this|that|game|games|next(?! to\b)|previous|pause)(?: .*)?|with .+|.*\bgames?|dead|along|nothing|(?:back (?:the|my|what|that)|about) .+|(?:the|my|those|these) notes.*)",m[1],re.I):
         return "play",(m[1],(m[2] or "youtube").lower())
 
 
