@@ -554,6 +554,8 @@ _CORE = [(r"(?:(?:what|how)(?:'s| is| will)|tell me|check|get|give me|show me)?(
 
 
 def _weather(t):
+    if re.search(r"\bweek(?:end)?\b|\bdays\b",t,re.I):
+        return None  # Several days are answered by around.py.
     text, day = t, "today"
     m = re.search(r",? ?\b(?:(?:on|for|this|next) )?(today|tomorrow|tonight|right now|(?:later )?this (?:morning|afternoon|evening)|"+_DAY+r")(?: (?:morning|afternoon|evening|night))?\b",text,re.I)
     if m:

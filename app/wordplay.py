@@ -282,7 +282,7 @@ def request(t, key):
     if m and (m[1] or m[2]) and (m[1] or m[2]) not in ("it","that","this"):
         return "spell",(re.sub(r"^the word ","",m[1] or m[2]),bool(m[3]))
     m = re.fullmatch(r"(?:define|what(?:'s| is) the (?:definition|meaning) of|what does|look up the word|give me the definition of)(?: the word)? ([a-z][a-z' -]{1,30}?)( mean)?",key)
-    if m and (not key.startswith("what does") or m[2]) and not re.fullmatch(r"(?:this|that|it|life|.*\b(?:this|that|my|your|you|it|error|screen)\b.*)",m[1]):
+    if m and (not key.startswith("what does") or m[2]) and not re.fullmatch(r"(?:this|that|it|life|.*\b(?:this|that|my|your|you|it|error|screen)\b.*|.*'s .+)",m[1]):
         return "meaning",(re.sub(r"^(?:a|an|the) ","",m[1]),)
     m = re.fullmatch(r"(?:what(?:'s| is| are)? |give me |tell me |find )?(?:a |an |another |some |the )?(synonyms?|other words?|another word|opposites?|antonyms?|words? that rhymes?|words? rhyming|rhymes?)(?: (?:for|of|with|to))(?: the word)? ([a-z][a-z' -]{1,30})|what rhymes with ([a-z][a-z' -]{1,30})",key)
     if m:

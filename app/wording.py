@@ -14,7 +14,7 @@ _ASK = r"(?:do|does|did|is|are|am|will|would|should|can|could|what|what's|when|w
 
 
 _TWO = re.compile(r"\b(?:and|then|also)\b|, ")  # Two requests in one sentence. Only the language model can split those.
-_NOT_MINE = re.compile(r"\b(?:how (?:do|does|can|should|often)|best|local|cultural|world|town|dashboard|auto\w*|opinions?|minutes|summary|sports?|free events|a way|speak)\b")
+_NOT_MINE = re.compile(r"\b(?:how (?:do|does|can|should|often)|best|local|cultural|world|town|dashboard|auto\w*|opinions?|minutes|summary|sports?|free events|music events|around me|might|did|last (?:week|month|year)|a way|speak)\b")
 
 
 def spoken(text):
@@ -32,6 +32,8 @@ def spoken(text):
     text = re.sub(r"(?<=:\d\d) hours\b","",text)
     text = re.sub(r"\b("+_CLOCKED+r"(?::\d\d)?)(?: o'?clock)? in the morning\b",r"\1 am",text,flags=re.I)
     text = re.sub(r"\b("+_CLOCKED+r"(?::\d\d)?)(?: o'?clock)? (?:in the (?:afternoon|evening)|at night)\b",r"\1 pm",text,flags=re.I)
+    text = re.sub(r"\b((?:mon|tues|wednes|thurs|fri|satur|sun)day|tomorrow|today)'?s (?=meeting|appointment|schedule|event|morning|afternoon|evening|weather|temperature|forecast)",r"\1 ",text,flags=re.I)
+    text = re.sub(r"\b(?:for |in |over )?(?:the |this )?(?:coming|school|next (?:seven|five|few|7|5)) (?:week|days)\b","this week",text,flags=re.I)
     text = _POLITE.sub("",text)
     return _END.sub("",text).strip(" ,")
 
@@ -45,12 +47,12 @@ def _weather(key):
     """Rain, coats and temperatures, for a day and a place."""
     m = re.search(r"\b(rain(?:ing|y|coat)?|umbrella|snow(?:ing)?|weather|forecast|temperature|climate|jacket|coat|sweater|gloves|scarf|boots|shorts|sun ?glasses|sunny|windy|chilly|freezing|(?:cold|warm|hot|nice) outside|like outside|outside like|(?<=the )(?:high|low)(?:est temperature)?(?= (?:be |for |of |in )?(?:today|tomorrow|this)))\b",key)
     if (not m or not re.match(_ASK,key) or len(key.split())<3 or _TWO.search(key) or re.search(r"\b(?:in|at) the (?!morning|afternoon|evening|next)\w+",key) or
-            re.search(r"\b(?:cook\w*|bak\w+|fry\w*|eggs?|oven|kitchen|room|fridge|cpu|gpu|processor|audio|volume|typical\w*|usually|generally|often|activities|best|smell|diary|opinion|first|birthday|following|chicken|turkey|i (?:love|hate|like))\b",key)):
+            re.search(r"\b(?:cook\w*|bak\w+|fry\w*|eggs?|oven|kitchen|room|fridge|cpu|gpu|processor|audio|volume|typical\w*|usually|generally|often|activities|best|smell|diary|opinion|first|birthday|following|noise|sounds?|rid|chicken|turkey|i (?:love|hate|like))\b",key)):
         return None
-    if re.search(r"\b(?:yesterday|was|were|average|history|song|movie|buy|order|remind|email|why|book|app|website|my (?:coat|jacket|sweater|boots|gloves|scarf|umbrella) (?:is|was))\b",key):
+    if re.search(r"\b(?:yesterdays?|last|stock|shares?|year|was|were|average|history|song|movie|buy|order|remind|email|why|book|app|website|my (?:coat|jacket|sweater|boots|gloves|scarf|umbrella) (?:is|was))\b",key):
         return None
     day = _day_in(key)
-    city = re.search(r"\b(?:in|for|at|of|to) (?!the\b|be\b|rain|snow|wear|bring|take|carry|need|handy\b|shorts\b|sun ?glasses|gloves|boots|(?:next|today|tomorrow|week)\b|my\b|our\b|this\b|next\b|today\b|tomorrow\b|your\b)([a-z][a-z ]{2,30}?)(?= "+_DAY+r"\b|$)",re.sub(r"\b(?:for|on) "+_DAY+r"\b","",key))
+    city = re.search(r"\b(?:in|for|at|(?<=weather )of|(?<=temperature )of|(?<=forecast )of|(?<=condition )of|(?<=umbrella )to) (?!the\b|home\b|be\b|rain|snow|wear|bring|take|carry|need|handy\b|shorts\b|sun ?glasses|gloves|boots|(?:next|today|tomorrow|week)\b|my\b|our\b|this\b|next\b|today\b|tomorrow\b|your\b)([a-z][a-z ]{2,30}?)(?= "+_DAY+r"\b|$)",re.sub(r"\b(?:for|on) "+_DAY+r"\b","",key))
     where = f" in {city[1].strip()}" if city and not re.search(_DAY,city[1]) else ""
     ask = "will it rain" if re.match(r"rain|umbrella",m[1]) else "will it snow" if m[1].startswith("snow") else "weather"
     return " ".join((ask+where+" "+day).split())
@@ -73,11 +75,16 @@ def _alarm(key):
     return None
 
 
+def _at_clock(text):
+    """"Friday nine am" is "Friday at nine am"."""
+    return re.sub(r"(?<!\bat )(?<!\bto )(?<!\bfrom )(?<!:)\b("+_CLOCKED+r"(?::\d\d)? ?[ap]m)\b",r"at \1",text)
+
+
 def _calendar(key):
     day = _day_in(key)
     if re.fullmatch(r"(?:am i|will i be|i'm i) (?:busy|free|available|booked)(?: .*)?|(?:is )?(?:there )?(?:anything|something|what's|what is) (?:happening|planned|scheduled|going on|coming up|booked) (?:for |on )?(?:me )?"+_DAY+r"|where am i supposed to be .+|how(?:'s| is) my (?:schedule|calendar|day)(?: .*)?",key) and not re.search(r"\bin (?:the world|my (?:city|town)|\w+ city)|\bnews\b|screen|media",key):
         return f"what's on my calendar {day or 'today'}"
-    if re.match(_ASK,key) and not _TWO.search(key) and not _NOT_MINE.search(key) and re.search(r"\b(?:my|i|i'm|calendar|schedule|agenda|appointments?|meetings?)\b",key) and re.search(r"\b(?:appointments?|meetings?|events?|schedule|calendar|agenda)\b",key) and not re.match(r"(?:do|did) you|let (?!me\b)|find|tell (?!me\b)",key) and not re.search(r"\b(?:cancel|delete|remove|clear|add|create|current events|city|near|notes|mean|email|history|movie|set)\b",key):
+    if re.match(_ASK,key) and not _TWO.search(key) and not _NOT_MINE.search(key) and re.search(r"\b(?:my|i|i'm|calendar|schedule|agenda|appointments?|meetings?)\b",key) and re.search(r"\b(?:appointments?|meetings?|events?|schedule|calendar|agenda)\b",key) and not re.match(r"(?:do|did) you|let (?!me\b)|find|tell (?!me\b)",key) and not re.search(r"\b(?:cancel|delete|remove|clear|get rid|add|create|current events|city|near|notes|mean|email|history|movie|set)\b",key):
         if re.search(r"\bnext (?:\w+ )?(?:appointment|meeting|event|thing|scheduled?)|\bnext (?:in|on) my\b|upcoming",key) and not re.search(r"next (?:week|month|\w+day)",key):
             return "when is my next event"
         m = re.fullmatch(r"(?:what time|when)(?:'s| is| do i have| are| am i having)? (?:my |the )(.+?(?:appointment|meeting))(?: "+_DAY+r")?",key)
@@ -89,8 +96,8 @@ def _calendar(key):
          re.fullmatch(r"(?:fill|mark) (?:my |the )?calendar (?:with|for) (?P<what>.+)(?P<when>)",key) or
          re.fullmatch(r"(?:calendar invite for|set up|set|fix|arrange|organize|book|make|create|put|mark|schedule|add) (?P<what>(?:an? |my |the |our )?(?:[\w']+ ){0,4}(?:meeting|appointment|event|dinner|lunch|breakfast|party|visit|interview|exam|birthday|reservation|class)\b.*)(?P<when>)",key))
     if m and not re.search(r"\b(?:list|reminder|alarm|timer|note|playlist|every)\b|^(?:book|make) .*\b(?:flight|reservation|booking)\b",key):
-        return f"add {re.sub(r'^(?:an? |the |my )?(?:calendar )?(?:event|entry) (?:for |called |named )?','',m['what'])} to my calendar{m['when']}"
-    m = re.fullmatch(r"(?:cancel|cancels|clear|delete|remove|erase|empty|wipe|take)(?: up| off| away)? (?:all |everything |out )?(?:of )?(?:my |the |on my |in my )*(?:scheduled |calendar )*(?:calendar|schedule|events?|appointments|meetings|day)?(?: (?:of|from|in|on) (?:my |the |all )*(?:calendar|schedule|events))?(?: (?:of all events))?(?: (?P<day>"+_DAY+r"))?",key)
+        return _at_clock(f"add {re.sub(r'^(?:an? |the |my )?(?:calendar )?(?:event|entry) (?:for |called |named )?','',m['what'])} to my calendar{m['when']}")
+    m = re.fullmatch(r"(?:cancel|cancels|clear|delete|remove|erase|empty|wipe|take|get rid of)(?: up| off| away)? (?:all |everything |out )?(?:of )?(?:my |the |on my |in my |entire |whole )*(?:scheduled |calendar )*(?:calendar|schedule|events?|appointments|meetings|day)?(?: (?:of|from|in|on) (?:my |the |all )*(?:calendar|schedule|events))?(?: (?:of all events))?(?: (?P<day>"+_DAY+r"))?",key)
     if m and re.search(r"\b(?:calendar|schedule|events|appointments|meetings|day)\b",key) and not re.search(r"\bnext (?:calendar )?event\b",key):
         return f"clear my calendar {m['day'] or ''}".strip()
     if re.fullmatch(r"(?:cancel|delete|remove)(?: my| the)? (?:next|upcoming) (?:calendar |scheduled )?(?:event|meeting|appointment)",key):
@@ -198,7 +205,7 @@ def _music(key):
     if m and re.search(r"\b(?:tune|radio|station|fm)\b",key):
         return f"play {m[1]} radio"
     m = re.fullmatch(r"(?:i(?:'d| would)? (?:like|love|want|wanna)(?: to)?|let me|let's|let us|i feel like)(?: (?:listen(?:ing)?(?: to)?|hear(?:ing)?))(?: to)?(?: some| a)? (.+)",key)
-    if m and not re.search(r"\b(?:news|joke|story|weather|email|message|notes?|list|you|your|voice|it|about|reminders?|podcasts? before|that artist)\b",m[1]):
+    if m and not re.search(r"\b(?:news|joke|story|weather|email|message|notes?|list|you|your|voice|it|about|reminders?|podcasts? before|that artist|quotes?|proverbs?|these|wrote|happened|items|before)\b",m[1]):
         return f"play {m[1]}"
     m = re.fullmatch(r"(?:find|search for|look for|locate|select|get)(?: me)?(?: some)? (.+?),? and play(?: it| them)?|(?:start playing|begin playing|shuffle and play|find and play)(?: some| my)? (.+)|play (?:song|any (?:music|songs?) by|anything by|all (?:the )?songs (?:by|from)) (.+?)(?: and i'll be happy)?",key)
     if m and (m[1] or m[2] or m[3]) not in ("music","playlist","the playlist","a playlist","number"):
@@ -248,7 +255,7 @@ def _remind(key):
     m = re.fullmatch(r"(?:(?:i need|don't let me forget,? i need|set|put|create|make|add|schedule|give me|leave)(?: up)?)(?: me)? ?(?:an? |the |another )?(?:new )?(?:reminder|notification) (?:to |for |that |about |of )?(.+)|(?:don't|do not) let me forget (?:to |about )?(.+)|(?:notify|alert) me (?:about |of |to |that )?((?!if\b|when\b|unless\b|\w+ (?:\w+ )?before\b).+)|(.*\b(?:mon|tues|wednes|thurs|fri|satur|sun)day at .+?) remind me (?:to |about |of )?(.+)",key)
     if m:
         what = m[1] or m[2] or m[3] or f"{m[5]} {m[4]}"
-        if re.match(r"(?:\d|noon\b|midnight\b)|(?:"+"|".join(NUMBERS[1:13])+r")(?::\d\d)?(?: [ap]m|$)",what):
+        if re.match(r"(?:\d|noon\b|midnight\b)|(?:"+"|".join(NUMBERS[1:13])+r")(?::\d\d)?(?: [ap]m| o'?clock|$)",what):
             return "remind me at "+what
         return "remind me to "+what if not re.match(r"(?:my|the|an?|that|in|at|on|every|tomorrow|today|when|january|february|march|april|may|june|july|august|september|october|november|december|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b",what) else "remind me about "+what
     return None

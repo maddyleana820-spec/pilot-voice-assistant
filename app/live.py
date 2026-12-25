@@ -64,6 +64,7 @@ DONE = {"close window":"Closed it","close tab":"Closed the tab","new tab":"Here'
 SILENCE = re.compile(r"\b(?:stop|okay|ok|thanks|thank you|dismiss|cancel|off|quiet|enough|got it|i'm up|i'm awake)\b",re.I)
 
 
+GLIMPSE = 26  # New frames, about 0.8 seconds, before the words so far are shown again.
 EARLY = 7  # Quiet frames after which the words are worked out, while still listening for more.
 AT_ONCE = 11  # Quiet frames that are enough after a finished command.
 PAUSES = {"quick":(20,15),"normal":(27,20),"patient":(48,40)}  # Quiet 30 ms frames that end a short and a longer sentence.
@@ -441,6 +442,7 @@ class Live:
         interrupted = bool(speech)  # Already checked for speech during playback.
         run = voiced = unvoiced = 0  # Longest and current runs of voiced frames.
         guess = None  # The words so far, being worked out during a pause.
+        peek, seen = None, 0  # The same while talking goes on, only to be shown.
         self.clean.clear()
         while not speech and not self.notes and not self.frames.empty():
             self.frames.get_nowait()
@@ -486,6 +488,9 @@ class Live:
                         guess = None  # More was said.
                         calm.hush()
                     voiced = max(voiced,run)
+                    if run>=3 and voiced>=6 and len(speech)-seen>=GLIMPSE and (peek is None or peek.done()) and self.glimpses():
+                        seen = len(speech)
+                        peek = self.early.submit(self.glimpse,hearing.joined(speech),self.speech_start)
                 else:
                     run, unvoiced = 0, unvoiced+1
                 # Allow for the pause after “Pilot,” but answer longer sentences quickly.
@@ -522,6 +527,20 @@ class Live:
             self.capture = False
             self.level = 0
             self.summon.clear()  # That click was for this turn. It must not cut off the answer.
+
+    def glimpses(self):
+        """Whether the words are shown while they are said. Without a graphics card that would delay the answer."""
+        return (prefs.get("livewords") and not self.practice and not self.notes and not self.dialogue.pending and not (self.hearing and self.hearing.voice)
+                and getattr(getattr(self.whisper,"model",None),"device","")=="cuda")
+
+    def glimpse(self, sound, begun):
+        """Show what was said so far. Nothing is ever done because of it."""
+        raw = getattr(sound,"raw",None)
+        sound = np.asarray(sound if raw is None else raw)
+        with self.reading:
+            text = self.transcribe(sound*min(30,.6/max(float(np.abs(sound).max()),1e-4)),HINT)
+        if text and self.capture and begun==self.speech_start and (self.dialogue.awake(begun) or ADDRESS.match(text)):
+            self.show("you",text.rstrip(".!?, ")[-150:]+" …")
 
     def rehearse(self, sound):
         """A sentence that was read aloud for practice."""

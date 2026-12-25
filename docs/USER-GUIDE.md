@@ -70,7 +70,7 @@ You can also name a goal, such as “Get me ready to study”, “It's movie tim
 
 A cat called Pixel lives at the bottom of your screen. It strolls, naps when you're away and hides during full-screen games. Stroke it with the pointer, drag it, or right-click it. Say “Feed the cat”, “Throw the ball for the cat”, “Pixel, come here”, “Call the cat Milo” or “Hide the cat”.
 
-Say “Play Snake”, “Play Star Catcher”, “Play Pairs” or “Play tic-tac-toe”, or play by voice with “Quiz me”, “Guess the number” and “Rock paper scissors”.
+Say “Play Snake”, “Play Star Catcher”, “Play Pairs”, “Play chess”, “Play solitaire” or “Play tic-tac-toe”, or play by voice with “Twenty questions” (think of an animal, and Pilot finds out which), “Quiz me”, “Guess the number” and “Rock paper scissors”.
 
 ## Feelings
 
@@ -136,7 +136,7 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 - **At your desk.** "What color is under my mouse?", "Keep this window on top", "Save this layout as work", "Make a QR code for what I copied", "Tidy up my downloads", "Find duplicate files".
 - **Clipboard history and screen time** are off until you turn them on under **Privacy**. The history is only in memory and skips password managers. Screen time notes which app was in front and for how long, never what you did there.
 - **Texts and words.** Select text and say "Make this uppercase", "Sort these lines" or "Turn this into bullet points". Ask for spellings, meanings, rhymes, or the word of the day.
-- **Games.** Snake, Star Catcher, Pairs, Tic-tac-toe, 2048, Bricks, Four in a Row, Mines and Echo in a window. Capitals, sums, true or false, riddles, spelling bee, hangman, word chain and a quiz by voice.
+- **Games.** Snake, Star Catcher, Pairs, Tic-tac-toe, 2048, Bricks, Four in a Row, Mines, Echo, Chess and Solitaire in a window. Twenty questions, capitals, sums, true or false, riddles, spelling bee, hangman, word chain and a quiz by voice.
 
 - **Sums and planning.** "Solve 2x plus 5 equals 15", "What's the average of 4, 8 and 15?", "Split Anna, Ben, Cara and Dan into two teams", "When it's 5 PM in London, what time is it here?" and "Make a packing list for a beach trip". The time in another city needs the internet.
 - **Looking back.** "Good night" tells you when your alarm rings and what's planned for the morning. "How was my week?" sums up water, habits, focus time, spending and screen time.
@@ -183,12 +183,12 @@ It reads Wikipedia, Wikivoyage, Google News headlines, Super User for computer q
 
 ## Weather, timers, alarms and music
 
-- **Weather.** Say “Set my city to London” once, then “What's the weather?”, “Will it rain tomorrow?” or “What's the weather in Paris on Friday?” Say “Use fahrenheit” or “Use celsius” to change units. This is the one built-in voice feature that goes online by itself. It sends the city name and its approximate coordinates to [Open-Meteo](https://open-meteo.com/) only when you ask. Weather data by Open-Meteo.com, licensed under CC BY 4.0. Its free service is for non-commercial use. Your city is saved in weather.json.
+- **Weather.** Say “Set my city to London” once, then “What's the weather?”, “Will it rain tomorrow?” or “What's the weather in Paris on Friday?” or “What's the weather in Rome this weekend?” Say “Use fahrenheit” or “Use celsius” to change units. This is the one built-in voice feature that goes online by itself. It sends the city name and its approximate coordinates to [Open-Meteo](https://open-meteo.com/) only when you ask. Weather data by Open-Meteo.com, licensed under CC BY 4.0. Its free service is for non-commercial use. Your city is saved in weather.json.
 - **Timers.** “Set a pasta timer for 9 minutes”, “How much time is left?”, “Cancel the pasta timer” or “Cancel all my timers”. Several timers can run at once.
 - **Alarms.** “Set an alarm for 6:30 AM”, “Wake me up every weekday at 7” or “What alarms do I have?” Timers ring for up to 20 seconds and alarms for up to a minute, even when Pilot is muted. **Pilot must be running and the laptop awake.** A sleeping or switched-off laptop will not ring. If one was missed by more than five minutes, Pilot tells you when it next can. Don't rely on it for anything critical.
 - **Stopping and snoozing.** While it rings, say “Stop” or “Snooze for ten minutes”. No name is needed. Other speech does not stop it. If Pilot is muted it can't hear you, so double-click the robot instead. Snooze also works for spoken reminders, for 30 minutes afterwards.
 - **Repeating reminders.** “Every weekday at 9, remind me to check email” or “Remind me to water the plants every Sunday at five”. “List my reminders” reads everything and “Cancel the reminder to check email” removes one.
-- **Sound.** “Set volume to 30”, “Turn the volume down by 10”, “What song is this?”, “Next song” or “Pause the music”. Song names come from the player's own Windows media information. Pilot does not listen to identify music.
+- **Sound.** “Set volume to 30”, “Turn the volume down by 10”, “What song is this?”, “Next song” or “Pause the music”. Also “Shuffle”, “Repeat this song”, “Start the song over”, “Skip forward 30 seconds” and “How much of this song is left?”, if the player allows it. Song names come from the player's own Windows media information. Pilot does not listen to identify music.
 
 ## Teach Pilot
 

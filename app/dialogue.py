@@ -340,6 +340,8 @@ class Dialogue:
             temper.add(temper.STEP[prefs.get("temper")])
         if temper.hot() and self.style=="auto":
             self.mood = "angry"
+        # A habit from other assistants. "Google pizza" is still a search.
+        text = re.sub(r"^\s*(?:(?:hey|hi|okay|ok)[\s,]+(?:google|siri|alexa|cortana)|alexa|siri|olly)\b[\s,.!]+(?=\w)(?!(?:is|was|has|can|does|and|or|by)\b)","",text,flags=re.I)
         # "Pilot, close Spotify" can sound like "Pilot closed Spotify".
         text = re.sub(r"^(?:thanks|thank you)[,.!]+ (?=\w)","",text,flags=re.I)
         text = re.sub(r"\b(?:yt|you tube)\b","YouTube",text,flags=re.I)
@@ -366,7 +368,7 @@ class Dialogue:
             for stage in self.STAGES[4:]:
                 found = stage(self,Said(other))
                 if found and not (found[0]=="say" and found[1].startswith(("I don't know how to","I didn't catch"))) and found[0] not in ("ask","goal","story","search","skill"):
-                    return found
+                    return self._better(said,found)
             self.teaching = None
         return None
 
@@ -601,7 +603,7 @@ class Dialogue:
             self.game, self.game_until = game, time.monotonic()+90
             return "say", game.start()
         if re.fullmatch(r"(?:let's |can we |do you want to |i want to |wanna )?play (?:a game|something|games) with (?:me|you)|(?:let's|can we) play(?: a game| something)?",said.plain):
-            return "say", "Sure! Say quiz me, hangman, riddles, word chain, true or false, or rock paper scissors. Or say, play Snake, to open my games."
+            return "say", "Sure! Say twenty questions, quiz me, hangman, riddles, word chain, true or false, or rock paper scissors. Or say, play chess, to open my games."
         if SUGGEST.fullmatch(said.plain):
             return "suggest", ""
         if re.fullmatch(r"(?:please )?(?:repeat that|say (?:that|it) again|what did you (?:just )?say|come again|pardon(?: me)?|repeat (?:it|what you said)|again,? please)",key):

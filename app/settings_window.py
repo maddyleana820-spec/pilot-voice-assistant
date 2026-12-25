@@ -99,8 +99,8 @@ EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left ·
             ("Looking back","Good night · How was my week?"),
             ("Just for fun","Tell me a fun fact · Truth or dare · Give me a journal prompt · Flip a coin ten times · Give me a quote · Word of the day · Tell me a tongue twister · Would you rather · What should we talk about?"),
             ("Texts you use often","Copy a text, then: Save my clipboard as address · Paste my address"),
-            ("Cat and games","Feed the cat · Throw the ball for the cat · Play Snake · Play minesweeper · Play connect four · Play 2048"),
-            ("Games by voice","Quiz me · Hangman · Riddles · True or false · Quiz me on capitals · Math quiz · Spelling bee · Word chain · Guess the number · Rock paper scissors"),
+            ("Cat and games","Feed the cat · Throw the ball for the cat · Play Snake · Play chess · Play solitaire · Play minesweeper · Play connect four · Play 2048"),
+            ("Games by voice","Twenty questions · Quiz me · Hangman · Riddles · True or false · Quiz me on capitals · Math quiz · Spelling bee · Word chain · Guess the number · Rock paper scissors"),
             ("Teaching","When I say movie time, open Netflix and set volume to 40 · Remember that my dog is called Rex"),
             ("Fun","Flip a coin · Roll two dice · Choose between pizza and pasta · Dance · Come here"),
             ("Easier to use","Make your text bigger · Turn on high contrast · Keep still · Use simple words"),
@@ -595,6 +595,7 @@ class Settings(Home,QWidget):
         page.card.addWidget(self.heard)
         page.card.addSpacing(8)
         page.row("Speakers","",Combo(self.devices("output"),prefs.get("speaker"),lambda n:self.save("speaker",n)))
+        page.row("Show my words while I talk","Your words appear next to the robot as you say them. Needs a graphics card, and subtitles turned on.",self.switch("Show my words while I talk",prefs.get("livewords"),lambda on:self.save("livewords",on)))
         page.group("Background noise")
         page.row("Remove background noise","Fans, typing and other people in the distance. Works on this computer.",self.switch("Remove background noise",prefs.get("denoise"),lambda on:self.save("denoise",on)))
         import hearing
@@ -832,7 +833,7 @@ class Settings(Home,QWidget):
         page.row("Temper","",Combo([("Calm","calm"),("Playful","lively")],prefs.get("petlife"),lambda v:self.save("petlife",v)))
         page.row("Play","Stroke it with the mouse pointer, or drag it somewhere",*(button(t,lambda a=a:extras.do_pet(a)) for t,a in (("Feed","feed"),("Ball","ball"),("Chase","chase"))))
         page.group("Games")
-        for title, text in (("Snake","Arrow keys. Eat the hearts."),("Star Catcher","The cat catches stars. Dodge the rocks."),("Pairs","Find the matching cards."),("Tic-tac-toe","You against Pilot.")):
+        for title, text in (("Snake","Arrow keys. Eat the hearts."),("Star Catcher","The cat catches stars. Dodge the rocks."),("Pairs","Find the matching cards."),("Tic-tac-toe","You against Pilot."),("Chess","You against Pilot. It thinks a few moves ahead."),("Solitaire","The card game for one.")):
             page.row(title,text,button("Play",lambda t=title:self.robot.open_games(t)))
         page.row("Quiz","By voice. Also try “Guess the number” and “Rock paper scissors”.",button("Quiz me",lambda:self.live.ask("Quiz me")))
         return page

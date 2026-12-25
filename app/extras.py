@@ -23,6 +23,7 @@ import leisure
 import kitchen
 import organizer
 import planner
+import player
 import prefs
 import press
 import talents
@@ -37,7 +38,7 @@ from organizer import NUMBERS, TENS, number
 from outside import urlopen
 
 ONLINE = {"currency","time_in",*wordplay.ONLINE,*kitchen.ONLINE,*handy.ONLINE,*clever.ONLINE,*basics.ONLINE,*around.ONLINE,*timely.ONLINE}
-PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever,basics,planner,press,agenda,around,leisure,sticky,timely)  # Where the other do_ functions are.
+PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever,basics,planner,press,agenda,around,leisure,sticky,timely,player)  # Where the other do_ functions are.
 SWITCHES = queue.Queue()  # Menu entries to turn on or off, handled by the robot.
 SHOW = queue.Queue()  # ("pet", what it should do) or ("game", which one), also for the robot.
 
@@ -118,6 +119,7 @@ for _kind, _sizes in {
 _HEAT = {"celsius":"c","centigrade":"c","degree celsius":"c","c":"c","fahrenheit":"f","degree fahrenheit":"f","f":"f"}
 _MONEY = {"dollar":"USD","us dollar":"USD","usd":"USD","euro":"EUR","eur":"EUR","pound":"GBP","british pound":"GBP","gbp":"GBP","yen":"JPY","rupee":"INR","indian rupee":"INR","franc":"CHF","swiss franc":"CHF",
           "canadian dollar":"CAD","australian dollar":"AUD","singapore dollar":"SGD","yuan":"CNY","won":"KRW","krona":"SEK","swedish krona":"SEK","zloty":"PLN","peso":"MXN","real":"BRL","ringgit":"MYR","rand":"ZAR","lira":"TRY","baht":"THB"}
+_MONEY.update({code.lower():code for code in ("JPY","INR","CHF","CAD","AUD","SGD","CNY","KRW","SEK","PLN","MXN","BRL","MYR","ZAR","THB","NZD","AED")})
 
 
 def _unit(word, table):
@@ -376,7 +378,8 @@ def do_initiative(level):
 
 GAMES = {"snake":"Snake","star catcher":"Star Catcher","catch the stars":"Star Catcher","pairs":"Pairs","memory":"Pairs","matching pairs":"Pairs",
          "tic tac toe":"Tic-tac-toe","tic-tac-toe":"Tic-tac-toe","noughts and crosses":"Tic-tac-toe","2048":"2048","twenty forty eight":"2048","20 48":"2048","bricks":"Bricks","breakout":"Bricks","brick breaker":"Bricks",
-         "four in a row":"Four in a Row","connect four":"Four in a Row","connect 4":"Four in a Row","4 in a row":"Four in a Row","mines":"Mines","minesweeper":"Mines","mine sweeper":"Mines","echo":"Echo","simon":"Echo","simon says":"Echo"}
+         "four in a row":"Four in a Row","connect four":"Four in a Row","connect 4":"Four in a Row","4 in a row":"Four in a Row","mines":"Mines","minesweeper":"Mines","mine sweeper":"Mines","echo":"Echo","simon":"Echo","simon says":"Echo",
+         "chess":"Chess","solitaire":"Solitaire","klondike":"Solitaire","patience":"Solitaire","cards":"Solitaire"}
 
 
 def fullness():
@@ -456,7 +459,7 @@ def request(text):
     """(name, details) for one of these requests, or None."""
     t = re.sub(r"^(?:(?:please|can you|could you|would you|tell me)\s+)+|,? please$","",text.replace("’","'").strip().rstrip(".!?"),flags=re.I).strip()
     key = " ".join(t.lower().split())
-    found = sticky.request(t,key) or timely.request(t,key) or agenda.request(t,key) or planner.request(t,key) or around.request(t,key) or leisure.request(t,key) or calm.request(t,key) or youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key) or basics.request(t,key) or press.request(t,key)
+    found = sticky.request(t,key) or timely.request(t,key) or agenda.request(t,key) or planner.request(t,key) or around.request(t,key) or leisure.request(t,key) or calm.request(t,key) or youtube.request(text) or player.request(key) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key) or basics.request(t,key) or press.request(t,key)
     if found:
         return found
     m = re.fullmatch(r"(?:read|show|list|what are|check)(?: me)?(?: my| the| all my)? notes(?: (?:about|on) (.+))?|what did i (?:note|write down)(?: about (.+))?",key)

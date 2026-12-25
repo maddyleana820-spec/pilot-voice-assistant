@@ -20,6 +20,12 @@
 - "Close everything except Chrome", always after a question
 
 - Requests in many more words: when a sentence isn't understood, Pilot tries it again in plainer words before it asks the language model. On 1,900 real spoken requests, twice as many now get a direct answer
+- Your words appear next to the robot while you're still talking (Settings, Listening; needs a graphics card)
+- The small language model learned 17 new kinds of requests from 470 more sentences
+- Chess against Pilot and Solitaire in the games window; twenty questions by voice, where Pilot finds the animal you think of
+- Shuffle, repeat, start over, jump forward or back, and how much of a song is left
+- Weather for the week or weekend in any city, and live traffic on a map
+- Names of other assistants before a request are ignored
 - Reminders in any order: "remind me on Friday at 3 PM to call Emma", "remind me tomorrow evening to water the plants"
 - Alarms on a weekday, and cancelling one by its time
 - Calendar: "am I busy on Friday", "next week", "this month", "cancel my meeting tomorrow", "clear my calendar" (asks first)

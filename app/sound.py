@@ -90,7 +90,7 @@ def set_volume(percent: int, relative: bool = False) -> str:
 
 # A fixed script with no user input. Windows PowerShell can read the same media
 # information that appears in the Windows volume flyout.
-_SCRIPT = r'''
+SESSION = r'''
 [Console]::OutputEncoding=[Text.Encoding]::UTF8
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $as=([WindowsRuntimeSystemExtensions].GetMethods()|?{$_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1'})[0]
@@ -98,6 +98,8 @@ function Wait-Op($op,$type){$t=$as.MakeGenericMethod($type).Invoke($null,@($op))
 $M=[Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager,Windows.Media.Control,ContentType=WindowsRuntime]
 $P=[Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMediaProperties,Windows.Media.Control,ContentType=WindowsRuntime]
 $s=(Wait-Op ($M::RequestAsync()) $M).GetCurrentSession()
+'''
+_SCRIPT = SESSION+r'''
 if($s){$i=Wait-Op ($s.TryGetMediaPropertiesAsync()) $P
 @{title=$i.Title;artist=$i.Artist;status=[string]$s.GetPlaybackInfo().PlaybackStatus}|ConvertTo-Json -Compress}else{'{}'}
 '''

@@ -1,4 +1,4 @@
-"""Small games in one window: Snake, Star Catcher, Pairs, Tic-tac-toe, and the ones in parlor.py."""
+"""Small games in one window: Snake, Star Catcher, Pairs, Tic-tac-toe, and the ones in parlor.py and tabletop.py."""
 import math
 import random
 
@@ -10,6 +10,7 @@ from cat import heart, paint_cat
 from gamekit import GOOD, LINE, SIDE, TEXT, Game
 import parlor
 import prefs
+import tabletop
 
 
 class Snake(Game):
@@ -243,8 +244,8 @@ class Noughts(Game):
 
 
 GAMES = {"Snake":Snake,"Star Catcher":Stars,"Pairs":Pairs,"Tic-tac-toe":Noughts,
-         "2048":parlor.Merge,"Bricks":parlor.Bricks,"Four in a Row":parlor.Four,"Mines":parlor.Mines,"Echo":parlor.Echo}
-WINS = ("Tic-tac-toe","Four in a Row")  # Here the score counts games won.
+         "2048":parlor.Merge,"Bricks":parlor.Bricks,"Four in a Row":parlor.Four,"Mines":parlor.Mines,"Echo":parlor.Echo,"Chess":tabletop.Chess,"Solitaire":tabletop.Solitaire}
+WINS = ("Tic-tac-toe","Four in a Row","Chess","Solitaire")  # Here the score counts games won.
 
 
 class Board(QWidget):
@@ -310,6 +311,9 @@ class Arcade(QWidget):
         self.side.addItems(list(GAMES))
         self.board = Board(self)
         self.points, self.help = QLabel(), QLabel(objectName="hint")
+        self.help.setWordWrap(True)
+        self.help.setMinimumHeight(36)
+        self.help.setAlignment(Qt.AlignTop)
         again = QPushButton("New game")
         again.setFocusPolicy(Qt.NoFocus)
         again.clicked.connect(self.restart)

@@ -32,6 +32,15 @@ class PlainerTests(Base):
         self.assertEqual(self.ask("make sound louder"),("auto",["volume up"]))
         self.assertEqual(self.ask("skip to next episode"),("auto",["next track"]))
 
+    def test_details_survive(self):
+        self.assertFalse(self.ask("set a weekly meeting for friday nine am")[1][1][2])  # Not the whole day.
+        self.assertEqual(self.ask("what is the weather in lagos for the coming week")[1],("sky",("week","lagos")))
+        self.assertEqual(self.ask("will it rain in paris this weekend")[1],("sky",("weekend","paris")))
+        self.assertEqual(self.ask("what's the weather this week")[1],("sky",("week",)))
+        self.assertEqual(self.ask("what's the weather in lagos tomorrow")[1][1]["city"],"lagos")
+        self.assertEqual(self.ask("get rid of everything on my calendar")[1][0],"event_cancel")
+        self.assertEqual(self.ask("what meetings did i have last week")[0],"ask")
+
     def test_conversation_is_left_alone(self):
         for said in ("The weather has been lovely for the last few days.","How do I manage a busy schedule?","I found a great bargain on a winter coat","What temperature should chicken be cooked to","Tell me about the climate in the Sahara.",
                      "I love the smell of rain","The notification sounds are driving me absolutely crazy today","How often does it rain in the desert?","What's going on in Japan","The audio levels seem really low today"):
@@ -99,6 +108,29 @@ class PlainerTests(Base):
         for _ in range(5):
             self.ask("I had a wonderful holiday by the sea with my friends")
         self.assertLess(time.perf_counter()-start,1)
+
+
+class ShownWordsTests(unittest.TestCase):
+    def test_words_are_shown_but_never_carried_out(self):
+        from types import SimpleNamespace
+        import numpy as np
+        from live import Live
+        one = Live()
+        self.assertFalse(one.glimpses())  # No model yet, so also no graphics card.
+        one.whisper = SimpleNamespace(model=SimpleNamespace(device="cuda"))
+        self.assertTrue(one.glimpses())
+        one.transcribe = lambda *a: "Open the calcula"
+        one.capture, one.speech_start = True, time.monotonic()
+        one.dialogue.wake = True
+        one.glimpse(np.ones(9,dtype=np.float32),one.speech_start)
+        self.assertEqual(one.caption[1],"")  # Nobody said the name, so it isn't shown.
+        one.transcribe = lambda *a: "Pilot, open the calcula"
+        one.glimpse(np.ones(9,dtype=np.float32),one.speech_start-1)
+        self.assertEqual(one.caption[1],"")  # From an earlier sentence.
+        one.glimpse(np.ones(9,dtype=np.float32),one.speech_start)
+        self.assertEqual(one.caption[:2],("you","Pilot, open the calcula …"))
+        one.dialogue.pending = ["shut down computer"]
+        self.assertFalse(one.glimpses())
 
 
 class TimelyTests(Base):

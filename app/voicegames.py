@@ -3,6 +3,7 @@ import random
 import re
 
 import tracker
+import guessing
 import wordgames
 from organizer import number
 
@@ -121,4 +122,4 @@ def request(key):
         return Guess()
     if re.fullmatch(r"(?:let's |can we |i want to )?(?:play |start )?rock,? paper,? (?:and |or )?scissors",key):
         return Hands()
-    return tracker.game(key) or wordgames.request(key)
+    return tracker.game(key) or guessing.request(key) or wordgames.request(key)

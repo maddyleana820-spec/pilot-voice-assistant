@@ -120,6 +120,11 @@ def do_coins(times):
 
 # Places and prices ---------------------------------------------------------------------
 
+def do_traffic():
+    os.startfile("https://www.google.com/maps/@?api=1&map_action=map&layer=traffic")
+    return "Here's the traffic on a map."
+
+
 def do_map(what, way=False):
     os.startfile("https://www.google.com/maps/"+("dir/?api=1&destination=" if way else "search/?api=1&query=")+quote(what))
     return f"Here's the way to {what}." if way else f"Here's a map with {what}."
@@ -132,14 +137,17 @@ def do_price(coin, money):
     return f"One {coin} is {amount:,.0f} {money}." if amount>=100 else f"One {coin} is {amount:,.2f} {money}."
 
 
-def do_sky(what):
-    """Wind, sunshine strength, or the weather for several days, at the user's own place."""
+def do_sky(what, city=""):
+    """Wind, sunshine strength, or the weather for several days, at the user's own place or in another city."""
     home = everyday._config()
-    if "lat" not in home:
+    if not city and "lat" not in home:
         return "Which city should I use? Say, set my city to, and then its name."
-    units = home.get("units") or ("fahrenheit" if home.get("us") else "celsius")
     try:
-        data = everyday._fetch("api","forecast",latitude=home["lat"],longitude=home["lon"],timezone="auto",forecast_days=8,temperature_unit=units,wind_speed_unit="mph" if units=="fahrenheit" else "kmh",
+        place = everyday.find_city(city) if city else home
+        if not place:
+            return f"I couldn't find {city[:60]}."
+        units = home.get("units") or ("fahrenheit" if (home if "lat" in home else place).get("us") else "celsius")
+        data = everyday._fetch("api","forecast",latitude=place["lat"],longitude=place["lon"],timezone="auto",forecast_days=8,temperature_unit=units,wind_speed_unit="mph" if units=="fahrenheit" else "kmh",
                                current="wind_speed_10m,wind_gusts_10m",daily="weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max")
         daily, now = data["daily"], data["current"]
         if what=="wind":
@@ -156,7 +164,7 @@ def do_sky(what):
             if what=="week" and 0<i or what=="weekend" and name in ("Saturday","Sunday") and len(said)<2:
                 chance = daily["precipitation_probability_max"][i]
                 said.append(f"{name}, {everyday.CODES.get(daily['weather_code'][i],'changeable')}, {round(daily['temperature_2m_max'][i])} degrees"+(f", {chance} percent chance of rain" if (chance or 0)>=20 else ""))
-        return ". ".join(said)+"."
+        return (f"In {place['city']}: " if city else "")+". ".join(said)+"."
     except (OSError,ValueError,KeyError,IndexError,TypeError):
         return "I couldn't get the forecast. Check your internet connection."
 
@@ -171,6 +179,19 @@ def _times(words):
     return _TIMES.get(words) or number(words.removesuffix(" times"))
 
 
+_DAYS = r"(?:for |on |over |at |during )?(?:the |this |next |coming )*(week(?:end)?|(?:next |coming )?(?:few|seven|five|7|5) days|coming days)"
+
+
+def _outlook(key):
+    """The weather in another city for several days: (which days, city) or None."""
+    found = re.search(r"(?:^| )"+_DAYS+r"\b",key)
+    if not found:
+        return None
+    rest = (key[:found.start()]+key[found.end():]).strip(" ,")
+    m = re.fullmatch(r"(?:(?:tell me|show me|give me|check|what's|what is|what will|how's|how is|how will|will|is) )?(?:the )?(?:weather|forecast|it)(?: forecast| report)?(?: going to)?(?: be| rain| snow| look)?(?: like| nice| sunny)? (?:in|for|at) (?!the |an? |my |me\b)([^\d]{2,60})",rest)
+    return ("weekend" if found[1]=="weekend" else "week",m[1]) if m else None
+
+
 def request(t, key):
     """(name, details) for one of these requests, or None."""
     if re.fullmatch(r"(?:how (?:windy|strong) is (?:it|the wind)|is it windy|how much wind is there|what's the wind(?: speed)?(?: like)?)(?: outside| today| right now| now)*",key):
@@ -180,6 +201,11 @@ def request(t, key):
     m = re.fullmatch(r"(?:(?:what's|what will|how's|how will|will|is) (?:the )?(?:weather|forecast|it)(?: be| rain| snow| look| going to be| going to rain)?(?: like| nice)?|(?:the )?(?:weather|forecast)) (?:for |on |over |at )?(?:the |this |next )?(week(?:end)?|next few days|coming days)",key)
     if m:
         return "sky",("weekend" if m[1]=="weekend" else "week",)
+    if re.fullmatch(r"(?:how(?:'s| is)|what's|show(?: me)?|check|is there (?:any |a lot of |much )?)(?: the)?(?: live| current)? ?traffic(?: like| looking| report| map)?(?: (?:today|now|right now|outside|near me|around here|this morning|tonight))?|how bad is (?:the )?traffic(?: today| right now| now)?|traffic(?: report| map)?",key):
+        return "traffic",()
+    there = _outlook(key)
+    if there:
+        return "sky",there
     app = r"(?:the |my )?(?P<app>[a-z][\w ]{1,24}?)"
     m = re.fullmatch(r"(?P<how>mute|unmute|silence) "+app+r"(?: (?:only|app))?",key)
     if m and not _NOT_APPS.search(m["app"]):

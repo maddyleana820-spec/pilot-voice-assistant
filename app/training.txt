@@ -697,7 +697,7 @@ chat	I miss my best friend from high school
 chat	I miss the way older computers used to look.
 chat	I missed that meeting because I didn't see the notification in time.
 chat	I mostly stick to pop hits these days.
-chat	I need a good joke
+tell me a joke	I need a good joke
 chat	I need a recommendation for a short series I can finish in a day.
 chat	I need a study plan for my biology midterm
 chat	I need help understanding this complex theory
@@ -2197,8 +2197,8 @@ chat	do cats enjoy playing with laser pointers
 chat	do hamsters need a lot of space
 chat	do you have a funny story
 chat	do you have any idea how much time is left
-chat	do you have any jokes for me
-chat	do you have any jokes today
+tell me a joke	do you have any jokes for me
+tell me a joke	do you have any jokes today
 chat	do you know how many minutes are remaining
 chat	does anyone know how to view the automation list
 chat	does the computer do these things by default
@@ -2210,11 +2210,11 @@ chat	explain the greenhouse effect
 chat	explain the process of oxidation
 chat	explain the significance of the magna carta
 chat	explain the water cycle in simple terms
-chat	give me a funny joke
+tell me a joke	give me a funny joke
 chat	give me a funny story
-chat	give me a joke
+tell me a joke	give me a joke
 chat	give me a joke about a spider
-chat	give me a joke right now
+tell me a joke	give me a joke right now
 chat	give me a recipe for spicy chicken curry
 chat	give me a timeline of the middle ages
 chat	give me some facts about ancient egypt
@@ -2224,7 +2224,7 @@ chat	good morning
 chat	good to hear that
 chat	good to see you
 chat	got a story for me
-chat	got any jokes
+tell me a joke	got any jokes
 chat	have a good one
 chat	have a great day
 chat	have a wonderful afternoon
@@ -2332,7 +2332,7 @@ chat	some people say you can see everything in the settings
 chat	some programs run updates automatically without asking
 chat	someone told me that the timer stays on for an hour
 chat	tell me a bedtime story
-chat	tell me a joke
+tell me a joke	tell me a joke
 chat	tell me a joke about a cat
 chat	tell me a joke about a duck
 chat	tell me a joke about a ghost
@@ -8790,3 +8790,473 @@ other	Which Windows version do I have
 other	Open the control panel
 other	Check my Google calendar
 other	Read my email
+what lists do i have	What lists do I have
+what lists do i have	Which lists have I made
+what lists do i have	Show me all my lists
+what lists do i have	Tell me the names of my lists
+what lists do i have	How many lists are there
+what lists do i have	Do I have any lists saved
+what lists do i have	What lists did I create
+what lists do i have	Read out which lists exist
+what lists do i have	List my lists
+what lists do i have	Can I see every list I've got
+what lists do i have	Which lists are you keeping for me
+what lists do i have	Remind me what lists I started
+what lists do i have	I forgot what lists I have
+what lists do i have	Any lists in there
+what lists do i have	Go through my lists
+what lists do i have	What kinds of lists have I got
+what lists do i have	Give me an overview of my lists
+what lists do i have	Are there any lists at all
+what lists do i have	Which list was I using
+what lists do i have	My lists please
+list my alarms	List my alarms
+list my alarms	What alarms are set
+list my alarms	When will I be woken up
+list my alarms	Is my alarm on
+list my alarms	Did I set an alarm for tomorrow
+list my alarms	What time does my alarm ring
+list my alarms	Do I have an alarm
+list my alarms	Show me the alarms
+list my alarms	Am I going to be woken up tomorrow
+list my alarms	Double check my alarm
+list my alarms	Is there an alarm for the morning
+list my alarms	Tell me when my alarm goes off
+list my alarms	Read me my alarm times
+list my alarms	Which alarms are active
+list my alarms	Check that my alarm is set
+list my alarms	How many alarms do I have
+list my alarms	When does the alarm go
+list my alarms	Are any alarms on
+list my alarms	Make sure I have an alarm for tomorrow
+list my alarms	What's my wake up time
+tell me a joke	Make me laugh
+tell me a joke	I could use a laugh
+tell me a joke	Say something funny
+tell me a joke	Do you know a funny one
+tell me a joke	Another joke please
+tell me a joke	Cheer me up with a joke
+tell me a joke	One more joke
+tell me a joke	Give me your best joke
+tell me a joke	Hit me with a joke
+tell me a joke	Know any good puns
+tell me a joke	Tell me something that will make me giggle
+tell me a joke	I want to hear a joke
+tell me a joke	Crack a joke
+tell me a joke	Tell us a joke
+tell me a joke	Be funny for a second
+tell me a joke	Do you have a dad joke
+tell me a joke	Joke time
+tell me a joke	Tell the kids a joke
+sing me a song	Sing me a song
+sing me a song	Can you sing something
+sing me a song	Sing for me
+sing me a song	Sing a little tune
+sing me a song	I want to hear you sing
+sing me a song	Give us a song yourself
+sing me a song	Do you sing
+sing me a song	Sing me a lullaby
+sing me a song	Hum something for me
+sing me a song	Show me your singing voice
+sing me a song	Sing anything
+sing me a song	Would you sing to me
+sing me a song	Let me hear you sing
+sing me a song	Sing one of your own songs
+sing me a song	Go on, sing
+unmute	Unmute
+unmute	Turn the sound back on
+unmute	Bring the sound back
+unmute	I can't hear anything, unmute it
+unmute	Sound on again
+unmute	Give me my sound back
+unmute	Unmute the computer
+unmute	Put the sound back on
+unmute	Take it off mute
+unmute	Undo the mute
+unmute	Switch the audio on again
+unmute	Let me hear it again
+unmute	Get the audio going again
+unmute	Un-silence the laptop
+unmute	Sound back please
+unmute	Stop muting
+unmute	You can unmute now
+unmute	The speakers are muted, turn them on
+full screen	Full screen
+full screen	Make it full screen
+full screen	Go full screen
+full screen	Fill the whole screen with this
+full screen	Put this in fullscreen mode
+full screen	I want to see this on the whole screen
+full screen	Blow this up to full screen
+full screen	Make the video fill the screen
+full screen	Switch to full screen
+full screen	Show it full size
+full screen	Get rid of the edges and use the whole screen
+full screen	Full screen this video
+full screen	Expand it to the full display
+full screen	Leave full screen
+full screen	Get out of full screen
+clear browsing data	Clear browsing data
+clear browsing data	Delete my browser history
+clear browsing data	Wipe my browsing history
+clear browsing data	Clear my cookies
+clear browsing data	Empty the browser cache
+clear browsing data	I want to erase my history in Chrome
+clear browsing data	Remove the websites I visited
+clear browsing data	Clean out my browser data
+clear browsing data	Clear the cache
+clear browsing data	Get rid of my search history
+clear browsing data	Delete the cookies and cache
+clear browsing data	Take me to where I can clear my history
+read my sticky notes	Read my sticky notes
+read my sticky notes	What do my sticky notes say
+read my sticky notes	Tell me what's on the stickies
+read my sticky notes	What did I stick on the screen
+read my sticky notes	Read the sticky note out loud
+read my sticky notes	Go through my sticky notes
+read my sticky notes	What's written on my sticky note
+read my sticky notes	Read out the yellow notes
+read my sticky notes	Any sticky notes for me
+read my sticky notes	What are the notes on my desktop
+read my sticky notes	Tell me my stickies
+read my sticky notes	Have I got sticky notes
+show my sticky notes	Show my sticky notes
+show my sticky notes	Bring back my sticky notes
+show my sticky notes	Put my stickies on the screen
+show my sticky notes	Where did my sticky notes go
+show my sticky notes	I want to see my sticky notes
+show my sticky notes	Display the sticky notes again
+show my sticky notes	Open my sticky notes
+show my sticky notes	Unhide my stickies
+show my sticky notes	Get my sticky notes back on the desktop
+show my sticky notes	Let me see the stickies
+show my sticky notes	Sticky notes on screen please
+show my sticky notes	Pull up the sticky notes
+give me a journal prompt	Give me a journal prompt
+give me a journal prompt	What should I write in my journal
+give me a journal prompt	I don't know what to write in my diary
+give me a journal prompt	Give me an idea for my diary
+give me a journal prompt	I need something to journal about
+give me a journal prompt	Suggest a question for my journal
+give me a journal prompt	Help me start my diary entry
+give me a journal prompt	A writing prompt for tonight please
+give me a journal prompt	What could I write about today in my diary
+give me a journal prompt	Ask me something for my journal
+give me a journal prompt	Journal idea please
+give me a journal prompt	I'm stuck on my journal
+truth or dare	Truth or dare
+truth or dare	Let's do truth or dare
+truth or dare	Can we play truth or dare
+truth or dare	Start a round of truth or dare
+truth or dare	Ask us truth or dare
+truth or dare	Truth or dare with my friends
+truth or dare	I want a truth or dare question
+truth or dare	Give us a dare
+truth or dare	Give me a truth question
+truth or dare	We're bored, truth or dare
+truth or dare	Next truth or dare
+truth or dare	Do truth or dare for the party
+how many days are left in the year	How many days are left in the year
+how many days are left in the year	How long until the year is over
+how many days are left in the year	How many days until new year
+how many days are left in the year	When is the year finished, how many days
+how many days are left in the year	How much of the year is left
+how many days are left in the year	Days remaining this year
+how many days are left in the year	Tell me how many days this year still has
+how many days are left in the year	How close are we to the end of the year
+how many days are left in the year	How many more days till the year ends
+how many days are left in the year	Count the days left in this year
+how many days are left in the year	Is the year almost over, how many days
+how many days are left in the year	How many days before the year ends
+what week is it	What week is it
+what week is it	Which week of the year are we in
+what week is it	What's the week number
+what week is it	Week number please
+what week is it	Tell me the number of this week
+what week is it	What calendar week is this
+what week is it	Which week number is it now
+what week is it	What number week is it
+what week is it	Do you know the week number
+what week is it	How many weeks into the year are we
+what week is it	Current week number
+what week is it	What week of the year is this
+play live radio	Play live radio
+play live radio	Turn the radio on
+play live radio	Put on the radio
+play live radio	I want to hear the radio
+play live radio	Start some radio
+play live radio	Can we have the radio on
+play live radio	Radio please
+play live radio	Listen to a radio station
+play live radio	Let's have some radio in the background
+play live radio	Switch the radio on
+play live radio	Find a radio station and play it
+play live radio	Any radio station will do
+undo	Undo
+undo	Undo that
+undo	Take back what I just did
+undo	Reverse the last change
+undo	Go back one change
+undo	Oops, undo it
+undo	I made a mistake, undo
+undo	Undo my last edit
+undo	Put it back how it was before my last change
+undo	Revert that change
+undo	Cancel the last edit I made
+undo	I didn't mean to do that, undo
+save the file	Save the file
+save the file	Save this
+save the file	Save my work
+save the file	Save the document
+save the file	Please save what I have so far
+save the file	Make sure this is saved
+save the file	Save my changes
+save the file	Can you save it for me
+save the file	Save before I lose it
+save the file	Store my changes in the file
+save the file	Save the file I'm working on
+save the file	Save it now
+refresh the page	Refresh the page
+refresh the page	Reload this page
+refresh the page	Load the page again
+refresh the page	The page is stuck, reload it
+refresh the page	Refresh this
+refresh the page	Reload the website
+refresh the page	Refresh the browser
+refresh the page	Can you reload it
+refresh the page	Try loading the page again
+refresh the page	Update the page
+refresh the page	Refresh my tab
+refresh the page	Hit refresh
+when is my next event	When am I meeting someone next
+when is my next event	What do I have after this
+when is my next event	How long until my next meeting
+when is my next event	What's my following appointment
+when is my next event	Where do I need to be next
+when is my next event	Is something coming up soon
+when is my next event	Upcoming event please
+when is my next event	Do I have a meeting coming up
+when is my next event	What is the very next thing on my calendar
+when is my next event	Next event
+when is my next event	Tell me what's next on the schedule
+when is my next event	When's my upcoming appointment
+when is my next event	What meeting is coming up
+what's on my calendar	What's happening on my calendar
+what's on my calendar	Am I busy today
+what's on my calendar	Look at my calendar
+what's on my calendar	How full is my day
+what's on my calendar	What appointments are there
+what's on my calendar	Tell me about my day's meetings
+what's on my calendar	How many meetings today
+what's on my calendar	Do I have anything on today
+what's on my calendar	Give me my schedule
+what's on my calendar	What am I doing today according to my calendar
+what's on my calendar	Is there a meeting today
+what's on my calendar	What events do I have
+how windy is it	How hard is the wind blowing
+how windy is it	Will my hat blow off outside
+how windy is it	Can I fly a kite in this wind
+how windy is it	What's the wind speed
+how windy is it	Is the wind bad
+how windy is it	Are there strong gusts
+how windy is it	How gusty is it
+how windy is it	Is it breezy out there
+how windy is it	Check the wind
+how windy is it	Would an umbrella survive this wind
+what's the uv index	How strong is the sun
+what's the uv index	Will I get sunburned today
+what's the uv index	Is the sun dangerous right now
+what's the uv index	UV level please
+what's the uv index	Should I put on sun cream
+what's the uv index	Is it safe to sit in the sun
+what's the uv index	Can I sunbathe now
+what's the uv index	Check the UV
+what's the uv index	Tell me the UV rating
+what's the weather this week	How's the week looking weather-wise
+what's the weather this week	Weather for the next seven days
+what's the weather this week	Give me the weekly forecast
+what's the weather this week	Will the weather be good this week
+what's the weather this week	Seven day forecast
+what's the weather this week	What will the weather do this week
+what's the weather this week	How does the weather look for the coming days
+what's the weather this week	Forecast for the whole week
+what's the weather this week	What's the outlook for this week
+what's the weather this week	Is it going to be nice all week
+what's the weather this week	Tell me the weather for the coming week
+will it rain this weekend	How's the weather this weekend
+will it rain this weekend	Weekend weather please
+will it rain this weekend	Will Saturday be dry
+will it rain this weekend	Is it going to be a wet weekend
+will it rain this weekend	Can we have a picnic this weekend
+will it rain this weekend	What's the forecast for Saturday and Sunday
+will it rain this weekend	Is rain expected at the weekend
+will it rain this weekend	Good weather for the weekend
+will it rain this weekend	Should I plan something outside this weekend
+will it rain this weekend	Weekend forecast
+how much did I sleep this week	Am I getting enough sleep
+how much did I sleep this week	My hours of sleep this week
+how much did I sleep this week	How many hours a night did I sleep
+how much did I sleep this week	How long did I sleep on average
+how much did I sleep this week	Was my sleep okay this week
+how much did I sleep this week	Check my sleep log
+how much did I sleep this week	Look at my sleep
+how much did I sleep this week	Report on my sleep
+how much did I sleep this week	How well have I been sleeping
+how much did I sleep this week	Sleep stats please
+how was my mood this week	How happy was I this week
+how was my mood this week	What does my mood look like
+how was my mood this week	Check my mood log
+how was my mood this week	Mood report please
+how was my mood this week	Have I been in a bad mood lately
+how was my mood this week	How were my moods
+how was my mood this week	Did I feel good this week
+how was my mood this week	Look at how I've been feeling
+how was my mood this week	How's my mood been
+how was my mood this week	Mood for the last few days
+new tab	New tab
+new tab	Give me a new tab
+new tab	Open a blank tab
+new tab	One more tab please
+new tab	Can I have a fresh tab
+new tab	Another tab
+record screen	Record screen
+record screen	Start recording my screen
+record screen	Record what's on my screen
+record screen	I want to film my screen
+record screen	Make a screen recording
+record screen	Record this game
+record screen	Video capture my desktop
+record screen	Record what I'm doing
+record screen	Start the screen recorder
+record screen	Stop the screen recording
+go to top	Go to top
+go to top	Jump to the beginning of the page
+go to top	Take me to the top of this
+go to top	Go up to the start
+go to top	Top of the page
+go to top	Return to the top
+go to top	Scroll to the very top
+go to top	Move to the start of the document
+go to top	All the way up please
+go to top	Get me back to the top
+go to bottom	Go to bottom
+go to bottom	Jump to the end of the page
+go to bottom	Go down to the end
+go to bottom	Bottom of the page
+go to bottom	Scroll to the very end
+go to bottom	Skip to the end of the document
+go to bottom	All the way down please
+go to bottom	Get to the last part of the page
+go to bottom	Move to the bottom
+go to bottom	Show me the end of this page
+print page	Print page
+print page	Can you print it
+print page	Make a paper copy
+print page	Get me a printout
+print page	Print what's open
+print page	Put this on paper
+print page	Start printing this
+bookmark page	Bookmark page
+bookmark page	Bookmark this
+bookmark page	Add this page to my bookmarks
+bookmark page	Save this site to favorites
+bookmark page	Put this in my favorites
+bookmark page	Star this page
+bookmark page	I want to bookmark this website
+bookmark page	Add a bookmark here
+bookmark page	Make this a bookmark
+bookmark page	Keep this site in my bookmarks
+bookmark page	Favorite this page
+bookmark page	Bookmark the site I'm on
+show my links	Where are my saved links
+show my links	Open my list of links
+show my links	Give me my links
+show my links	What pages have I saved
+show my links	Tell me the links I saved
+show my links	All my saved addresses
+show my links	My links please
+what can I click	What buttons are there
+what can I click	Which links can I press
+what can I click	What are the things I can press here
+what can I click	What can I press
+what can I click	Tell me what's clickable
+what can I click	What options can I click here
+what can I click	Name the buttons
+what can I click	What can be clicked in this window
+what can I click	Show me what I can press
+move this window to the other screen	Send this window to the other display
+move this window to the other screen	Throw this over to the other monitor
+move this window to the other screen	Shift this to my second screen
+move this window to the other screen	Move it across to the other screen
+move this window to the other screen	I want this on the other monitor
+move this window to the other screen	Take this window to the next screen
+move this window to the other screen	Other monitor please
+move this window to the other screen	Swap this to the second display
+move this window to the other screen	Push the window to my external monitor
+move this window to the other screen	This belongs on the other screen
+how big is my downloads folder	What's the size of the downloads folder
+how big is my downloads folder	Is my downloads folder huge
+how big is my downloads folder	How many gigabytes are in downloads
+how big is my downloads folder	How large is downloads
+how big is my downloads folder	Tell me the size of my downloads
+how big is my downloads folder	How full is the downloads folder
+how big is my downloads folder	Check how big downloads is
+how big is my downloads folder	Size of downloads please
+how big is my downloads folder	Downloads folder size
+what's my name	Do you remember my name
+what's my name	What name do you have for me
+what's my name	Who are you talking to
+what's my name	Can you tell me my name
+what's my name	Have I told you my name
+what's my name	Remember what I'm called
+what's my name	My name, what is it
+other	Undo the damage from the storm in my game
+other	Clear my throat
+other	Save the date for our wedding in June
+other	Refresh my memory about the French Revolution
+other	Sing along with me later at the concert
+other	Print money in Monopoly
+other	Book the big list of restaurants
+other	Write a joke into the birthday card
+other	Alarm the neighbours
+other	Call the radio station and request a song
+other	Unmute John in the meeting
+other	Bookmark page 57 of the novel for me
+other	Top up my phone credit
+other	Find someone to fix the bottom step
+other	Record a voice message for Anna
+other	Week after week it goes on, tell Sam that
+other	Put sticky tape on the shopping list
+other	Fill in the full screen protector order
+other	Schedule a dare for my brother
+other	Truthfully answer my email to Bob
+chat	My brother always tells the same joke
+chat	She sang a beautiful song at the wedding
+chat	The radio station played my favourite band
+chat	I wrote in my journal for an hour
+chat	He dared me to eat a chilli
+chat	I bought sticky notes at the shop
+chat	The year went by so fast
+chat	We had a week full of meetings
+chat	My alarm didn't go off this morning
+chat	I wish I could undo that decision
+chat	She saved the file on the wrong drive
+chat	The page was torn out of the book
+chat	He was muted for the whole call
+chat	I like watching films in full screen
+chat	My calendar is a paper one from my aunt
+chat	Lists help me stay calm
+chat	The wind took down our fence
+chat	I got sunburned last summer
+chat	My printer is out of ink again
+chat	The sleep app on my watch is wrong
+chat	His jokes are never funny
+chat	What a week it has been
+chat	I used to sing in a choir
+chat	Browsing history class was fun
+chat	I have three monitors at work
+chat	The bookmark fell out of my novel
+chat	I prefer radio to television
+chat	She keeps a journal by her bed
+chat	We played truth or dare at camp
+chat	The button on my coat came off
