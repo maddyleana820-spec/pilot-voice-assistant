@@ -30,10 +30,10 @@ RISKY = {"restart computer","shut down computer","empty recycle bin"}  # Unsaved
 ASK = {"restart computer":"restart the computer","shut down computer":"shut down the computer","empty recycle bin":"empty the recycle bin for good"}
 TRICKS = {"dance","spin","jump","wave","take a walk","come here","go home"}
 ALSO = {
-    "battery status":r"(?:how much|what's (?:my|the)|what is (?:my|the)|check (?:my|the)|show (?:my|the))?\s*battery(?: (?:level|percentage|status|life|do i have|is left|have i got))*(?: left)?|how's (?:my|the) battery|am i (?:charging|plugged in)|is (?:it|my laptop|the laptop) (?:charging|plugged in)",
+    "battery status":r"(?:how much|what's (?:my|the)|what is (?:my|the)|check (?:my|the)|show (?:my|the))?\s*battery(?: (?:level|percentage|status|life|do i have|is left|have i got))*(?: left)?|how's (?:my|the) battery|how long (?:will|does) (?:my |the )?(?:battery|laptop) last(?: on battery)?|am i (?:charging|plugged in)|is (?:it|my laptop|the laptop) (?:charging|plugged in)",
     "storage status":r"(?:how much|check (?:my|the)|what's my|show (?:my|the))?\s*(?:free )?(?:disk |storage |hard drive )?(?:space|storage)(?: (?:do i have|is left|have i got|is free))*(?: left)?|how full is (?:my|the) (?:disk|drive|storage|c drive)",
-    "computer usage":r"(?:what's|what is|check|show|how's) (?:my |the )?(?:cpu|ram|memory|gpu|system|computer|pc)(?: usage)?|(?:cpu|ram|memory|gpu|system) usage|how much (?:ram|memory|cpu) (?:am i using|is (?:being )?used|is in use)|why is my (?:computer|pc|laptop) (?:so )?slow|what's (?:slowing down|using up) my (?:computer|pc|laptop|memory|ram)",
-    "computer specs":r"(?:what are|tell me|show|list|what's) (?:my |the )?(?:(?:pc|computer|laptop|system)(?:'s)? )?(?:specs|specifications)|what (?:graphics card|gpu|processor|cpu|laptop|computer|pc) do i have|how much ram do i have|(?:pc|computer|laptop|system) specs",
+    "computer usage":r"(?:what's|what is|check|show|how's) (?:my |the )?(?:cpu|ram|memory|gpu|system|computer|pc)(?: usage)?|(?:cpu|ram|memory|gpu|system) usage|how much (?:ram|memory|cpu) (?:am i using|is (?:being )?used|is in use)|why is my (?:computer|pc|laptop) (?:so )?slow|how much (?:ram|memory) is (?:free|left)|what's using my (?:processor|cpu|graphics card|gpu)|what's (?:slowing down|using up) my (?:computer|pc|laptop|memory|ram)",
+    "computer specs":r"(?:what are|tell me|show|list|what's) (?:my |the )?(?:(?:pc|computer|laptop|system)(?:'s)? )?(?:specs|specifications)|what (?:graphics card|gpu|processor|cpu|laptop|computer|pc) do i have|how much ram do i have|what(?:'s| is) my (?:graphics card|gpu|processor|cpu)|(?:pc|computer|laptop|system) specs",
     "list open apps":r"(?:what|which)(?:'s| is| are)?(?: (?:apps|programs|windows|applications))?(?: are| is)?(?: currently)? (?:open|running)(?: right now)?|(?:list|show)(?: me)?(?: my| the| all)?(?: open| running)? (?:apps|programs|windows)",
     "read clipboard":r"(?:what's|what is|read|show|tell me what's) (?:on |in )?(?:my |the )?clipboard|what did i (?:just )?copy|read what i copied",
     "list games":r"(?:what|which) (?:steam )?games (?:do i have|are installed|have i got)(?: installed)?|(?:list|show)(?: me)? my (?:steam )?games|(?:my )?game library",
@@ -71,7 +71,7 @@ def request(text):
     t = re.sub(r"^(?:(?:please|can you|could you|would you|will you|just)\s+)+|(?:,? please| for me| right now)+$","",text.replace("’","'").strip(" .!?"),flags=re.I)
     key = t.lower()
     m = re.fullmatch(r"(minimi[sz]e|maximi[sz]e|restore|hide|show|bring up|bring back|switch to|focus on|focus|unhide) (?:the |my )?(.{2,40}?)(?: (?:app|window|program))?",key)
-    if m and m[2] not in ("window","this","it","this window","windows","that","desktop","everything","all","all windows","me") and not re.search(r"\b(?:tone|style|voice|news|tasks?|timers?|alarms?|reminders?|celsius|fahrenheit|list|me|how|what|headlines)\b",m[2]):
+    if m and m[2] not in ("window","this","it","this window","windows","that","desktop","everything","all","all windows","me") and not re.search(r"\b(?:mode|theme|tone|style|voice|news|tasks?|timers?|alarms?|reminders?|celsius|fahrenheit|list|me|how|what|headlines)\b",m[2]):
         verb = _VERB.get(m[1],m[1])
         if m[1] in ("minimize","minimise","maximize","maximise","switch to","bring up") or windows.match(m[2],windows.windows())[0]:  # "Show" and "hide" have many other meanings.
             return "window",verb,m[2]

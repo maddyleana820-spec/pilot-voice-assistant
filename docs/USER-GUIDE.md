@@ -140,6 +140,10 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 
 - **Sums and planning.** "Solve 2x plus 5 equals 15", "What's the average of 4, 8 and 15?", "Split Anna, Ben, Cara and Dan into two teams", "When it's 5 PM in London, what time is it here?" and "Make a packing list for a beach trip". The time in another city needs the internet.
 - **Looking back.** "Good night" tells you when your alarm rings and what's planned for the morning. "How was my week?" sums up water, habits, focus time, spending and screen time.
+- **Around the house.** "I put my keys in the drawer", later "Where are my keys?" Also "I parked on level 3". This stays on your computer.
+- **Quick answers.** "What's the tip on 48 dollars?", "Split 90 euros between 4 people with 10 percent tip", "What's 255 in binary?", "What's the volume of a box 2 by 3 by 4?"
+- **Folders and Windows.** "How big is my downloads folder?", "Create a folder called holiday", "Make a text file called ideas", "Switch to dark mode", "Show me pictures of a red panda" and "Run a speed test". The test downloads a few megabytes from Cloudflare.
+- **Every day.** "Every day at 7 am tell me the weather" now works too, and "Start my morning routine" reads your briefing.
 - **Timers on the screen.** A running timer counts down beside the robot. Turn it off in Settings, Robot.
 - **Weak charger.** Pilot tells you once when the battery goes down although the laptop is plugged in.
 

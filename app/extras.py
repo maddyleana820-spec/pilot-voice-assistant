@@ -11,6 +11,7 @@ import time
 from urllib.parse import urlencode
 from urllib.request import Request
 
+import basics
 import calm
 import clever
 import desk
@@ -28,8 +29,8 @@ import youtube
 from organizer import NUMBERS, TENS, number
 from outside import urlopen
 
-ONLINE = {"currency","time_in",*wordplay.ONLINE,*kitchen.ONLINE,*handy.ONLINE,*clever.ONLINE}
-PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever)  # Where the other do_ functions are.
+ONLINE = {"currency","time_in",*wordplay.ONLINE,*kitchen.ONLINE,*handy.ONLINE,*clever.ONLINE,*basics.ONLINE}
+PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever,basics)  # Where the other do_ functions are.
 SWITCHES = queue.Queue()  # Menu entries to turn on or off, handled by the robot.
 SHOW = queue.Queue()  # ("pet", what it should do) or ("game", which one), also for the robot.
 
@@ -120,7 +121,7 @@ def _unit(word, table):
 def conversion(key):
     key = re.sub(r"([$€£])(\d[\d.,]*)",lambda m:m[2].rstrip(".,")+{"$":" dollars","€":" euros","£":" pounds"}[m[1]],re.sub(r"(?<=\d),(?=\d{3}\b)","",key)).replace("°"," degrees ")
     key = " ".join(re.sub(r"(?<=\d)(?=[a-z])"," ",key).split())
-    m = re.fullmatch(r"how (?:many|much) (.+?) (?:are|is)(?: there)? in (?:(-?[\d.]+|\w+) )?(.+)",key)
+    m = re.fullmatch(r"how (?:many|much) (.+?)(?: are| is)?(?: there)? in (?:(-?[\d.]+|\w+) )?(.+)",key)
     if m:
         target, amount, source = m[1], m[2] or "1", m[3]
     else:
@@ -421,7 +422,7 @@ def request(text):
     """(name, details) for one of these requests, or None."""
     t = re.sub(r"^(?:(?:please|can you|could you|would you|tell me)\s+)+|,? please$","",text.replace("’","'").strip().rstrip(".!?"),flags=re.I).strip()
     key = " ".join(t.lower().split())
-    found = calm.request(t,key) or youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key)
+    found = calm.request(t,key) or youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key) or basics.request(t,key)
     if found:
         return found
     m = re.fullmatch(r"(?:read|show|list|what are|check)(?: me)?(?: my| the| all my)? notes(?: (?:about|on) (.+))?|what did i (?:note|write down)(?: about (.+))?",key)
@@ -454,6 +455,11 @@ def request(text):
     m = re.fullmatch(r"(start|stop|check|end|reset|restart) (?:the |a |my )?stop ?watch",key)
     if m:
         return "stopwatch",({"end":"stop","reset":"start","restart":"start"}.get(m[1],m[1]),)
+    if re.fullmatch(r"how long has the stopwatch been (?:running|going|on)|how long is the stopwatch(?: at)?|set (?:a|the) stopwatch",key):
+        return "stopwatch",("start" if key.startswith("set") else "check",)
+    m = re.fullmatch(r"(?:pick|choose|draw)(?: me)? (?:a |one )?(?:random )?(?:name|one|person|winner) (?:from|out of|of|between|among)[: ]+(.{3,200})",key)
+    if m and len(clever._names(m[1]))>1:
+        return "luck",("choice",*clever._names(m[1]))
     if key in ("what's the stopwatch at","how long has it been","what does the stopwatch say"):
         return "stopwatch",("check",)
     m = re.fullmatch(r"help me focus(?: for (.+))?()()|(?:start |begin |let's )?(?:a |do a )?(?:focus(?: (?:mode|time|session|timer))?|pomodoro)(?: (?:for|of) (.+))?|(?:start |begin )?(?:a )?(.+?) (?:focus|pomodoro)(?: (?:session|timer|time))?",key)

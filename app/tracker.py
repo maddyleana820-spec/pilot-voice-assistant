@@ -23,6 +23,7 @@ def _db():
     con.execute("CREATE TABLE IF NOT EXISTS spent (id INTEGER PRIMARY KEY, day TEXT, amount REAL, money TEXT, what TEXT, gone INTEGER DEFAULT 0)")
     con.execute("CREATE TABLE IF NOT EXISTS birthdays (name TEXT PRIMARY KEY, month INTEGER, day INTEGER)")
     con.execute("CREATE TABLE IF NOT EXISTS cards (id INTEGER PRIMARY KEY, front TEXT, back TEXT, box INTEGER DEFAULT 0, due TEXT DEFAULT '')")
+    con.execute("CREATE TABLE IF NOT EXISTS places (name TEXT PRIMARY KEY, place TEXT, day TEXT)")
     con.execute("CREATE TABLE IF NOT EXISTS snippets (name TEXT PRIMARY KEY, text TEXT)")
     return con
 
@@ -441,6 +442,12 @@ def request(t, key):
     m = re.fullmatch(r"(?:track|add|start|keep track of|follow) (?:(?:a|the|my) (?:new )?habit(?: called| of| named)?:? (.{2,40})|(.{2,40}?) (?:as|to) (?:a |my )?(?:new |daily )?habits?)|new habit:? (.{2,40})",key)
     if m:
         return "habit_add",(re.sub(r"^my ","",m[1] or m[2] or m[3]),)
+    m = re.fullmatch(r"(?:track|keep track of|note|remember) (?:whether|if) i (.{2,40}?)(?: or not)? (?:every ?day|each day|daily)",key)
+    if m:
+        return "habit_add",(m[1],)
+    m = re.fullmatch(r"(?:(?:yes|yep|yeah|okay|ok),? )?i(?:'ve| have)? (?:just )?(.{2,40}?)(?: for)?(?: today)?,? (?:so |and |please )?(?:tick|check|mark|cross) (?:it|that) (?:off|done|as done)",key)
+    if m and _habit(m[1]):
+        return "habit_done",(_habit(m[1]),)
     m = re.fullmatch(r"(?:mark|check off|tick off) (?:my )?(.{2,40}?)(?: habit)?(?: as)?(?: done)?(?: for)?(?: today)?|i(?:'ve| have)? (?:did|done|finished|completed) (?:my )?(.{2,40}?)(?: habit)?(?: for)?(?: today)?",key)
     if m and ("habit" in key or _habit(m[1] or m[2])) and "task" not in key:
         return "habit_done",(m[1] or m[2],)
@@ -517,4 +524,4 @@ def backup():
 def export():
     """Everything here as readable text, for the user's own backup."""
     with closing(_db()) as con:
-        return json.dumps({"saved":datetime.now().isoformat(timespec="minutes"),**{{"kept":"habits"}.get(name,name):con.execute(f"SELECT * FROM {name}").fetchall() for name in ("counted","kept","spent","birthdays","cards","snippets")}},ensure_ascii=False,indent=1)
+        return json.dumps({"saved":datetime.now().isoformat(timespec="minutes"),**{{"kept":"habits"}.get(name,name):con.execute(f"SELECT * FROM {name}").fetchall() for name in ("counted","kept","spent","birthdays","cards","snippets","places")}},ensure_ascii=False,indent=1)

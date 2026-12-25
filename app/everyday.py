@@ -423,7 +423,8 @@ def later(text):
     t = re.sub(r"^(?:please |can you |could you |would you )+|,? please$","",t.strip().rstrip(".!?"),flags=re.I).strip()
     t = re.sub(r"^when it(?:'s| is| gets) (?=\w+(?::\d\d)?(?: ?[ap]m| o'?clock)\b)","at ",t,flags=re.I)
     t = re.sub(r" from now\b","",re.sub(r"^((?:\w+ ){1,3}(?:minutes?|hours?|seconds?)) from now\b",r"in \1",t,flags=re.I),flags=re.I)
-    if re.search(r"\b(?:remind|timer|alarm|wake me|weather|focus|calculate|convert)\b|^(?:what|who|when|where|why|how|is|are|will|do|does|add|take a note)\b",t,re.I):
+    every = re.match(r"(?:every|each)\b",t,re.I)  # "Every day at 7 tell me the weather" is a plan, "weather in ten minutes" isn't.
+    if re.search(r"\b(?:remind|timer|alarm|wake me|focus|calculate|convert)\b"+("" if every else r"|\bweather\b")+r"|^(?:what|who|when|where|why|how|is|are|will|do|does|add|take a note)\b",t,re.I):
         return None
     tidy = lambda words:re.sub(r"^(?:then |please |and )","",words.strip(" ,"),flags=re.I)
     days, part, rest = take_repeat(t)

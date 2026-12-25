@@ -115,7 +115,7 @@ class Hands:
 
 
 def request(key):
-    if re.fullmatch(r"(?:let's |can we |i want to )?(?:play |do |start |give me )?(?:a |the |some )?(?:quiz|trivia|quiz game|trivia game|quiz me|trivia quiz)|(?:quiz|test) me",key):
+    if re.fullmatch(r"(?:let's |can we |i want to )?(?:play |do |start |give me )?(?:a |the |some )?(?:quiz|trivia(?: questions?)?|quiz questions?|quiz game|trivia game|quiz me|trivia quiz)|(?:quiz|test) me",key):
         return Quiz()
     if re.fullmatch(r"(?:let's |can we |i want to )?(?:play |start )?(?:the )?(?:guess(?:ing)? (?:the |a |my )?(?:number|game)|number guessing game)",key):
         return Guess()

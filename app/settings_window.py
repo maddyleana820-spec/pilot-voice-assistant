@@ -84,6 +84,8 @@ EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left ·
             ("Move and focus","Start a 10 minute workout · Let's do a stretching break · Stop the workout · Focus for 25 minutes · How much did I focus this week?"),
             ("Handy","Make a QR code for what I copied · How far is Paris from London? · Monthly payment for a loan of 500000 at 8 percent over 5 years · How long does it take to drive 240 km at 80 km per hour? · What's SOS in Morse code? · Start a metronome at 100 beats per minute"),
             ("Sums and planning","Solve 2x plus 5 equals 15 · What's the average of 4, 8 and 15? · Split Anna, Ben, Cara and Dan into two teams · When it's 5 PM in London, what time is it here? · Make a packing list for a beach trip"),
+            ("Around the house","I put my keys in the drawer · Where are my keys? · Split 90 euros between 4 people with 10 percent tip · What's the tip on 48 dollars? · What's 255 in binary? · What's the area of a circle with radius 5?"),
+            ("Folders and Windows","How big is my downloads folder? · Create a folder called holiday · Make a text file called ideas · Switch to dark mode · Run a speed test · Show me pictures of a red panda"),
             ("Looking back","Good night · How was my week?"),
             ("Just for fun","Give me a quote · Word of the day · Tell me a tongue twister · Would you rather · What should we talk about?"),
             ("Texts you use often","Copy a text, then: Save my clipboard as address · Paste my address"),

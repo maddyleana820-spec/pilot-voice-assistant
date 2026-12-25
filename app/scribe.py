@@ -26,6 +26,7 @@ def request(text):
     if MARK.fullmatch(t):
         return ("mark",)
     m = re.fullmatch(rf"(?:take|start|begin|write)(?: taking)?(?: the| some)? (?:(?:{_THING}|minutes)(?:'s)? )?notes(?: (?:of|for|in|on|about) (?:this |the |my |our |a )?(.{{2,60}}))?|(?:write down|transcribe|take minutes of|record) (?:this|the|my|our) ({_THING})(?: (?:about|on|with) (.{{2,60}}))?",t,re.I)
+    m = m or re.fullmatch(rf"write down (?:what|everything|all) ()(?:we|they|i|is|that's|everyone)(?: (?:say|says|said|discuss|talk about|being said))(?: (?:in|during|at) (?:this|the|our|my) ({_THING}))?(?: about (.+))?",t,re.I)
     if m:
         title = m[3] or m[1] or ""
         return "start","" if re.fullmatch(_THING,title,re.I) else title

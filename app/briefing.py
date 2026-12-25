@@ -10,6 +10,7 @@ import learning
 import tracker
 
 ASKED = re.compile(r"(?:give me |start |read |play |do )?(?:my |the |a )?(?:daily |morning |evening )?briefing|brief me|catch me up|"
+                   r"(?:start |run |do |begin )(?:my |the )(?:morning|daily) routine|good morning,? (?:what's new|brief me)|"
                    r"(?:what's|what does|how's|how does) my day(?: look(?:s|ing)?)?(?: like)?|what's (?:on|happening|up) today|what do i have (?:on )?today")
 
 

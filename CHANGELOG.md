@@ -17,6 +17,8 @@ New:
 - "Good night" and "How was my week?"
 - Running timers count down beside the robot
 - A warning when the charger is too weak for the laptop
+- "Where are my keys?", tips and bills, number systems, shapes, folder sizes, new folders, dark mode, a speed test and pictures
+- The weather, or almost anything else, every day at a set time
 - Switches for eye breaks, stretching and water reminders
 
 Better:

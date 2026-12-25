@@ -22,6 +22,7 @@ def request(text):
         return ("tell","Summarize this text in two to four short spoken sentences.") if not key.startswith("shorten") else ("write","Make it clearly shorter and keep the meaning.")
     if re.fullmatch(rf"(?:explain|what does) {_THIS}(?: (?:mean|simply|in simple words|to me))+|explain the (?:selected|highlighted) (?:text|part)",key) and re.search(r"text|select|highlight|mark",key):
         return "tell","Explain this text in two to four short, simple spoken sentences."
+    key = re.sub(r"^(?:spell|grammar)[- ]?check ","check the spelling of ",key)
     m = re.fullmatch(rf"(?:fix|correct|check|proofread|improve|polish)(?: (?:the |my )?(?:grammar|spelling|punctuation|mistakes|typos|errors|wording)(?: and (?:grammar|spelling|punctuation))?)?(?: (?:of|in|for))? {_THIS}|(?:fix|correct) (?:the |my )?(?:grammar|spelling|punctuation|typos)(?: and (?:grammar|spelling|punctuation))?",key)
     if m and (re.search(r"grammar|spelling|punctuation|typos|wording|text|writing|select|highlight|message|email|sentence|paragraph|proofread|polish",key)):
         better = re.match(r"improve|polish",key) or "wording" in key

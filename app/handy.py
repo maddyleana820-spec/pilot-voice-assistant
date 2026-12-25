@@ -312,7 +312,7 @@ def request(t, key):
             return "workout",(kind,int(_num(length)) if length else 7 if kind=="full" else 3)
     if re.fullmatch(r"(?:stop|end|cancel|quit|finish) (?:the |my )?(?:workout|work out|exercise|training|stretching|stretch)",key):
         return "workout_stop",()
-    if re.fullmatch(r"(?:give|tell|read|say)(?: me)? (?:a |an |the |some |another )?(?:(?:nice|good|inspiring|inspirational|motivational|famous|wise) )*(?:quotes?|proverb|saying|words of wisdom|motivation)(?: of the day)?|(?:quote of the day|motivate me|inspire me|i need (?:some )?motivation)",key):
+    if re.fullmatch(r"(?:give|tell|read|say)(?: me)? (?:a |an |the |some |another )?(?:(?:nice|good|inspiring|inspirational|motivational|famous|wise) )*(?:quotes?|proverb|saying|words of wisdom|motivation)(?: of the day)?|(?:quote of the day|motivate me|inspire me|give me (?:some )?(?:courage|encouragement|motivation|inspiration)|i (?:need|could use) (?:some |a little )?(?:encouragement|courage|inspiration)|i need (?:some )?motivation)",key):
         return "quote",()
     if re.fullmatch(r"(?:(?:what's|what is|tell me|give me) )?(?:the |a |today's )?(?:word of the day|new word|word for today)|teach me a (?:new )?word",key):
         return "word",()

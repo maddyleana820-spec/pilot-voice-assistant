@@ -40,6 +40,7 @@ The user guide mentions a listening model with extra training on [SLURP](https:/
 | [Open-Meteo](https://open-meteo.com/en/terms) | Weather, city times | Free for non-commercial use. Weather data by Open-Meteo.com, CC BY 4.0 |
 | [Frankfurter](https://frankfurter.dev/) | Currency rates | Public service |
 | [TheMealDB](https://www.themealdb.com/api.php) | Recipes | Uses the shared test key, which is for development and education. Get your own key before you publish an app with it |
+| [Cloudflare speed test](https://speed.cloudflare.com/) | Internet speed | Only when you ask for a speed test |
 | [Datamuse](https://www.datamuse.com/api/) | Word meanings and rhymes | Free within limits |
 | Wikipedia, Wikivoyage | Facts | CC BY-SA |
 | Google News, YouTube, Gmail | News, videos, email | Google's terms |
