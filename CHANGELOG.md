@@ -2,6 +2,11 @@
 
 ## Coming next
 
+- A Today page: calendar, to-do list, reminders, water and habits at a glance
+- A Routines page: make, change, run and schedule your own, or start from six ready ones
+- Sticky notes on the desktop, made by voice
+- One file with everything Pilot knows, for a backup or a new computer
+- A short welcome at the first start
 - A calendar on your own computer, with a spoken note 15 minutes before each event
 - A log of sleep, mood and weight
 - The volume of a single app, such as "mute Chrome"

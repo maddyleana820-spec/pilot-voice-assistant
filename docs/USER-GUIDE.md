@@ -149,6 +149,10 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 - **One app's sound.** "Mute Chrome", "Turn down Spotify", "Set Chrome volume to 50".
 - **Out and about.** "Directions to the airport", "Find a pharmacy nearby", "What's the bitcoin price?", "Tech news".
 - **Saved links.** Copy an address and say "Save this link as recipes", later "Open my recipes link".
+- **A Today page.** Calendar, things to do, reminders, water and habits at a glance, with buttons to tick them off. Right-click the robot and choose Today, or say "Open the today page".
+- **Routines.** Several things with one sentence, such as "movie time". Make your own on the Routines page, start from six ready ones, or let one run every day at the same time.
+- **Sticky notes.** "Make a sticky note, buy milk", "Hide my sticky notes", "Remove the milk sticky note". Drag them where you like.
+- **Backup.** "Back up everything you know" saves one file in Documents. Bring it back on the Memory page, also on another computer. Passwords are never in it.
 - **Your time.** "I read for 30 minutes", "How much did I read this week?", "How was my week?"
 - **Searching a site.** "Search Wikipedia for black holes", "Look for headphones on Amazon", "Show me pictures of Iceland".
 - **Just for fun.** Fun facts, truth or dare, and a question for your diary.

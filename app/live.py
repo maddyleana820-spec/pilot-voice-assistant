@@ -1267,10 +1267,14 @@ def main():
         return
     logging.basicConfig(filename=ROOT/"diagnostics.log",level=logging.WARNING)
     from companion import Companion, QApplication
+    import home
     app = QApplication([])
     app.setQuitOnLastWindowClosed(False)
     live = Live()
     robot = Companion(live)
+    if home.is_new():
+        robot.welcome = home.welcome(robot)
+        robot.welcome.show()
     ctypes.windll.user32.GetForegroundWindow.restype = ctypes.c_void_p
     robot.show()
     live.window = int(robot.winId())

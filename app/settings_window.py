@@ -22,6 +22,7 @@ import mind
 import outside
 import pc
 import practice
+from home import Home
 import prefs
 import reflex
 from soft import VOICES
@@ -57,7 +58,7 @@ QScrollBar:vertical {background:transparent; width:10px;}
 QScrollBar::handle:vertical {background:#2a3955; border-radius:5px; min-height:30px;}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {background:none; height:0;}
 """
-PAGES = ["Talk","General","Accessibility","Voice","Listening","Practice","Robot","Privacy","Alerts","Email","Pet","Lists","Tracker","Memory","Speed","Help"]
+PAGES = ["Talk","Today","Routines","General","Accessibility","Voice","Listening","Practice","Robot","Privacy","Alerts","Email","Pet","Lists","Tracker","Memory","Speed","Help"]
 EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left · Set volume to 30 · How much battery is left? · Gaming mode"),
             ("Your day","Brief me · What's the weather tomorrow? · Remind me at 5 PM to call Emma · Wake me up at 7 · Focus for 25 minutes"),
             ("Lists","Add milk and eggs to my shopping list · What's on my shopping list? · Remove milk from my shopping list"),
@@ -89,21 +90,21 @@ EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left ·
             ("Calendar","Add an event tomorrow at 3 called dentist · What's on my calendar this week? · When is my next event? · My exam is on March 5 · How many days until my exam? · Cancel the dentist appointment"),
             ("How you are","I slept 7 hours · Log my mood as good · How was my mood this week? · I weigh 70 kilos"),
             ("Your time","I read for 30 minutes · How much did I read this week? · How was my week?"),
-            ("Just for fun","Tell me a fun fact · Truth or dare · Give me a journal prompt · Flip a coin ten times"),
+            ("Sticky notes","Make a sticky note, buy milk · Make a pink sticky note saying call Emma · Read my sticky notes · Hide my sticky notes · Remove the milk sticky note"),
             ("Searching a site","Search Wikipedia for black holes · Look for headphones on Amazon · Show me pictures of Iceland"),
             ("Out and about","Directions to the airport · Find a pharmacy nearby · What's the bitcoin price? · Tech news · Save this link as recipes · Open my recipes link"),
             ("One app's sound","Mute Chrome · Turn down Spotify · Set Chrome volume to 50"),
             ("Changing plans","Add 5 minutes to the timer · Pause the timer · Resume the timer · Move my dentist reminder to 5 PM · What's on my to do list? · Mark buy milk as done · When I open Chrome, remind me to check my mail · Be quiet for an hour"),
             ("Folders and Windows","How big is my downloads folder? · Rename the file ideas to plans · Delete the file ideas · Turn on Bluetooth · Print this page · Scroll to the top · Record my screen · Close everything except Chrome · Create a new Word document · Press enter twice · Move this window to the other screen · Zoom in twice · Reopen the closed tab · Lock in 10 minutes · Create a folder called holiday · Make a text file called ideas · Switch to dark mode · Run a speed test · Show me pictures of a red panda"),
             ("Looking back","Good night · How was my week?"),
-            ("Just for fun","Give me a quote · Word of the day · Tell me a tongue twister · Would you rather · What should we talk about?"),
+            ("Just for fun","Tell me a fun fact · Truth or dare · Give me a journal prompt · Flip a coin ten times · Give me a quote · Word of the day · Tell me a tongue twister · Would you rather · What should we talk about?"),
             ("Texts you use often","Copy a text, then: Save my clipboard as address · Paste my address"),
             ("Cat and games","Feed the cat · Throw the ball for the cat · Play Snake · Play minesweeper · Play connect four · Play 2048"),
             ("Games by voice","Quiz me · Hangman · Riddles · True or false · Quiz me on capitals · Math quiz · Spelling bee · Word chain · Guess the number · Rock paper scissors"),
             ("Teaching","When I say movie time, open Netflix and set volume to 40 · Remember that my dog is called Rex"),
             ("Fun","Flip a coin · Roll two dice · Choose between pizza and pasta · Dance · Come here"),
             ("Easier to use","Make your text bigger · Turn on high contrast · Keep still · Use simple words"),
-            ("Privacy","What did you send online? · Open your privacy settings"),
+            ("Privacy","What did you send online? · Open your privacy settings · Back up everything you know"),
             ("When I hear you wrong","That's not what I said · No, I said open Discord · Open voice practice"),
             ("Any time","Stop · Say that again · Open your settings · Go to sleep")]
 
@@ -248,7 +249,7 @@ class Slider(QSlider):
         event.ignore()
 
 
-class Settings(QWidget):
+class Settings(Home,QWidget):
     told = Signal(object,str)  # A label and its new text, from work in the background.
     changed = Signal(str)  # A page to show again.
 
@@ -289,7 +290,7 @@ class Settings(QWidget):
 
     def open(self, page="General"):
         self.rebuild()
-        self.side.setCurrentRow(PAGES.index(page) if page in PAGES else 1)
+        self.side.setCurrentRow(PAGES.index(page if page in PAGES else "General"))
         if self.isMinimized():
             self.showNormal()
         self.show()
@@ -320,7 +321,7 @@ class Settings(QWidget):
             QTimer.singleShot(0,new,lambda n=new,s=spot:n.verticalScrollBar().setValue(s))
 
     def turn(self, i):
-        if PAGES[i] in ("Accessibility","Privacy","Listening","Practice","Lists","Memory","Speed","Email","Pet"):
+        if PAGES[i] in ("Today","Routines","Accessibility","Privacy","Listening","Practice","Lists","Memory","Speed","Email","Pet"):
             self.rebuild([PAGES[i]])
         if PAGES[i]!="Practice":
             self.stop_practice()
@@ -970,6 +971,7 @@ class Settings(QWidget):
         yours = len(data["heard"])
         page.row(f"{yours} of your own sentences" if yours else "None of your own sentences yet",f"Pilot's small language model was trained on {len(reflex.bank()):,} example sentences, and trains further on yours here on this computer. "
                  f"Since Pilot was started it understood {sum(reflex.COUNTS.values())} sentences by itself, without waiting for the large model.")
+        self.copy_rows(page)
         page.group("Everything")
         page.row("Forget everything Pilot learned","This can't be undone. Lists and reminders stay.",button("Forget everything",self.forget_all))
         return page

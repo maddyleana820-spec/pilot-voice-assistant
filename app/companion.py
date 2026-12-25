@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QApplication, QLabel, QWidget, QMenu, QSystemTrayI
 
 from avatar import Avatar, COLORS
 from extras import SHOW, SWITCHES
+import sticky
 import access
 import everyday
 import prefs
@@ -128,8 +129,11 @@ class Companion(QWidget):
         """)
         self.settings = None  # The window, once it was opened.
         self.cat = self.arcade = self.code = None
+        self.board = sticky.Board()
+        SHOW.put(("notes",""))
         self.switches = {}
         self.menu.addAction("Settings…",self.open_settings)
+        self.menu.addAction("Today…",lambda:self.open_settings("Today"))
         self.menu.addAction("Type to Pilot…",lambda:self.open_settings("Talk"))
         self.menu.addAction("Games…",self.open_games)
         self.pet = self.menu.addAction("Cat on the desktop",lambda:prefs.put("pet",self.pet.isChecked()))
@@ -257,6 +261,8 @@ class Companion(QWidget):
                 self.open_games(what)
             elif kind=="qr":
                 self.show_code(what)
+            elif kind=="notes":
+                self.board.refresh()
             elif self.cat:
                 self.cat.act(what)
 

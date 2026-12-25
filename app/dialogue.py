@@ -47,7 +47,7 @@ NO = re.compile(r"\b(?:no|nope|nah|cancel\w*|don't|do not|never ?mind|stop|not n
 FOLLOW_UP = prefs.DEFAULTS["followup"]  # seconds to continue a conversation without repeating the name
 OFFLINE = "Looking things up online is turned off. You can turn it on in my settings."
 DICTATION = 120  # Seconds of silence after which dictation ends by itself.
-PAGES = {"practice":"Practice","voice practice":"Practice","voice":"Voice","voices":"Voice","sound":"Voice","microphone":"Listening","mic":"Listening","listening":"Listening","robot":"Robot","privacy":"Privacy","accessibility":"Accessibility","memory":"Memory","list":"Lists","lists":"Lists",
+PAGES = {"today":"Today","routine":"Routines","routines":"Routines","practice":"Practice","voice practice":"Practice","voice":"Voice","voices":"Voice","sound":"Voice","microphone":"Listening","mic":"Listening","listening":"Listening","robot":"Robot","privacy":"Privacy","accessibility":"Accessibility","memory":"Memory","list":"Lists","lists":"Lists",
          "email":"Email","gmail":"Email","mail":"Email","pet":"Pet","cat":"Pet","game":"Pet","games":"Pet","tracker":"Tracker","habit":"Tracker","habits":"Tracker","email account":"Email","email accounts":"Email",
          "alert":"Alerts","alerts":"Alerts","notification":"Alerts","notifications":"Alerts"}
 SEND = re.compile(r"(?:(?:yes|yeah|yep|yup|sure|okay|ok|confirm|please|do it|go ahead|send it|send that|send the email|absolutely|definitely|now|that's right|correct)[ ,.!]*)+")

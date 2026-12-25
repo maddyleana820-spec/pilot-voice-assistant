@@ -47,6 +47,11 @@ def do_fact():
     return _fresh("fact",FACTS)
 
 
+def do_backup():
+    import backup
+    return backup.do_backup()
+
+
 def do_party(what):
     what = what or random.choice(("truth","dare"))
     return ("Truth. " if what=="truth" else "Dare. ")+_fresh(what,TRUTHS if what=="truth" else DARES)
@@ -115,15 +120,17 @@ def request(t, key):
         return "activity_read",()
     if re.fullmatch(r"(?:tell me |give me |do you know |say )?(?:a |an(?:other)? |one more |some )?(?:random |fun |interesting |cool |weird )+facts?|(?:tell me )?something (?:interesting|cool|i don't know)|surprise me with a fact|another fact",key):
         return "fact",()
+    if re.fullmatch(r"(?:back ?up|make a (?:backup|copy) of|save a (?:backup|copy) of) (?:everything|all)?(?: ?(?:you know|my pilot data|your data|yourself|your memory|my data in pilot))(?: about me)?",key):
+        return "backup",()
     m = re.fullmatch(r"(?:let's play |play )?truth or dare|(?:i (?:pick|choose|take) |give me a )?(truth|dare)",key)
     if m and (m[1] is None or key!=m[1] or "truth" in _told or "dare" in _told):
         return "party",(m[1] or "",)
     if re.fullmatch(r"(?:give me |i need )?(?:a |another )?(?:journal|journaling|diary|writing) prompt|what should i write (?:about )?in my (?:diary|journal)",key):
         return "journal_prompt",()
     sites = "|".join(sorted(_SEARCH,key=len,reverse=True))
-    m = re.fullmatch(r"(?:search|look(?: up)?|check)(?: on| in)? (?P<a>"+sites+r") (?:for )?(?P<b>.{2,100})|(?:search|look|find)(?: for| up)? (?P<d>.{2,100}?) (?:on|in|at) (?P<c>"+sites+r")|(?P<e>google) (?P<f>(?!docs|sheets|maps|drive|calendar|images)[a-z0-9].{2,100})|show me pictures of (?!my |me$|our |us$|the last|yesterday)(?P<g>.{2,80})",key)
+    m = re.fullmatch(r"(?:search|look(?: up)?|check)(?: on| in)? (?P<a>"+sites+r") (?:for )?(?P<b>.{2,100})|(?:search|look|find)(?: for| up)? (?P<d>.{2,100}?) (?:on|in|at) (?P<c>"+sites+r")|(?P<e>google) (?P<f>(?!docs|sheets|maps|drive|calendar|images)[a-z0-9].{2,100})",key)
     if m:
-        return "site_search",("google images",m["g"]) if m["g"] else (m["a"] or m["c"] or m["e"],m["b"] or m["d"] or m["f"])
+        return "site_search",(m["a"] or m["c"] or m["e"],m["b"] or m["d"] or m["f"])
     m = re.fullmatch(r"uninstall (?:the |my )?(.{2,40})",key)
     if m:
         return "settings_page",("uninstall",m[1].title())
