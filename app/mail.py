@@ -492,7 +492,7 @@ def request(text):
         return "reply",m[2],who
     if re.fullmatch(r"(?:(?:is there|do i have|did i get|have i got) )?(?:any(?:thing)? )?(?:important|urgent)(?: (?:in|on))?(?: (?:my|the))?(?: new| unread)? "+_MAIL+r"|(?:do any of my|which) e-?mails (?:need|are|matter).*|(?:does|do) (?:anyone|any e-?mails) need (?:a reply|an answer)",key):
         return "important",
-    if re.fullmatch(r"(?:(?:check|read|show|list|open up|go through|do i have|have i got|did i get|are there|is there|what's in|what is in|what's new in|look at)(?: me)? )?(?:any |my |the |some )?(?:new |unread |latest )*"+_MAIL+r"(?: today| for me| yet)?",key) and key not in ("email","mail","gmail","open gmail"):
+    if re.fullmatch(r"(?:(?:check|read|show|list|open up|go through|do i have|have i got|did i get|are there|is there|what's in|what is in|what's new in|look at)(?: me)? )?(?:any |my |the |some )?(?:new |unread |latest |newest )*"+_MAIL+r"(?: today| for me| yet)?",key) and key not in ("email","mail","gmail","open gmail"):
         return "check",
     m = re.fullmatch(r"(?:did|has|have) (.{2,40}?) (?:e-?mail(?:ed)?(?: me)?|(?:write|written|wrote|reply|replied|respond(?:ed)?|answer(?:ed)?)(?: (?:to )?me| back)|(?:get|got|gotten) back to me)(?: yet)?",key)
     if m and (connected() or "mail" in key):

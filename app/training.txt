@@ -8575,3 +8575,218 @@ other	Where are my keys
 other	Where did I park
 other	Create a folder called taxes
 other	What's the tip on fifty dollars
+what's on my calendar	What's on my calendar
+what's on my calendar	Show me my calendar
+what's on my calendar	What does my day look like on the calendar
+what's on my calendar	Any appointments today
+what's on my calendar	Is anything on my schedule today
+what's on my calendar	Read my schedule
+what's on my calendar	What meetings do I have today
+what's on my calendar	Do I have any appointments today
+what's on my calendar	What's planned for me today
+what's on my calendar	Check my agenda
+what's on my calendar	Open my agenda and read it
+what's on my calendar	Anything booked for today
+what's on my calendar	What have I got on today
+what's on my calendar	Is my day free
+what's on my calendar	Am I free today
+what's on my calendar	Do I have plans today
+what's on my calendar	Tell me my appointments
+what's on my calendar	Go over my calendar with me
+when is my next event	When is my next event
+when is my next event	What's my next appointment
+when is my next event	When's the next meeting
+when is my next event	What comes next on my calendar
+when is my next event	Which appointment is next
+when is my next event	When do I have to be somewhere next
+when is my next event	What's coming up for me
+when is my next event	Next thing on my schedule please
+when is my next event	How soon is my next meeting
+when is my next event	When does my next appointment start
+when is my next event	What's the next thing I have planned
+when is my next event	Tell me my next meeting
+how much did I sleep this week	How much did I sleep this week
+how much did I sleep this week	What's my sleep like lately
+how much did I sleep this week	How many hours have I been sleeping
+how much did I sleep this week	Am I sleeping enough
+how much did I sleep this week	Show my sleep average
+how much did I sleep this week	Did I sleep well this week
+how much did I sleep this week	What's my average sleep
+how much did I sleep this week	How has my sleep been
+how much did I sleep this week	Give me my sleep numbers
+how much did I sleep this week	How long do I usually sleep
+how much did I sleep this week	Tell me about my sleep this week
+how much did I sleep this week	My sleep summary please
+how was my mood this week	How was my mood this week
+how was my mood this week	How have I been feeling lately according to my log
+how was my mood this week	What was my mood like this week
+how was my mood this week	Show me my mood log
+how was my mood this week	How did my mood go this week
+how was my mood this week	Was I in a good mood this week
+how was my mood this week	Tell me about my moods
+how was my mood this week	Sum up my mood for the week
+how was my mood this week	My mood summary please
+how was my mood this week	Has my mood been good lately
+how was my mood this week	What does my mood log say
+how was my mood this week	Give me my mood of the week
+close all windows	Close all windows
+close all windows	Close everything
+close all windows	Shut all the apps
+close all windows	Quit all programs
+close all windows	Close every window that's open
+close all windows	Get rid of all open windows
+close all windows	Close all my apps
+close all windows	Exit everything
+close all windows	Shut every window
+close all windows	I'm done, close everything
+close all windows	Close all the programs that are open
+close all windows	End all open apps
+close all windows	Close all of them
+close all windows	Clear everything that's open and close it
+how windy is it	How windy is it
+how windy is it	Is it windy outside
+how windy is it	What's the wind like
+how windy is it	How strong is the wind
+how windy is it	Is there a lot of wind today
+how windy is it	Is it too windy for a bike ride
+how windy is it	How much wind is there
+how windy is it	Tell me the wind speed
+how windy is it	Is there a storm outside with strong wind
+how windy is it	Does the wind blow hard today
+how windy is it	Wind speed please
+how windy is it	Is it a windy day
+what's the uv index	What's the UV index
+what's the uv index	Do I need sunscreen
+what's the uv index	How strong is the sun today
+what's the uv index	Is the sun strong today
+what's the uv index	Should I put on sunscreen
+what's the uv index	UV index please
+what's the uv index	How high is the UV
+what's the uv index	Can I get a sunburn today
+what's the uv index	Is the sun dangerous today
+what's the uv index	Do I need sun protection
+what's the uv index	How bad is the UV today
+what's the uv index	Tell me the UV level
+what's the weather this week	What's the weather this week
+what's the weather this week	Weather for the next days
+what's the weather this week	How will the weather be this week
+what's the weather this week	Give me the forecast for the week
+what's the weather this week	What's the forecast for the coming days
+what's the weather this week	Seven day forecast please
+what's the weather this week	How does the weather look for the next few days
+what's the weather this week	Show the weekly weather
+what's the weather this week	Is the week going to be sunny
+what's the weather this week	Will the weather hold this week
+what's the weather this week	What will the week be like outside
+what's the weather this week	Weekly forecast please
+will it rain this weekend	Will it rain this weekend
+will it rain this weekend	What's the weather at the weekend
+will it rain this weekend	How will the weather be on the weekend
+will it rain this weekend	Is the weekend going to be nice
+will it rain this weekend	Weekend forecast please
+will it rain this weekend	Will the weekend be sunny
+will it rain this weekend	Is it going to be warm this weekend
+will it rain this weekend	Weather for Saturday and Sunday
+will it rain this weekend	Can we have a picnic this weekend weather wise
+will it rain this weekend	What's the weekend weather
+will it rain this weekend	Will we have good weather at the weekend
+will it rain this weekend	Is it dry this weekend
+move this window to the other screen	Move this window to the other screen
+move this window to the other screen	Put this on my second monitor
+move this window to the other screen	Throw this window over to the other monitor
+move this window to the other screen	Send this to the other display
+move this window to the other screen	I want this window on the other screen
+move this window to the other screen	Move it to monitor two
+move this window to the other screen	Shift this window to the second screen
+move this window to the other screen	Get this window onto my external monitor
+move this window to the other screen	Put this window on the big screen
+move this window to the other screen	This window should be on the other monitor
+move this window to the other screen	Bring this over to my other screen
+move this window to the other screen	Swap this window to the other display
+what can I click	What can I click
+what can I click	What can I press here
+what can I click	Which buttons are there
+what can I click	Read me the buttons
+what can I click	What buttons do I see here
+what can I click	List the buttons on this page
+what can I click	What links are on this page
+what can I click	Show me what I can click
+what can I click	Which things can be pressed here
+what can I click	Tell me the buttons in this window
+what can I click	What are my options in this window
+what can I click	Name the buttons please
+show my links	Show my links
+show my links	What links did I save
+show my links	Open my saved links
+show my links	Read my saved links
+show my links	Which websites did I save
+show my links	List the links I kept
+show my links	My saved links please
+show my links	What addresses have I saved
+show my links	Show the pages I saved
+show my links	Go to my list of links
+show my links	Which links do I have
+show my links	Tell me my links
+chat	I have a busy calendar at work
+chat	My schedule at school is terrible
+chat	I slept badly because of the neighbors
+chat	Sleep is so important
+chat	I didn't sleep well
+chat	My mood depends on the weather
+chat	She's in a bad mood
+chat	The wind blew my hat off
+chat	I love windy days at the sea
+chat	I got a sunburn last summer
+chat	The sun was so strong in Spain
+chat	Last weekend was fun
+chat	We went hiking on the weekend
+chat	The weather was awful on our trip
+chat	My second monitor broke
+chat	I want to buy a bigger screen
+chat	The meeting was boring
+chat	My appointment got cancelled
+chat	All the shops close early here
+chat	They closed the factory
+chat	Everything closes on Sundays
+chat	Every window in this house is dirty
+chat	I clicked on a bad link once
+chat	He sent me a strange link
+chat	What do you do on weekends
+chat	I'm meeting a friend for coffee
+chat	Bitcoin is too risky for me
+chat	Do you think bitcoin has a future
+chat	I weigh more than I'd like
+chat	My brother never sleeps
+other	Add an event tomorrow at three
+other	Put lunch with Sam on my calendar
+other	What's on my calendar on Friday
+other	Cancel the dentist appointment
+other	Move the meeting to Monday
+other	I slept seven hours
+other	Log my mood as good
+other	I weigh seventy kilos
+other	Close everything except Chrome
+other	Mute Chrome
+other	Turn down Spotify
+other	What's the weather in Rome this week
+other	Will it rain on Friday
+other	Is it raining
+other	How windy is it in Chicago
+other	Directions to the airport
+other	Find a pharmacy nearby
+other	What's the bitcoin price
+other	Click on sign in
+other	Press the save button
+other	Save this link as recipes
+other	Open my recipes link
+other	Tech news
+other	Latest football scores
+other	How many days until my exam
+other	Move Chrome to the left
+other	Put Notepad on the other screen
+other	Press enter twice
+other	Create a new Word document
+other	Which Windows version do I have
+other	Open the control panel
+other	Check my Google calendar
+other	Read my email

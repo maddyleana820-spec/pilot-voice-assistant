@@ -233,16 +233,17 @@ def _home():
 NO_CITY = "Tell me your city first. Say, my city is London."
 
 
-def do_sun(what=""):
+def do_sun(what="", ahead=0):
     here = _home()
     if not here:
         return NO_CITY
     try:
-        found = everyday._fetch("api","forecast",latitude=here[0],longitude=here[1],daily="sunrise,sunset",timezone="auto",forecast_days=1)["daily"]
-        rise, down = found["sunrise"][0][-5:], found["sunset"][0][-5:]
+        found = everyday._fetch("api","forecast",latitude=here[0],longitude=here[1],daily="sunrise,sunset",timezone="auto",forecast_days=1+ahead)["daily"]
+        rise, down = found["sunrise"][ahead][-5:], found["sunset"][ahead][-5:]
     except (OSError,ValueError,KeyError,TypeError,IndexError):
         return OFFLINE
-    return f"The sun rises at {rise} today." if what=="sunrise" else f"The sun sets at {down} today." if what=="sunset" else f"Today the sun rises at {rise} and sets at {down}."
+    day = "tomorrow" if ahead else "today"
+    return f"The sun rises at {rise} {day}." if what=="sunrise" else f"The sun sets at {down} {day}." if what=="sunset" else f"Today the sun rises at {rise} and sets at {down}."
 
 
 def do_air():
@@ -333,10 +334,10 @@ def request(t, key):
         return "moon",()
     if re.fullmatch(r"when(?:'s| is) (?:the )?(?:next )?full moon",key):
         return "moon",(True,)
-    m = re.fullmatch(r"(?:when(?:'s| is| does)|what time(?:'s| is| does)) (?:the )?(sunrise|sunset|sun (?:rises?|sets?|come up|go down|coming up|going down))(?: today| tonight)?|(sunrise|sunset)(?: time)?(?: today)?",key)
+    m = re.fullmatch(r"(?:when(?:'s| is| does)|what time(?:'s| is| does)) (?:the )?(sunrise|sunset|sun (?:rises?|sets?|come up|go down|coming up|going down))(?: today| tonight| tomorrow)?|(sunrise|sunset)(?: time)?(?: today| tomorrow)?",key)
     if m:
         said = m[1] or m[2]
-        return "sun",("sunrise" if re.search("rise|up",said) else "sunset",)
+        return "sun",("sunrise" if re.search("rise|up",said) else "sunset",*((1,) if key.endswith("tomorrow") else ()))
     if re.fullmatch(r"(?:how(?:'s| is)|what(?:'s| is)|check) the air(?: quality)?(?: index)?(?: like)?(?: today| outside| here| right now)*|is the air (?:clean|bad|good|healthy|polluted)(?: today| outside)*|(?:what's the )?(?:air quality|pollution)(?: level| index)?(?: today| here| outside)*",key):
         return "air",()
     if re.fullmatch(r"(?:what happened|tell me (?:something )?(?:that happened )?)(?: on)? (?:this day|today) in history|(?:what happened )?on this day(?: in history)?|today in history|this day in history",key):

@@ -176,6 +176,13 @@ def do_week():
         said.append("You kept up "+wordplay._joined([f"{name} on {n} day{'s' if n!=1 else ''}" for n,name in done[:3]]))
     if counted.get("focus"):
         said.append(f"You focused for {everyday.duration(counted['focus']*60)}")
+    spare = sorted(((int(n),what[4:]) for what,n in counted.items() if what.startswith("did:")),reverse=True)
+    if spare:
+        said.append("You spent "+wordplay._joined([f"{everyday.duration(n*60)} on {name}" for n,name in spare[:3]]))
+    for what, read in (("sleep",agenda.do_sleep_read),("mood",agenda.do_mood_read)):
+        if agenda.logged(what):
+            line = read().rstrip(".")
+            said.append(("Sleep: " if what=="sleep" else "Your mood: ")+line[0].lower()+line[1:])
     spent = tracker._rows("SELECT amount,money FROM spent WHERE gone=0 AND day>=?",first)
     if spent:
         said.append(f"You spent {tracker._sums(spent)}")
@@ -183,7 +190,7 @@ def do_week():
         apps = desk.used(7)
         if apps and sum(s for _,s in apps)>=60:
             said.append(f"You were at the screen for {everyday.duration(round(sum(s for _,s in apps)/60)*60)}, mostly in {apps[0][0]}")
-    return ". ".join(["Here's your week",*said])+"." if said else "I have nothing to look back on yet. Tell me when you drink water, do a habit or spend money, and I'll sum it up here."
+    return ". ".join(["Here's your week",*said])+"." if said else "I have nothing to look back on yet. Tell me when you drink water, do a habit, sleep, read or spend money, and I'll sum it up here."
 
 
 # Requests ------------------------------------------------------------------------------
@@ -229,5 +236,5 @@ def request(t, key):
         return "pack",(kind if kind in TRIPS else "",)
     if re.fullmatch(r"(?:good ?night|nighty night|sleep well|time for bed)(?:,? pilot)?",key):
         return "night",()
-    if re.fullmatch(r"how (?:was|did) my week(?: go| look)?|(?:give me |show me |what's |read )?(?:my |a |the )?(?:weekly|week's|week) (?:recap|summary|review|report|overview)|(?:recap|sum up|summarize) my week|my week in review",key):
+    if re.fullmatch(r"how (?:was|did) my week(?: go| look)?|(?:give me |show me |what's |read )?(?:my |a |the )?(?:weekly|week's|week) (?:recap|summary|review|report|overview)|(?:recap|sum up|summarize) my week|my week in review|what did i do this week",key):
         return "week",()

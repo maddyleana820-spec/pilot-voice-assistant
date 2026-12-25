@@ -19,6 +19,7 @@ import clever
 import desk
 import everyday
 import handy
+import leisure
 import kitchen
 import organizer
 import planner
@@ -34,7 +35,7 @@ from organizer import NUMBERS, TENS, number
 from outside import urlopen
 
 ONLINE = {"currency","time_in",*wordplay.ONLINE,*kitchen.ONLINE,*handy.ONLINE,*clever.ONLINE,*basics.ONLINE,*around.ONLINE}
-PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever,basics,planner,press,agenda,around)  # Where the other do_ functions are.
+PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever,basics,planner,press,agenda,around,leisure)  # Where the other do_ functions are.
 SWITCHES = queue.Queue()  # Menu entries to turn on or off, handled by the robot.
 SHOW = queue.Queue()  # ("pet", what it should do) or ("game", which one), also for the robot.
 
@@ -125,6 +126,9 @@ def _unit(word, table):
 def conversion(key):
     key = re.sub(r"([$€£])(\d[\d.,]*)",lambda m:m[2].rstrip(".,")+{"$":" dollars","€":" euros","£":" pounds"}[m[1]],re.sub(r"(?<=\d),(?=\d{3}\b)","",key)).replace("°"," degrees ")
     key = " ".join(re.sub(r"(?<=\d)(?=[a-z])"," ",key).split())
+    m = re.fullmatch(r"(?:what's |what is )?(?:the )?(?:current )?exchange rate (?:for|of|from|between) (?:the |one )?(.+?)(?: (?:to|and|in|into) (?:the )?(.+))?",key)
+    if m:
+        key = f"1 {m[1]} to {m[2] or ('euros' if 'dollar' in m[1] else 'dollars')}"
     m = re.fullmatch(r"how (?:many|much) (.+?)(?: are| is)?(?: there)? in (?:(-?[\d.]+|\w+) )?(.+)",key)
     if m:
         target, amount, source = m[1], m[2] or "1", m[3]
@@ -426,7 +430,7 @@ def request(text):
     """(name, details) for one of these requests, or None."""
     t = re.sub(r"^(?:(?:please|can you|could you|would you|tell me)\s+)+|,? please$","",text.replace("’","'").strip().rstrip(".!?"),flags=re.I).strip()
     key = " ".join(t.lower().split())
-    found = agenda.request(t,key) or planner.request(t,key) or around.request(t,key) or calm.request(t,key) or youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key) or basics.request(t,key) or press.request(t,key)
+    found = agenda.request(t,key) or planner.request(t,key) or around.request(t,key) or leisure.request(t,key) or calm.request(t,key) or youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key) or basics.request(t,key) or press.request(t,key)
     if found:
         return found
     m = re.fullmatch(r"(?:read|show|list|what are|check)(?: me)?(?: my| the| all my)? notes(?: (?:about|on) (.+))?|what did i (?:note|write down)(?: about (.+))?",key)

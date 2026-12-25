@@ -694,7 +694,7 @@ class Dialogue:
         request = command(text)
         if request:
             return "voice", request
-        several, _ = learning.split_steps(text) if re.search(r"\band\b|\bthen\b|,",key) else ([],None)
+        several, _ = learning.split_steps(text) if re.search(r"\band\b|\bthen\b|,|\b(?:twice|times)$",key) else ([],None)
         if len(several)>1:
             return self.run_taught(several)
         closing = windows.request(text)

@@ -7,6 +7,10 @@
 - The volume of a single app, such as "mute Chrome"
 - Directions, places nearby, coin prices and news about a topic
 - Saved links, new Office documents, keys pressed several times
+- A log of your time, and "How was my week?"
+- Searching Wikipedia, Amazon, Reddit and other sites directly
+- Fun facts, truth or dare, and questions for your diary
+- A command said twice, such as "zoom in twice", and more words for tabs, full screen and browsing data
 - Wind, UV and weather for the weekend or the whole week
 - "Close everything except Chrome", always after a question
 

@@ -84,9 +84,12 @@ def request(text):
     m = re.fullmatch(r"(?:what's|what is|what files are|list(?: the)? files|show(?: me)? the files|what do i have) in (?:my |the )?"+_FOLDER+r"(?: folder)?",key)
     if m:
         return "folder",m[1]
-    m = re.fullmatch(r"open (?:the |my )?(?:latest|newest|last|most recent) (?:file|download|screenshot|picture|document|photo)(?: in (?:my |the )?"+_FOLDER+r"(?: folder)?)?",key)
+    m = re.fullmatch(r"open (?:the |my )?(?:latest|newest|last|most recent) (?:file|download|screenshot|picture|document|photo)(?: (?:that )?i (?:just )?(?:downloaded|took|saved))?(?: in (?:my |the )?"+_FOLDER+r"(?: folder)?)?",key)
     if m:
         return "latest",m[1] or ("pictures" if re.search("screenshot|picture|photo",key) else "documents" if "document" in key else "downloads")
+    m = re.fullmatch(r"(?:open|find|find and open|show me) my ((?:[\w]+ )?(?:resume|cv|cover letter|homework|essay|thesis|contract|invoice|tax return|budget|report|assignment|timetable))",key)
+    if m:
+        return "file",m[1]
     m = re.fullmatch(r"(?:open|find and open) (?:the |my |a )?(?:(?:file|document|pdf|picture|photo|video|spreadsheet|presentation) (?:called |named )?(.{2,80})|(.{2,80}?) (?:file|document|pdf|picture|photo|video|spreadsheet|presentation))",key)
     if m:
         return "file",m[1] or m[2]

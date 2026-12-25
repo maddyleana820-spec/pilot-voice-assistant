@@ -152,6 +152,12 @@ def split_steps(text):
     text = text.strip().rstrip(".!?")
     if resolve(text):
         return [text], None
+    again = re.fullmatch(r"(.{3,30}?) (twice|(\w+) times)",text,re.I)  # "Zoom in twice."
+    if again:
+        import commands
+        once, times = commands.direct(again[1]), 2 if again[2].lower()=="twice" else number(again[3].lower())
+        if once in commands.KEYS and once not in ("close window","lock computer","private window","record screen","take screenshot") and 1<=times<=6:
+            return [again[1]]*times, None
     both = re.fullmatch(r"(open|close|launch|start) (.{2,40}?),? and (?!then\b|open\b|close\b)(.{2,40})",text,re.I)  # "Open Word and Excel."
     if both and all(resolve(f"{both[1]} {name}") for name in both.groups()[1:]) and not resolve(both[3]):
         return [f"{both[1]} {name}" for name in both.groups()[1:]], None
@@ -620,7 +626,7 @@ _WORDS = {"volume up":"loud|louder|volume|sound|turn.* up","volume down":"quiet|
           "scroll up":"scroll|page","scroll down":"scroll|page","new tab":"tab","close tab":"tab","next tab":"tab","previous tab":"tab","reopen tab":"tab",
           "switch windows":"switch|window|windows|app|apps","show desktop":"desktop","maximize window":"maximi[sz]e|full ?screen|bigger","minimize window":"minimi[sz]e|hide",
           "close window":"(?:close|shut|quit|exit)","snap left":"left","snap right":"right","zoom in":"zoom|bigger|larger","zoom out":"zoom|smaller",
-          "refresh":"refresh|reload","go back":"back|previous","go forward":"forward","go to top":"top|start|beginning","go to bottom":"bottom|end","bookmark page":"bookmark|favou?rites?","print page":"print","private window":"private|incognito","record screen":"record|recording","address bar":"address|url","find":"find|search",
+          "refresh":"refresh|reload","go back":"back|previous","go forward":"forward","go to top":"top|start|beginning","go to bottom":"bottom|end","bookmark page":"bookmark|favou?rites?","print page":"print","private window":"private|incognito","record screen":"record|recording","full screen":"full ?screen","next result":"next|again","new line":"line|paragraph","delete last word":"delete|erase","clear browsing data":"history|cache|cookies|browsing","address bar":"address|url","find":"find|search",
           "copy":"copy","paste":"paste","undo":"undo","redo":"redo","select all":"select|everything","save":"save","press enter":"enter","press escape":"escape",
           "press tab":"press tab|tab key","backspace":"backspace","take screenshot":"screenshot|screen shot|(?:picture|photo|image|snap|shot|capture|grab)\\b.*\\b(?:screen|this)","task manager":"task manager","lock computer":"lock|secure",
           "click":"click","right click":"right.click","double click":"double.click","open browser":"browser|internet|web|edge","open file explorer":"explorer|files",
@@ -708,7 +714,8 @@ def manage(text):
         return add_fact(m[1] or m[2])
     m = re.fullmatch(r"(my name is [\w' -]{2,40}|call me [\w' -]{2,40})",t,re.I)
     if m and not re.search(r"\b(?:when|at|in|a|later|back)\b",t,re.I):
-        return add_fact(m[1])
+        import planner
+        return planner.do_set_name(m[1][8:].strip().title()) if m[1].lower().startswith("call me") else add_fact(m[1])
     m = re.fullmatch(r"forget (?:that |about |what you (?:learned|know) about |the (?:command|phrase) |how to )(.+)",t,re.I)
     if m:
         return forget(m[1])

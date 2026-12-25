@@ -149,6 +149,9 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 - **One app's sound.** "Mute Chrome", "Turn down Spotify", "Set Chrome volume to 50".
 - **Out and about.** "Directions to the airport", "Find a pharmacy nearby", "What's the bitcoin price?", "Tech news".
 - **Saved links.** Copy an address and say "Save this link as recipes", later "Open my recipes link".
+- **Your time.** "I read for 30 minutes", "How much did I read this week?", "How was my week?"
+- **Searching a site.** "Search Wikipedia for black holes", "Look for headphones on Amazon", "Show me pictures of Iceland".
+- **Just for fun.** Fun facts, truth or dare, and a question for your diary.
 - **Changing plans.** "Add 5 minutes to the timer", "Pause the timer", "Move my dentist reminder to 5 PM", "What's on my to do list?" and "Mark buy milk as done".
 - **Reminders that wait for an app.** "When I open Chrome, remind me to check my mail."
 - **Quiet time.** "Be quiet for an hour" stops ideas, news and mail. Timers, alarms, reminders and battery warnings still come through.

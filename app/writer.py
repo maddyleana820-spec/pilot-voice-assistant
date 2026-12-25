@@ -18,6 +18,8 @@ def request(text):
     key = " ".join(re.sub(r"^(?:(?:please|can you|could you|would you|pilot)\s+)+|,? (?:please|for me)$","",text.lower().replace("’","'").strip(" .!?")).split())
     if re.fullmatch(rf"(?:read|read out|say) {_THIS}(?: (?:to me|aloud|out loud|out))?|read (?:out loud|aloud) {_THIS}",key) and key not in ("say it","say this","say that","read it","read that","read these"):
         return "read",""
+    if re.fullmatch(r"(?:summari[sz]e|sum up|give me the short version of) (?:my |the )?(?:clipboard|text i copied|copied text)|(?:summari[sz]e|sum up) what i (?:just )?copied",key):
+        return "copied","Summarize this text in two to four short spoken sentences."
     if re.fullmatch(rf"(?:summari[sz]e|sum up|shorten|give me (?:a |the )?summary of|what are the main points (?:of|in)) {_THIS}",key) and key not in ("summarize it","summarize that"):
         return ("tell","Summarize this text in two to four short spoken sentences.") if not key.startswith("shorten") else ("write","Make it clearly shorter and keep the meaning.")
     if re.fullmatch(rf"(?:explain|what does) {_THIS}(?: (?:mean|simply|in simple words|to me))+|explain the (?:selected|highlighted) (?:text|part)",key) and re.search(r"text|select|highlight|mark",key):
@@ -141,7 +143,12 @@ def run(what, own=None):
     """Do it, and return what to say."""
     kind, wish = what
     try:
-        window, text = selected(own)
+        if kind=="copied":
+            text, kind = _clipboard()[:LONGEST], "tell"
+            if not text.strip():
+                return "There's no text on your clipboard."
+        else:
+            window, text = selected(own)
         if kind=="read":
             return " ".join(text.split())[:3000]
         if kind=="turn":
