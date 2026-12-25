@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+
+# Downloaded libraries, voices and models
+app/.gpu/
+app/.dml/
+app/voices/
+
+# Personal files that Pilot makes while running
+app/Library/
+app/*.sqlite3*
+app/*.log
+app/*.tmp
+app/*.txt
+!app/requirements.txt
+!app/training.txt
+app/*.json
+!app/voices.json
+!app/connections.example.json
+app/reflex-*.npz
+
+# Sign-ins
+*.env
+*client_secret*
+google-client.json
+microsoft-client.txt

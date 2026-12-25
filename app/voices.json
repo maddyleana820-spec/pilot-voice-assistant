@@ -1,0 +1,98 @@
+{
+  "Amy": {
+    "id": "en_US-amy-medium",
+    "gender": "female",
+    "files": {
+      "en/en_US/amy/medium/en_US-amy-medium.onnx": 63221984,
+      "en/en_US/amy/medium/en_US-amy-medium.onnx.json": 6289
+    }
+  },
+  "Jenny": {
+    "id": "en_GB-jenny_dioco-medium",
+    "gender": "female",
+    "files": {
+      "en/en_GB/jenny_dioco/medium/en_GB-jenny_dioco-medium.onnx": 63221984,
+      "en/en_GB/jenny_dioco/medium/en_GB-jenny_dioco-medium.onnx.json": 6375
+    }
+  },
+  "Kristin": {
+    "id": "en_US-kristin-medium",
+    "gender": "female",
+    "files": {
+      "en/en_US/kristin/medium/en_US-kristin-medium.onnx": 63531379,
+      "en/en_US/kristin/medium/en_US-kristin-medium.onnx.json": 4968
+    }
+  },
+  "Kathleen": {
+    "id": "en_US-kathleen-medium",
+    "gender": "female",
+    "files": {
+      "en/en_US/kathleen/medium/en_US-kathleen-medium.onnx": 63221984,
+      "en/en_US/kathleen/medium/en_US-kathleen-medium.onnx.json": 6285
+    }
+  },
+  "Alba": {
+    "id": "en_GB-alba-medium",
+    "gender": "female",
+    "files": {
+      "en/en_GB/alba/medium/en_GB-alba-medium.onnx": 63221984,
+      "en/en_GB/alba/medium/en_GB-alba-medium.onnx.json": 6295
+    }
+  },
+  "Cori": {
+    "id": "en_GB-cori-medium",
+    "gender": "female",
+    "files": {
+      "en/en_GB/cori/medium/en_GB-cori-medium.onnx": 63221984,
+      "en/en_GB/cori/medium/en_GB-cori-medium.onnx.json": 6354
+    }
+  },
+  "Lucy": {
+    "id": "en_US-ljspeech-medium",
+    "gender": "female",
+    "files": {
+      "en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx": 63531379,
+      "en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx.json": 4972
+    }
+  },
+  "Grace": {
+    "id": "en_US-hfc_female-medium",
+    "gender": "female",
+    "files": {
+      "en/en_US/hfc_female/medium/en_US-hfc_female-medium.onnx": 63221984,
+      "en/en_US/hfc_female/medium/en_US-hfc_female-medium.onnx.json": 6385
+    }
+  },
+  "Claire": {
+    "id": "en_US-lessac-medium",
+    "gender": "female",
+    "files": {
+      "en/en_US/lessac/medium/en_US-lessac-medium.onnx": 63201294,
+      "en/en_US/lessac/medium/en_US-lessac-medium.onnx.json": 4885
+    }
+  },
+  "Ryan": {
+    "id": "en_US-ryan-medium",
+    "gender": "male",
+    "files": {
+      "en/en_US/ryan/medium/en_US-ryan-medium.onnx": 63221984,
+      "en/en_US/ryan/medium/en_US-ryan-medium.onnx.json": 6382
+    }
+  },
+  "Alan": {
+    "id": "en_GB-alan-medium",
+    "gender": "male",
+    "files": {
+      "en/en_GB/alan/medium/en_GB-alan-medium.onnx": 63221984,
+      "en/en_GB/alan/medium/en_GB-alan-medium.onnx.json": 6251
+    }
+  },
+  "Joe": {
+    "id": "en_US-joe-medium",
+    "gender": "male",
+    "files": {
+      "en/en_US/joe/medium/en_US-joe-medium.onnx": 63221984,
+      "en/en_US/joe/medium/en_US-joe-medium.onnx.json": 6284
+    }
+  }
+}

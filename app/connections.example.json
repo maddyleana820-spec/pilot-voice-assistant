@@ -1,0 +1,8 @@
+{
+  "project notes": {
+    "program": "@python",
+    "args": ["knowledge.py"],
+    "tool": "search_notes",
+    "arguments": {"query": "project"}
+  }
+}

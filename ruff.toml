@@ -1,0 +1,10 @@
+# Code checks: ruff check .
+line-length = 200
+target-version = "py312"
+
+[lint]
+select = ["F", "E7", "E9", "B", "PERF"]
+ignore = ["E701", "E702", "E731", "E741", "PERF203", "PERF401", "B905", "B008"]
+
+[lint.per-file-ignores]
+"tests/*" = ["E402"]
