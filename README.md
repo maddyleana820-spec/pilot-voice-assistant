@@ -96,7 +96,7 @@ A small model trained on about 6,800 example sentences handles common requests s
 | Folder | What is in it |
 |---|---|
 | [`app`](app) | The program, its launchers and pictures. Start reading at `live.py` (the main loop) and `dialogue.py` (what a sentence means). |
-| [`tests`](tests) | 352 automatic tests. They need no microphone, models or internet. |
+| [`tests`](tests) | More than 350 automatic tests. They need no microphone, models or internet. |
 | [`docs`](docs) | The user guide, connecting accounts, and the older push-to-talk mode. |
 
 ## Limits

@@ -50,6 +50,20 @@ class VoiceTests(unittest.TestCase):
             p.unlink()
             self.assertEqual(index.search("train"),"")
 
+    def test_folders_above_may_have_another_name(self):
+        with TemporaryDirectory() as folder:
+            (Path(folder)/"Library").mkdir()
+            (Path(folder)/"Library"/"travel.md").write_text("The train departs at nine.")
+            self.assertIn("nine",Index(Path(folder)/"x"/".."/"Library").search("train"))
+
+    def test_a_link_to_another_folder_is_refused(self):
+        with TemporaryDirectory() as folder:
+            index = Index(Path(folder)/"Library")
+            (Path(folder)/"Library").mkdir()
+            (Path(folder)/"Library"/"travel.md").write_text("The train departs at nine.")
+            with patch.object(type(index.root),"resolve",lambda p:Path("C:/Elsewhere") if p.name=="Library" else p):
+                self.assertEqual(index.search("train"),"")
+
 
 class Integration(unittest.IsolatedAsyncioTestCase):
     async def test_server(self):

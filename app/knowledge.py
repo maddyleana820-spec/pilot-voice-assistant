@@ -18,7 +18,8 @@ class Index:
 
     def refresh(self):
         seen = {}
-        if self.root.exists() and self.root.resolve() == self.root:
+        # A link to another folder is refused. The folders above it may have short names, such as RUNNER~1.
+        if self.root.exists() and self.root.resolve() == self.root.parent.resolve()/self.root.name:
             for p in self.root.iterdir():
                 if p.suffix.lower() not in (".txt", ".md") or p.is_symlink() or not p.is_file():
                     continue
