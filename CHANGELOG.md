@@ -19,6 +19,7 @@ New:
 - A warning when the charger is too weak for the laptop
 - "Where are my keys?", tips and bills, number systems, shapes, folder sizes, new folders, dark mode, a speed test and pictures
 - The weather, or almost anything else, every day at a set time
+- Pressing buttons, links and boxes in any window by their name
 - Pausing, extending and shortening timers, moving reminders, ticking off tasks by name
 - Reminders that wait until you open an app, and quiet time for as long as you say
 - Deleting a file into the recycle bin, always after a question

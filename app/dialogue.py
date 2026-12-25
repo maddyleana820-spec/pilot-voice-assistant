@@ -19,6 +19,7 @@ import outside
 import papers
 import planner
 import prefs
+import press
 import recall
 import scribe
 import skills
@@ -656,6 +657,11 @@ class Dialogue:
             self.private_request = ("extra",("recycle",(str(path),)))
             self.confirm_by = time.monotonic()+12
             return "say",f"Should I move {path.name} from {path.parent.name} to the recycle bin?"
+        if extra and extra[0]=="press_name" and press.CAREFUL.search(extra[1][0]):
+            self.pending = ["press a button"]
+            self.private_request = ("extra",("press_name",(*extra[1],True)))
+            self.confirm_by = time.monotonic()+12
+            return "say",f"Should I press {extra[1][0]}?"
         if extra:
             return ("extra",extra) if self.online or extra[0] not in extras.ONLINE else ("say",OFFLINE)
         local = everyday_request(text) or local_request(text)

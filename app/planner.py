@@ -183,6 +183,7 @@ def do_page(page, said):
 # Reminders that wait for an app ---------------------------------------------------------
 
 _front = None  # The app that was in front at the last look.
+_any = None  # Whether something waits. None until the database was asked once.
 
 
 def _apps():
@@ -192,8 +193,10 @@ def _apps():
 
 
 def do_when_open(app, text):
+    global _any
     with closing(_apps()) as con:
         con.execute("INSERT INTO when_open(app,text) VALUES (?,?)",(app,text[:240]))
+    _any = True
     return f"Okay. The next time you open {app}, I'll remind you to {text}."
 
 
@@ -204,6 +207,8 @@ def do_when_open_list():
 
 
 def do_when_open_clear():
+    global _any
+    _any = False
     with closing(_apps()) as con:
         gone = con.execute("DELETE FROM when_open").rowcount
     return "They're gone." if gone else "No reminders are waiting for an app."
@@ -211,17 +216,18 @@ def do_when_open_clear():
 
 def waiting():
     """Whether it is worth looking at which app is in front."""
-    global _front
-    with closing(_apps()) as con:
-        found = con.execute("SELECT 1 FROM when_open LIMIT 1").fetchone()
-    if not found:
+    global _any, _front
+    if _any is None:
+        with closing(_apps()) as con:
+            _any = bool(con.execute("SELECT 1 FROM when_open LIMIT 1").fetchone())
+    if not _any:
         _front = None
-    return bool(found)
+    return _any
 
 
 def opened(name):
     """The sentences to say now that this app is in front. Only a change of app counts."""
-    global _front
+    global _any, _front
     before, _front = _front, name
     if before is None or before==name:
         return []
@@ -231,6 +237,7 @@ def opened(name):
             if set(re.findall(r"\w+",app.lower())) <= set(re.findall(r"\w+",name.lower())):
                 con.execute("DELETE FROM when_open WHERE id=?",(i,))
                 said.append(f"Reminder. You wanted to {text}.")
+                _any = None  # Ask again: more may be waiting.
     return said
 
 

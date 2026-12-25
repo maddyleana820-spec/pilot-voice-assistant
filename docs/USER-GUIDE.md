@@ -143,6 +143,7 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 - **Around the house.** "I put my keys in the drawer", later "Where are my keys?" Also "I parked on level 3". This stays on your computer.
 - **Quick answers.** "What's the tip on 48 dollars?", "Split 90 euros between 4 people with 10 percent tip", "What's 255 in binary?", "What's the volume of a box 2 by 3 by 4?"
 - **Folders and Windows.** "How big is my downloads folder?", "Create a folder called holiday", "Make a text file called ideas", "Switch to dark mode", "Show me pictures of a red panda" and "Run a speed test". The test downloads a few megabytes from Cloudflare.
+- **Pressing things by name.** "Click on sign in", "Press the save button", "What can I click?" in the window in front. Anything that pays, sends, deletes or agrees asks first.
 - **Changing plans.** "Add 5 minutes to the timer", "Pause the timer", "Move my dentist reminder to 5 PM", "What's on my to do list?" and "Mark buy milk as done".
 - **Reminders that wait for an app.** "When I open Chrome, remind me to check my mail."
 - **Quiet time.** "Be quiet for an hour" stops ideas, news and mail. Timers, alarms, reminders and battery warnings still come through.

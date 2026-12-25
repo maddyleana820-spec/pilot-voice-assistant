@@ -14,6 +14,7 @@ This is a summary, not legal advice. The licence that comes with each part is th
 | [PySide6](https://doc.qt.io/qtforpython-6/) | Windows and robot | LGPL 3 |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Listening | MIT |
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Noise removal, voice check | Apache 2.0 |
+| [comtypes](https://github.com/enthought/comtypes) | Pressing buttons by name | MIT |
 | [segno](https://github.com/heuer/segno) | QR codes | BSD |
 | NVIDIA CUDA libraries | Graphics card support | NVIDIA's own terms |
 

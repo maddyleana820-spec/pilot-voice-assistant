@@ -146,7 +146,8 @@ class PhraseTests(Base):
 class AppReminderTests(Base):
     def setUp(self):
         super().setUp()
-        planner._front = None
+        planner._front = planner._any = None
+        self.addCleanup(setattr,planner,"_any",False)
 
     def test_waiting_for_an_app(self):
         self.assertFalse(planner.waiting())

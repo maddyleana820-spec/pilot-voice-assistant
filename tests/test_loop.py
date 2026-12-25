@@ -171,7 +171,7 @@ class LoopTests(unittest.TestCase):
         self.live.load_voices = lambda load:started.append("load_voices")
         self.live.mind.start = lambda:None
         self.live.converse = AsyncMock()
-        with patch("live.warmup",lambda:None), patch("live.ROOT",Path(live.__file__).parent):
+        with patch("live.warmup",lambda:None), patch("live.desk.Watch"), patch("live.ROOT",Path(live.__file__).parent):
             asyncio.run(self.live.start())
             self.live.converse.assert_awaited()
             self.assertEqual(len(started),4)
