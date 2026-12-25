@@ -2,6 +2,8 @@
 import random
 import re
 
+import tracker
+import wordgames
 from organizer import number
 
 QUESTIONS = [("What is the capital of Australia?","Canberra","canberra"),("How many legs does a spider have?","Eight","eight|8"),("Which planet is closest to the sun?","Mercury","mercury"),
@@ -12,7 +14,15 @@ QUESTIONS = [("What is the capital of Australia?","Canberra","canberra"),("How m
              ("What is the square root of 81?","Nine","nine|9"),("Which animal is known as man's best friend?","The dog","dogs?"),("What is the longest side of a right triangle called?","The hypotenuse","hypotenuse"),
              ("How many players from one team are on the pitch in football?","Eleven","eleven|11"),("What is the capital of Japan?","Tokyo","tokyo"),("Which organ pumps blood through the body?","The heart","heart"),
              ("What is the hardest natural material?","Diamond","diamonds?"),("How many colors are in a rainbow, traditionally?","Seven","seven|7"),("Which sea animal has three hearts?","The octopus","octopus"),
-             ("What is the smallest prime number?","Two","two|2"),("Which metal is liquid at room temperature?","Mercury","mercury"),("What do bees make?","Honey","honey"),("Which continent is the Sahara in?","Africa","africa")]
+             ("What is the smallest prime number?","Two","two|2"),("Which metal is liquid at room temperature?","Mercury","mercury"),("What do bees make?","Honey","honey"),("Which continent is the Sahara in?","Africa","africa"),
+             ("What is the longest river in South America?","The Amazon","amazon"),("Which planet has the most visible rings?","Saturn","saturn"),("Who developed the theory of relativity?","Albert Einstein","einstein"),("What is the main ingredient of guacamole?","Avocado","avocados?"),
+             ("How many bones does an adult human have?","Two hundred and six","206|two hundred (?:and )?six"),("Which language has the most native speakers?","Mandarin Chinese","mandarin|chinese"),("What is the largest land animal?","The elephant","elephants?"),("In which city is the Colosseum?","Rome","rome"),
+             ("Which instrument has 88 keys?","The piano","piano"),("What do you call a baby kangaroo?","A joey","joey"),("Which is the smallest continent?","Australia","australia"),("Who was the first person on the moon?","Neil Armstrong","armstrong"),
+             ("What is the currency of Japan?","The yen","yen"),("How many sides does a hexagon have?","Six","six|6"),("Which gas makes up most of the air?","Nitrogen","nitrogen"),("What is the fastest land animal?","The cheetah","cheetah"),
+             ("Which country gave the Statue of Liberty to the United States?","France","france"),("What is the largest organ of the body?","The skin","skin"),("In which country is Machu Picchu?","Peru","peru"),("Who invented the World Wide Web?","Tim Berners-Lee","berners"),
+             ("What is the largest desert with sand?","The Sahara","sahara"),("How many days does a leap year have?","Three hundred and sixty-six","366|three hundred (?:and )?sixty[- ]six"),("Which bird is a symbol of peace?","The dove","dove"),("What is H two O?","Water","water"),
+             ("Which country is the Taj Mahal in?","India","india"),("How many zeros are in one million?","Six","six|6"),("Which fruit do raisins come from?","Grapes","grapes?"),("What is the boiling point of water in Celsius?","One hundred degrees","100|(?:a |one )?hundred"),
+             ("Which planet is called the red planet?","Mars","mars"),("Who painted The Starry Night?","Vincent van Gogh","van gogh|vincent")]
 GIVE_UP = re.compile(r"(?:i )?(?:don't|do not) know|no idea|dunno|skip(?: (?:it|this(?: one)?))?|pass|next(?: question)?|tell me|i give up",re.I)
 
 
@@ -111,3 +121,4 @@ def request(key):
         return Guess()
     if re.fullmatch(r"(?:let's |can we |i want to )?(?:play |start )?rock,? paper,? (?:and |or )?scissors",key):
         return Hands()
+    return tracker.game(key) or wordgames.request(key)

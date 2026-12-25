@@ -86,7 +86,11 @@ def _file(name):
 
 
 def ask(name, question):
-    path = _file(name)
+    return about(_file(name),question)
+
+
+def about(path, question):
+    """The answer to a question about one file."""
     text = words(path)
     if not re.search(r"\w{2}",text):
         raise mail.Trouble(f"{path.stem} has no text I can read. It may be a scan or a picture.")

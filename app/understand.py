@@ -24,6 +24,9 @@ speak slower | speak faster | speak louder | speak quieter
 in 30 minutes pause the music | in 5 minutes turn off the screen | at 10 PM shut down computer | at 11 PM turn off the screen | every weekday at 8 AM brief me | what's planned | cancel all my plans
 check my email | any important emails | read the email from Tom | find emails about the invoice | write an email to Tom saying I'm running late | reply to the email saying yes | delete the email from Tom
 how many days until Christmas | dear diary I went swimming | read my diary | be more playful
+i drank a glass of water | how much water did i drink today | track reading as a habit | mark the reading habit as done | how are my habits | i spent 12 euros on lunch | how much did i spend on food this month | Emma's birthday is on March 3 | whose birthday is next | make a flashcard capital of Peru, answer Lima
+play rain sounds | play ocean sounds for 30 minutes | stop the sound | start a breathing exercise | tidy up my downloads | what's taking up my space | find duplicate files | when is sunset | how is the air quality | what's the moon phase | make me a password | what wi-fi am i on | what does ubiquitous mean
+give me a recipe for pancakes | what can i cook with chicken | what should i cook tonight | next step | what are the ingredients | put the ingredients on my shopping list | start a 10 minute workout | start a stretching break | stop the workout | how much did i focus today | what's my screen time | what did i copy before | make a qr code for what i copied | how far is Paris from London | what's sos in morse code | start a metronome at 100 | give me a quote | word of the day | what should we talk about
 play snake | open your games | feed the cat | show the cat | hide the cat
 Rules: Use a command when the user asks for it or clearly hints that they want it now. For opinions, stories, feelings, jokes, advice and general questions return an empty list. If something isn't in the forms, or a needed time is missing, return an empty list. Speaking about "you" being loud or fast means the assistant's voice. Several requests become several commands in order. If the user corrects or extends the last thing that was done, return the full new command."""
 
@@ -53,9 +56,15 @@ EXAMPLES = [
     ("","Let Sarah know by mail that the meeting is off.",["write an email to Sarah saying the meeting is off"]),
     ("","Did anybody write to me?",["check my email"]),
     ("","Has Sarah got back to me?",["read the email from Sarah"]),
+    ("","Lunch was 12 euros, write that down.",["i spent 12 euros on lunch"]),
+    ("","I can't sleep, put on some waves for half an hour.",["play ocean sounds for 30 minutes"]),
+    ("","I should drink more water.",[]),
     ("","My cat is ill.",[]),
     ("","Remind me about the dentist.",[]),
-    ("","What should I cook tonight?",[]),
+    ("","What color should I paint my room?",[]),
+    ("","I feel like exercising for five minutes.",["start a 5 minute workout"]),
+    ("","Find me something with paneer for tonight.",["what can i cook with paneer"]),
+    ("","I cooked with my sister yesterday.",[]),
     ("","Every morning at 7 tell me about my day.",["every day at 7 AM brief me"]),
     ('"set a pasta timer for 10 minutes", done: Pasta timer set for 10 minutes.',"Make it 15.",["set a pasta timer for 15 minutes"]),
     ('"remind me at 6 PM to water the plants", done: Reminder set.',"No, tomorrow.",["remind me tomorrow at 6 PM to water the plants"]),

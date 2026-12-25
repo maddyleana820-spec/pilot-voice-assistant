@@ -6822,3 +6822,1049 @@ what's the weather tomorrow	what's the weather like tomorrow
 what's the weather tomorrow	what's the weather tomorrow
 what's the weather tomorrow	will it be chilly tomorrow
 what's the weather tomorrow	will it be sunny tomorrow
+i drank a glass of water	I drank a glass of water
+i drank a glass of water	Just had some water
+i drank a glass of water	Log a glass of water
+i drank a glass of water	Add a glass of water
+i drank a glass of water	I just finished my water
+i drank a glass of water	One more glass of water down
+i drank a glass of water	Mark down a glass of water for me
+i drank a glass of water	I had another glass of water just now
+i drank a glass of water	Put me down for a water
+i drank a glass of water	That's another water done
+i drank a glass of water	Count one more water
+i drank a glass of water	I've just had a big glass of water
+i drank a glass of water	Water done, write it down
+i drank a glass of water	Note that I drank water
+i drank a glass of water	I had my water
+i drank a glass of water	Another glass finished
+i drank a glass of water	Okay I drank some water now
+i drank a glass of water	Pilot I had water
+i drank a glass of water	Glass of water, check
+i drank a glass of water	Please log that I drank water
+i drank a glass of water	Finally drank some water, count it
+i drank a glass of water	I just downed a glass of water
+i drank a glass of water	Chalk up another water
+i drank a glass of water	I emptied my glass of water just now
+i drank a glass of water	Tick off a glass of water
+i drank a glass of water	I've had one more glass
+i drank a glass of water	Can you record a glass of water for me
+i drank a glass of water	Track a glass of water
+i drank a glass of water	I just took a drink of water, add it
+i drank a glass of water	Water number something, done
+i drank a glass of water	Yes I drank my water
+i drank a glass of water	I did drink a glass of water now
+i drank a glass of water	Add water please
+i drank a glass of water	Add one water
+i drank a glass of water	One water for me on the counter
+i drank a glass of water	Had a glass, count that one
+i drank a glass of water	My glass is empty, I drank it all, note it
+i drank a glass of water	I just hydrated, log it
+i drank a glass of water	Record my water
+i drank a glass of water	Plus one water
+how much water did i drink today	How much water did I drink today
+how much water did i drink today	Have I had enough water today
+how much water did i drink today	Did I drink enough water today
+how much water did i drink today	How many glasses have I had
+how much water did i drink today	How's my water intake
+how much water did i drink today	Am I drinking enough today
+how much water did i drink today	Check my water count
+how much water did i drink today	What's my water total
+how much water did i drink today	How close am I to my water goal
+how much water did i drink today	How far am I from my water goal
+how much water did i drink today	Tell me how much water I've had
+how much water did i drink today	Water count please
+how much water did i drink today	How is my hydration today
+how much water did i drink today	Have I reached my water goal yet
+how much water did i drink today	Did I hit my water target
+how much water did i drink today	How many glasses are left for my goal
+how much water did i drink today	How much more water do I need today
+how much water did i drink today	Water progress
+how much water did i drink today	Where am I with my water
+how much water did i drink today	Show me my water for today
+how much water did i drink today	How many waters so far
+how much water did i drink today	Do I still need to drink more water today
+how much water did i drink today	What did I drink so far, water wise
+how much water did i drink today	Read me my water count
+how much water did i drink today	Am I hydrated enough according to your list
+how much water did i drink today	How much did I drink
+how much water did i drink today	Is my water goal done
+how much water did i drink today	Give me my water status
+how much water did i drink today	How many glasses of water today
+how much water did i drink today	Did I drink anything today
+how much water did i drink today	My water so far
+how much water did i drink today	How well did I drink today
+how much water did i drink today	Let me know my water intake
+how much water did i drink today	What's my glass count
+how much water did i drink today	How am I doing on water
+how are my habits	How are my habits
+how are my habits	How am I doing with my habits
+how are my habits	Which habits are left today
+how are my habits	What habits do I still have to do
+how are my habits	Did I do all my habits
+how are my habits	Check my habits
+how are my habits	Read my habits
+how are my habits	What's left on my habits
+how are my habits	Show me my habit tracker
+how are my habits	How's my habit tracker looking
+how are my habits	Have I done all my habits today
+how are my habits	What habits did I miss today
+how are my habits	Tell me about my habits
+how are my habits	Habit check
+how are my habits	Any habits left
+how are my habits	Are my habits done
+how are my habits	What do I still need to tick off today, habit wise
+how are my habits	List my habits
+how are my habits	Which of my habits did I finish
+how are my habits	Am I keeping up with my habits
+how are my habits	Go through my habits with me
+how are my habits	My habits please
+how are my habits	What about my habits today
+how are my habits	Did I forget any habits
+how are my habits	Give me my habit status
+how are my habits	Are there habits I haven't done yet
+how are my habits	How many habits are done
+how are my habits	Let's look at my habits
+how are my habits	What are my daily habits
+how are my habits	Do I have habits open
+how are my habits	Habits for today
+how are my habits	Have I been good with my habits
+how are my habits	Which daily habits am I missing
+how are my habits	Run through my habit list
+how are my habits	Is my habit list complete
+show my expenses	Show my expenses
+show my expenses	What did I spend my money on
+show my expenses	How much have I spent this month
+show my expenses	Where did my money go
+show my expenses	Read my expenses
+show my expenses	What are my expenses
+show my expenses	How much money is gone this month
+show my expenses	Tell me my spending
+show my expenses	How's my spending this month
+show my expenses	Am I spending too much this month
+show my expenses	List my expenses
+show my expenses	What have I been spending
+show my expenses	Give me my spending total
+show my expenses	Check my expenses
+show my expenses	Expenses please
+show my expenses	How much did I spend so far this month
+show my expenses	Where does all my money go
+show my expenses	My spending this month
+show my expenses	What's my total spending
+show my expenses	How are my finances looking this month
+show my expenses	Can you go over my expenses
+show my expenses	What did this month cost me
+show my expenses	How expensive was this month for me
+show my expenses	Sum up my expenses
+show my expenses	Tell me what I spent
+show my expenses	What's the damage this month
+show my expenses	How much money did I burn this month
+show my expenses	Show me my spending
+show my expenses	Read out what I spent this month
+show my expenses	Spending overview
+show my expenses	Monthly spending please
+show my expenses	How bad is my spending
+show my expenses	Add up my expenses for the month
+show my expenses	What's my expense total
+show my expenses	Have I spent a lot this month
+whose birthday is next	Whose birthday is next
+whose birthday is next	Any birthdays coming up
+whose birthday is next	Who has a birthday soon
+whose birthday is next	Are there birthdays soon
+whose birthday is next	Which birthdays are coming up
+whose birthday is next	Do I need to buy a birthday present soon
+whose birthday is next	Is it anybody's birthday soon
+whose birthday is next	Upcoming birthdays
+whose birthday is next	List the birthdays
+whose birthday is next	What birthdays do you know
+whose birthday is next	Did I forget anyone's birthday
+whose birthday is next	Whose birthday is coming up
+whose birthday is next	When is the next birthday
+whose birthday is next	Who's turning older next
+whose birthday is next	Is somebody having a birthday soon
+whose birthday is next	Next birthday please
+whose birthday is next	Tell me the next birthdays
+whose birthday is next	Check the birthdays
+whose birthday is next	Any birthdays I should know about
+whose birthday is next	Who should I congratulate next
+whose birthday is next	Are any birthdays coming
+whose birthday is next	Birthday list
+whose birthday is next	Read me the birthdays
+whose birthday is next	Which friend has their birthday next
+whose birthday is next	Show me upcoming birthdays
+whose birthday is next	Is there a birthday around the corner
+whose birthday is next	Remind me whose birthday is next
+whose birthday is next	Who's got a birthday coming
+whose birthday is next	What's the next birthday on your list
+whose birthday is next	Do I have any birthdays to think about
+whose birthday is next	Birthdays coming up
+whose birthday is next	Is anyone's birthday near
+whose birthday is next	Who celebrates next
+whose birthday is next	Anybody's birthday soon
+play rain sounds	Play rain sounds
+play rain sounds	Put on some rain
+play rain sounds	I need some calming noise
+play rain sounds	Play something calming in the background
+play rain sounds	I can't sleep, play some rain
+play rain sounds	Rain sounds please
+play rain sounds	Give me rain noise
+play rain sounds	Play sleep sounds
+play rain sounds	Turn on relaxing sounds
+play rain sounds	I want to hear rain
+play rain sounds	Can I have some soothing sounds
+play rain sounds	Make it sound like rain
+play rain sounds	Put on nature sounds
+play rain sounds	Some background noise would help me sleep
+play rain sounds	Play a calm sound
+play rain sounds	Start the rain sounds
+play rain sounds	I'd love some rain in the background
+play rain sounds	Let it rain, sound only
+play rain sounds	Soft rain please
+play rain sounds	Play me some relaxing noise
+play rain sounds	It's too silent in here, play rain
+play rain sounds	I need sounds to fall asleep
+play rain sounds	Play ambient rain
+play rain sounds	Calm sounds please
+play rain sounds	Rain noise on
+play rain sounds	Could you play the sound of rain
+play rain sounds	Play a rainy sound for sleeping
+play rain sounds	Bring back the rain noise
+play rain sounds	I sleep better with rain, turn it on
+play rain sounds	Can you make rain sounds
+play rain sounds	Put the rain on
+play rain sounds	Sleep sounds on
+play rain sounds	Start some peaceful sounds
+play rain sounds	Play rainfall
+play rain sounds	Nature sounds please
+play rain sounds	Some gentle rain to relax please
+stop the sound	Stop the sound
+stop the sound	Stop the rain
+stop the sound	Turn off the rain
+stop the sound	That's enough rain
+stop the sound	Turn the rain sounds off
+stop the sound	No more rain
+stop the sound	Stop the calming sounds
+stop the sound	Switch off the background noise
+stop the sound	Turn off the sleep sounds
+stop the sound	End the rain sounds
+stop the sound	Enough of that rain noise
+stop the sound	Turn off the nature sounds
+stop the sound	Kill the rain sound
+stop the sound	Rain off
+stop the sound	Stop the relaxing sounds
+stop the sound	I don't need the rain anymore
+stop the sound	Make the rain stop
+stop the sound	You can stop the rain now
+stop the sound	Cut the rain noise
+stop the sound	Shut off the rain
+stop the sound	Quit the rain sounds
+stop the sound	Sounds off please
+stop the sound	Stop that background noise
+stop the sound	Turn off that noise you're playing
+stop the sound	Please end the calming sound
+stop the sound	Silence the rain
+stop the sound	Stop playing rain
+stop the sound	The rain can stop now
+stop the sound	Get rid of the rain noise
+stop the sound	Stop the ambient sound
+stop the sound	No more nature sounds
+stop the sound	Stop the waves
+stop the sound	Turn off the white noise
+stop the sound	White noise off
+stop the sound	Stop the white noise
+start a breathing exercise	Start a breathing exercise
+start a breathing exercise	Help me calm down
+start a breathing exercise	I need to breathe
+start a breathing exercise	Breathing exercise please
+start a breathing exercise	I'm so stressed, help me relax
+start a breathing exercise	Let's breathe together
+start a breathing exercise	Guide me through some breathing
+start a breathing exercise	I'm panicking, help me breathe
+start a breathing exercise	Can we do a breathing exercise
+start a breathing exercise	Breathe with me
+start a breathing exercise	I need to calm down right now
+start a breathing exercise	Do a breathing session with me
+start a breathing exercise	Help me breathe slowly
+start a breathing exercise	Help me relax for a minute
+start a breathing exercise	I'm really tense, let's do some breathing
+start a breathing exercise	Walk me through breathing
+start a breathing exercise	Give me a breathing exercise
+start a breathing exercise	Let's take some deep breaths
+start a breathing exercise	I want to do some deep breathing
+start a breathing exercise	Talk me through calm breathing
+start a breathing exercise	My heart is racing, breathe with me
+start a breathing exercise	Start breathing with me
+start a breathing exercise	Do some breathing exercises with me
+start a breathing exercise	Time for a breathing break
+start a breathing exercise	I need a moment to breathe
+start a breathing exercise	Lead me through a breathing exercise
+start a breathing exercise	Deep breaths please, guide me
+start a breathing exercise	Can you help me calm down
+start a breathing exercise	Help me settle my nerves with breathing
+start a breathing exercise	One round of breathing please
+start a breathing exercise	A quick breathing exercise would help
+start a breathing exercise	Let's calm down together
+start a breathing exercise	I'm overwhelmed, help me breathe
+tidy up my downloads	Tidy up my downloads
+tidy up my downloads	Sort my downloads folder
+tidy up my downloads	My downloads are a mess, sort them
+tidy up my downloads	Clean up my downloads
+tidy up my downloads	Organize my downloads
+tidy up my downloads	Organise the downloads folder
+tidy up my downloads	Can you sort out my downloads
+tidy up my downloads	Put my downloads in order
+tidy up my downloads	Sort the files in my downloads
+tidy up my downloads	My downloads folder is chaos, please fix it
+tidy up my downloads	Tidy the downloads
+tidy up my downloads	Arrange my downloads into folders
+tidy up my downloads	Make my downloads folder tidy
+tidy up my downloads	Bring some order into my downloads
+tidy up my downloads	Sort my downloads by type
+tidy up my downloads	Downloads need sorting
+tidy up my downloads	Please organize my downloads folder
+tidy up my downloads	Put all my downloads into the right folders
+tidy up my downloads	Clear up the mess in my downloads
+tidy up my downloads	Group my downloads by kind
+tidy up my downloads	Straighten out my downloads folder
+tidy up my downloads	Could you tidy my downloads folder
+tidy up my downloads	I can't find anything in my downloads, sort it
+tidy up my downloads	Sort everything in downloads
+tidy up my downloads	Sort downloads
+tidy up my downloads	Tidy downloads
+tidy up my downloads	Clean the downloads folder up
+tidy up my downloads	Get my downloads organized
+tidy up my downloads	Neaten up my downloads
+tidy up my downloads	My downloads folder needs cleaning up
+what's taking up my space	What's taking up my space
+what's taking up my space	What are my biggest files
+what's taking up my space	Why is my disk full
+what's taking up my space	What's eating my storage
+what's taking up my space	Which files are the largest
+what's taking up my space	Find the biggest files
+what's taking up my space	What's using all my disk space
+what's taking up my space	Show me my largest files
+what's taking up my space	My drive is almost full, what's on it
+what's taking up my space	What takes up so much space
+what's taking up my space	Where did all my storage go
+what's taking up my space	Find what's filling my disk
+what's taking up my space	List my biggest files
+what's taking up my space	Which files take the most space
+what's taking up my space	What's hogging my disk
+what's taking up my space	Show the largest files
+what's taking up my space	I'm running out of space, what's so big
+what's taking up my space	Look for huge files
+what's taking up my space	Are there any giant files I can delete
+what's taking up my space	What's clogging up my drive
+what's taking up my space	Which stuff uses the most storage
+what's taking up my space	Tell me the biggest files on here
+what's taking up my space	Find large files
+what's taking up my space	What's filling up my laptop
+what's taking up my space	What files are the heaviest
+what's taking up my space	Why do I have no space left
+what's taking up my space	What's so big on my computer
+what's taking up my space	Search for big files
+what's taking up my space	Where's my disk space going
+what's taking up my space	Biggest files please
+find duplicate files	Find duplicate files
+find duplicate files	Do I have any duplicates
+find duplicate files	Look for duplicate files
+find duplicate files	Are there files I have twice
+find duplicate files	Check for duplicates
+find duplicate files	Find files that are the same
+find duplicate files	Do I have the same file twice
+find duplicate files	Find double files
+find duplicate files	Show me duplicate files
+find duplicate files	Which files are duplicates
+find duplicate files	Search for duplicates
+find duplicate files	Are any of my photos duplicates
+find duplicate files	Find copies of files I already have
+find duplicate files	I think I have lots of copies, check
+find duplicate files	Any duplicate files on here
+find duplicate files	Look for files that exist twice
+find duplicate files	Duplicate check
+find duplicate files	Are there double pictures
+find duplicate files	Find identical files
+find duplicate files	Check whether I saved things twice
+find duplicate files	Hunt down duplicates
+find duplicate files	List duplicate files
+find duplicate files	Scan for duplicates
+find duplicate files	See if I have repeated files
+find duplicate files	Find repeated files
+find duplicate files	Is anything on my computer stored twice
+find duplicate files	Find my duplicates
+find duplicate files	Find all the double photos
+find duplicate files	Any files twice
+when is sunset	When is sunset
+when is sunset	When does the sun go down
+when is sunset	What time does it get dark today
+when is sunset	When does it get dark
+when is sunset	What time is sunset
+when is sunset	Sunset time please
+when is sunset	When will the sun set
+when is sunset	How late does the sun go down
+when is sunset	When's sunset tonight
+when is sunset	What time does the sun set
+when is sunset	Until when is it light outside
+when is sunset	How long will it stay light
+when is sunset	When will it be dark
+when is sunset	At what time is the sunset today
+when is sunset	Tell me when the sun sets
+when is sunset	I want to see the sunset, when is it
+when is sunset	When should I be out for the sunset
+when is sunset	Do I still have daylight
+when is sunset	How long do I have daylight
+when is sunset	What time is it getting dark
+when is sunset	Sunset today
+when is sunset	When does daylight end
+when is sunset	When's the sun going down
+when is sunset	When does the evening sun disappear
+when is sunset	Will it be dark soon
+when is sunrise	When is sunrise
+when is sunrise	When does the sun come up
+when is sunrise	What time does the sun rise
+when is sunrise	When does it get light
+when is sunrise	What time is sunrise
+when is sunrise	Sunrise time please
+when is sunrise	When will the sun rise
+when is sunrise	When's sunrise
+when is sunrise	How early does the sun come up
+when is sunrise	At what time does it get light outside
+when is sunrise	Tell me when the sun rises
+when is sunrise	I want to watch the sunrise, when is it
+when is sunrise	When does the day break
+when is sunrise	When will it be light
+when is sunrise	When does it get bright outside in the morning
+when is sunrise	From when is it light outside
+when is sunrise	What time does morning light start
+when is sunrise	When does the sun show up
+when is sunrise	Sunrise today
+when is sunrise	When does daylight start
+when is sunrise	How early is it light
+when is sunrise	When's dawn
+when is sunrise	What time is dawn
+when is sunrise	When's the sun coming up
+how is the air quality	How is the air quality
+how is the air quality	Is the air clean today
+how is the air quality	Is it smoggy outside
+how is the air quality	Is the air bad today
+how is the air quality	How polluted is it outside
+how is the air quality	Can I go running with this air
+how is the air quality	What's the air quality like
+how is the air quality	Air quality please
+how is the air quality	Is the air healthy right now
+how is the air quality	How bad is the pollution
+how is the air quality	Check the air quality
+how is the air quality	Should I wear a mask because of the smog
+how is the air quality	Is it safe to open the windows with this pollution
+how is the air quality	How's the air outside
+how is the air quality	What's the pollution level
+how is the air quality	Is there a lot of pollution today
+how is the air quality	Tell me the air quality index
+how is the air quality	What's the AQI
+how is the air quality	AQI please
+how is the air quality	Is the smog bad
+how is the air quality	How clean is the air
+how is the air quality	Is the air okay for my asthma today
+how is the air quality	Pollution check
+how is the air quality	Should I keep the windows shut because of the air
+how is the air quality	Air pollution right now
+how is the air quality	Is it dusty outside today
+how is the air quality	How dirty is the air
+how is the air quality	What's the air like out there
+how is the air quality	Can I breathe outside today
+how is the air quality	Is the air good enough to jog
+what's the moon phase	What's the moon phase
+what's the moon phase	What does the moon look like tonight
+what's the moon phase	Is it a full moon tonight
+what's the moon phase	What kind of moon is it
+what's the moon phase	Is the moon full
+what's the moon phase	Which phase is the moon in
+what's the moon phase	Moon phase please
+what's the moon phase	How's the moon tonight
+what's the moon phase	Is tonight a full moon
+what's the moon phase	Tell me about the moon tonight
+what's the moon phase	What moon do we have
+what's the moon phase	Is it new moon
+what's the moon phase	Is the moon waxing or waning
+what's the moon phase	Can I see the moon tonight
+what's the moon phase	How full is the moon
+what's the moon phase	Moon tonight
+what's the moon phase	What's the moon doing
+what's the moon phase	Is there a moon tonight
+what's the moon phase	Which moon phase is it
+what's the moon phase	What phase is the moon
+what's the moon phase	How does the moon look today
+what's the moon phase	Current moon phase
+what's the moon phase	Is it almost full moon
+what's the moon phase	How big is the moon tonight
+what's the moon phase	Half moon or full moon tonight
+what happened on this day in history	What happened on this day in history
+what happened on this day in history	What happened today in history
+what happened on this day in history	Tell me something that happened on this day
+what happened on this day in history	This day in history
+what happened on this day in history	Today in history
+what happened on this day in history	Anything historic on this date
+what happened on this day in history	What's special about today in history
+what happened on this day in history	Give me a history fact for today
+what happened on this day in history	On this day in history
+what happened on this day in history	What famous things happened on this date
+what happened on this day in history	Which events happened on this day
+what happened on this day in history	What went down on this day years ago
+what happened on this day in history	Tell me what happened today long ago
+what happened on this day in history	History of today
+what happened on this day in history	History for today please
+what happened on this day in history	Did anything important happen on this day
+what happened on this day in history	What historical events are from today
+what happened on this day in history	Let me hear what happened on this date in the past
+what happened on this day in history	What's today's date famous for
+what happened on this day in history	Read me this day in history
+what happened on this day in history	Any big events on this date
+what happened on this day in history	What happened years ago today
+what happened on this day in history	Give me today's history
+what happened on this day in history	Teach me something about this day in history
+make me a password	Make me a password
+make me a password	I need a new password
+make me a password	Create a strong password
+make me a password	Give me a random password
+make me a password	Generate a password
+make me a password	Suggest a secure password
+make me a password	Can you come up with a password
+make me a password	New password please
+make me a password	Make up a password for me
+make me a password	I need a safe password
+make me a password	Password generator
+make me a password	Create a random password
+make me a password	Think of a strong password for me
+make me a password	Give me a good password
+make me a password	I can't think of a password, make one
+make me a password	Generate something secure for a login
+make me a password	Make a hard password
+make me a password	I'm signing up somewhere, give me a password
+make me a password	Please generate a strong password
+make me a password	Could you make a password
+make me a password	I want a really strong password
+make me a password	Build me a password
+make me a password	Random password please
+make me a password	A new secure password please
+make me a password	Produce a password for me
+make me a password	I have to change my password, make a new one
+make me a password	One strong password please
+make me a password	Come up with a safe password
+what wi-fi am i on	What Wi-Fi am I on
+what wi-fi am i on	Which network am I connected to
+what wi-fi am i on	What's my Wi-Fi called
+what wi-fi am i on	How strong is my Wi-Fi
+what wi-fi am i on	Is my Wi-Fi signal good
+what wi-fi am i on	Which Wi-Fi is this
+what wi-fi am i on	Am I on the right Wi-Fi
+what wi-fi am i on	What network is this
+what wi-fi am i on	Check my Wi-Fi
+what wi-fi am i on	How's my Wi-Fi signal
+what wi-fi am i on	Am I connected to Wi-Fi
+what wi-fi am i on	Tell me the name of my Wi-Fi
+what wi-fi am i on	What wireless network am I using
+what wi-fi am i on	Wi-Fi status
+what wi-fi am i on	Is the Wi-Fi weak here
+what wi-fi am i on	How good is the signal here
+what wi-fi am i on	Wi-Fi name please
+what wi-fi am i on	Which Wi-Fi are we using
+what wi-fi am i on	How many bars of Wi-Fi do I have
+what wi-fi am i on	Why is the Wi-Fi so slow here, is the signal bad
+what wi-fi am i on	Do I have a good connection
+what wi-fi am i on	Is the Wi-Fi connected
+what wi-fi am i on	What's the Wi-Fi signal
+what wi-fi am i on	Show my Wi-Fi
+what wi-fi am i on	Am I on my home network
+how long has my computer been on	How long has my computer been on
+how long has my computer been on	How long has my laptop been running
+how long has my computer been on	What's the uptime
+how long has my computer been on	When did I last turn on my computer
+how long has my computer been on	When did I last restart
+how long has my computer been on	How long is this thing on already
+how long has my computer been on	How long have I had my PC on
+how long has my computer been on	Computer uptime
+how long has my computer been on	Since when is my laptop on
+how long has my computer been on	How many hours has the computer been running
+how long has my computer been on	Has my laptop been on for long
+how long has my computer been on	Is my computer on for too long
+how long has my computer been on	When was my last restart
+how long has my computer been on	When was the last reboot
+how long has my computer been on	How long since I restarted
+how long has my computer been on	Time since the last restart
+how long has my computer been on	How long has this computer been up
+how long has my computer been on	How long has the PC been going
+how long has my computer been on	Tell me the uptime
+how long has my computer been on	Should I restart, how long has it been on
+how long has my computer been on	How many days has my computer been on
+how long has my computer been on	Uptime please
+how long has my computer been on	How long was my laptop on today
+how long has my computer been on	When did my computer start up
+chat	I love drinking water after a run
+chat	My doctor says I should drink more water
+chat	Is tap water safe to drink
+chat	How much water should a person drink a day
+chat	My sister spilled a glass of water on her laptop
+chat	Water in Italy tastes different
+chat	I had water with my dinner in that restaurant
+chat	The plants need water I think
+chat	I used to hate drinking water as a child
+chat	Why is water wet
+chat	Good habits are hard to build
+chat	My brother has terrible habits
+chat	What are good morning habits
+chat	How long does it take to form a habit
+chat	I read a book about habits
+chat	Biting nails is a bad habit
+chat	Everything is so expensive these days
+chat	My cousin spends all his money on shoes
+chat	How do people save money
+chat	What do you think about budgeting
+chat	I'm bad with money
+chat	Money doesn't make you happy
+chat	I love birthdays
+chat	My last birthday was awful
+chat	What do you do on your birthday
+chat	Why do we eat cake on birthdays
+chat	My grandmother turned ninety last week
+chat	Birthday parties make me nervous
+chat	I got a bicycle for my birthday when I was ten
+chat	I love the smell of rain
+chat	It rained all through our holiday
+chat	My dog is afraid of thunder
+chat	Rain makes me sleepy
+chat	Why does it rain so much in England
+chat	The waves were huge at the beach
+chat	I fell asleep to the sound of the sea in Portugal
+chat	That storm last night was scary
+chat	My neighbor makes so much noise
+chat	I couldn't sleep because of the noise
+chat	White noise machines are popular with parents
+chat	How does white noise work
+chat	Yoga teachers always talk about breathing
+chat	I was out of breath after the stairs
+chat	How do fish breathe
+chat	My father has trouble breathing at night
+chat	I get stressed before exams
+chat	Meditation never worked for me
+chat	My room is a mess
+chat	My desk is always tidy
+chat	I hate cleaning up
+chat	My mother always tidies my room
+chat	How do computers store files
+chat	My old laptop had a tiny disk
+chat	Hard disks were so expensive back then
+chat	We took thousands of photos on that trip
+chat	Twins look so similar
+chat	The sunset yesterday was beautiful
+chat	We watched the sunrise from the mountain
+chat	Why is the sky red at sunset
+chat	I'm not a morning person
+chat	I love summer because the evenings are long
+chat	In Norway it stays light all night in summer
+chat	The air in the mountains is so fresh
+chat	My city has a lot of traffic and smog
+chat	Why is there smog in big cities
+chat	Do trees clean the air
+chat	My grandfather lived near a factory with terrible air
+chat	People landed on the moon in 1969
+chat	Why does the moon change its shape
+chat	Do you believe people were on the moon
+chat	Wolves howl at the full moon in films
+chat	The moon makes the tides, right
+chat	I love the moon
+chat	History was my favorite subject
+chat	My history teacher was so strict
+chat	Who was Napoleon
+chat	What was the most important day in history
+chat	I forgot my password again
+chat	People always use the same password
+chat	Why do passwords need special characters
+chat	My friend got hacked last year
+chat	What makes a password strong
+chat	How does Wi-Fi work
+chat	The hotel Wi-Fi was awful
+chat	My parents never understood Wi-Fi
+chat	Who invented Wi-Fi
+chat	My old computer took forever to start
+chat	I bought this laptop two years ago
+chat	Do computers get tired
+chat	Should you turn off a computer every night
+chat	My first computer was huge
+chat	I've been awake too long
+chat	I've been working all day
+chat	Flashcards never helped me
+chat	I studied Latin at school
+chat	How do people learn languages so fast
+chat	My friend plays chess for money
+chat	I was never good at games
+chat	Hangman was fun at school
+chat	I love riddles
+chat	My uncle always tells the same joke
+chat	Spelling is hard in English
+chat	English has so many strange words
+chat	Where do words come from
+chat	Rhymes are fun for children
+chat	My favorite word is serendipity
+chat	I don't like maths
+chat	Numbers scare me
+chat	The tip was included in Japan
+chat	Waiters live from tips in America
+chat	We always split the bill
+chat	My friend never pays his share
+other	I spent 20 dollars on lunch
+other	I spent five hundred rupees on petrol
+other	Paid 12 euros for parking
+other	Log an expense of 40 for the haircut
+other	Add an expense, 15 pounds for books
+other	I just paid sixty bucks for shoes
+other	Note that I spent 300 rupees on vegetables
+other	How much did I spend on coffee this week
+other	How much did I spend on food last month
+other	What did I spend yesterday
+other	Emma's birthday is on March 3rd
+other	Remember that my dad's birthday is June 5th
+other	Raj's birthday is the 12th of August
+other	When is Emma's birthday
+other	How long until my mom's birthday
+other	Track reading as a habit
+other	Add a habit called meditation
+other	Start tracking my morning run
+other	I did my reading today
+other	Mark my workout as done
+other	I finished my piano practice
+other	What's my reading streak
+other	Stop tracking running
+other	Make a flashcard, capital of Peru, answer Lima
+other	Add a flashcard with H2O and water
+other	New flashcard, photosynthesis means plants make sugar from light
+other	What does ubiquitous mean
+other	Define serendipity
+other	How do you spell necessary
+other	Spell accommodation for me
+other	What rhymes with moon
+other	Give me a synonym for tired
+other	What's the opposite of generous
+other	What's a 15 percent tip on 60 dollars
+other	Split 120 between four people
+other	Divide the bill of 85 by 3
+other	What day was July 4th 1976
+other	What weekday is Christmas this year
+other	How many days between March 1st and June 1st
+other	How old is someone born on May 2nd 1990
+other	What's the date in three weeks
+other	Save this layout as work
+other	Use my work layout
+other	Bring back my gaming layout
+other	Zip the holiday folder
+other	Compress my project folder
+other	Play ocean waves for 30 minutes
+other	Play white noise for an hour
+other	Give me a fireplace sound
+other	Play thunderstorm sounds for 20 minutes
+other	Play forest birds
+other	Two glasses of water
+other	I drank three glasses of water
+other	Set my water goal to ten glasses
+other	Save my clipboard as address
+other	Paste my address
+other	Paste my signature
+other	What's 49 in Roman numerals
+other	Is 97 a prime number
+other	Make a password with 24 characters
+other	Play 2048
+other	Let's play minesweeper
+other	Play connect four
+other	Let's play hangman
+other	Give me a riddle
+other	Quiz me on capitals
+other	Test me on math
+next step	Next step
+next step	What's next in the recipe
+next step	Go on with the recipe
+next step	What do I do next in the recipe
+next step	Okay that's done, next step
+next step	Done, what's the next step
+next step	Carry on with the cooking
+next step	Move on to the next step
+next step	I finished that step
+next step	What comes after that step
+next step	Continue the recipe
+next step	Next part of the recipe
+next step	Tell me the following step
+next step	And then what do I do
+next step	That step is done
+next step	Ready for the next step
+next step	Keep going with the recipe
+next step	I'm ready for the next cooking step
+next step	What now, in the recipe
+next step	Step finished, go on
+next step	Read me the next instruction
+next step	Next instruction please
+next step	On to the next step
+next step	What's the step after this
+what are the ingredients	What are the ingredients
+what are the ingredients	What do I need for this recipe
+what are the ingredients	Read the ingredients
+what are the ingredients	What goes in it
+what are the ingredients	Ingredients please
+what are the ingredients	Which ingredients do I need
+what are the ingredients	Tell me what I need to cook this
+what are the ingredients	How many eggs does it need
+what are the ingredients	List the ingredients again
+what are the ingredients	What was in the recipe again
+what are the ingredients	How much flour do I need for it
+what are the ingredients	What should I get out of the fridge for this recipe
+what are the ingredients	Go over the ingredients again
+what are the ingredients	What stuff do I need for this dish
+what are the ingredients	Read out what goes into it
+what are the ingredients	Give me the ingredient list
+what are the ingredients	I forgot the ingredients
+what are the ingredients	Say the ingredients one more time
+what are the ingredients	Which things do I need for the recipe
+what are the ingredients	What amounts do I need
+what should i cook tonight	I don't know what to cook
+what should i cook tonight	Any ideas for dinner
+what should i cook tonight	Give me something to cook
+what should i cook tonight	What's a good dinner idea
+what should i cook tonight	Help me decide what to cook
+what should i cook tonight	I need a dinner idea
+what should i cook tonight	Suggest something for dinner
+what should i cook tonight	Got a recipe for me
+what should i cook tonight	Pick a recipe for me
+what should i cook tonight	Find something nice I could cook
+what should i cook tonight	What could we have for dinner tonight
+what should i cook tonight	Dinner ideas please
+what should i cook tonight	I want to cook something new
+what should i cook tonight	What can I make for dinner
+what should i cook tonight	I'm out of ideas for dinner
+what should i cook tonight	Suggest a meal to cook
+what should i cook tonight	Recommend me a recipe
+what should i cook tonight	Give me any recipe
+what should i cook tonight	What's for dinner, any idea
+what should i cook tonight	Tell me something I could cook
+what should i cook tonight	Inspire me with a recipe
+what should i cook tonight	Random recipe please
+what should i cook tonight	I feel like cooking, what should I make
+start a workout	Start a workout
+start a workout	Let's work out
+start a workout	I want to exercise
+start a workout	Give me a workout
+start a workout	Time to work out
+start a workout	Let's get moving
+start a workout	Start my exercise
+start a workout	I want to train a bit
+start a workout	Get me moving
+start a workout	Coach me through a workout
+start a workout	Workout time
+start a workout	Do a workout with me
+start a workout	Can we do some exercise
+start a workout	I need to exercise
+start a workout	Lead me through some exercises
+start a workout	Let's do some sport
+start a workout	Give me some exercises to do
+start a workout	Begin the workout
+start a workout	Make me sweat
+start a workout	I'm ready to work out
+start a workout	Kick off a workout
+start a workout	Let's train
+start a workout	Start an exercise session
+start a workout	Run me through a quick workout
+stop the workout	Stop the workout
+stop the workout	I can't do any more exercises
+stop the workout	End the workout
+stop the workout	That's enough exercise
+stop the workout	Cancel the workout
+stop the workout	I'm done working out
+stop the workout	No more exercises
+stop the workout	Quit the workout
+stop the workout	Finish the workout early
+stop the workout	Stop the exercises
+stop the workout	Let's end the training here
+stop the workout	Enough training for today
+stop the workout	I give up on this workout
+stop the workout	Workout over
+stop the workout	Please stop the exercise session
+stop the workout	Abort the workout
+stop the workout	I need to stop working out
+stop the workout	Stop coaching me
+start a stretching break	Start a stretching break
+start a stretching break	I need to stretch
+start a stretching break	My back hurts from sitting, let's stretch
+start a stretching break	Let's stretch
+start a stretching break	Guide me through some stretches
+start a stretching break	Time for a stretch
+start a stretching break	I feel stiff, help me stretch
+start a stretching break	Do some stretching with me
+start a stretching break	Give me a stretching break
+start a stretching break	My neck is stiff, any stretches
+start a stretching break	Stretching session please
+start a stretching break	Lead me through a stretch
+start a stretching break	I want to loosen up a bit
+start a stretching break	Can we do a stretch
+start a stretching break	I've been sitting too long, let's stretch
+start a stretching break	Start some stretches
+start a stretching break	Stretch time
+start a stretching break	Show me some stretches to do now
+give me a quote	Give me a quote
+give me a quote	I need some motivation
+give me a quote	Say something inspiring
+give me a quote	Motivate me
+give me a quote	Give me some words of wisdom
+give me a quote	Tell me a nice saying
+give me a quote	Any inspiring words for me
+give me a quote	Read me a quote
+give me a quote	Inspire me
+give me a quote	Got a good quote
+give me a quote	Quote please
+give me a quote	Share a proverb with me
+give me a quote	I could use some encouragement
+give me a quote	Tell me something motivating
+give me a quote	Give me a wise saying
+give me a quote	Say something wise
+give me a quote	Another quote please
+give me a quote	Let me hear a proverb
+word of the day	Word of the day
+word of the day	Teach me a new word
+word of the day	What's today's word
+word of the day	Tell me an interesting word
+word of the day	Give me a word to learn
+word of the day	Is there a word of the day
+word of the day	I want to learn a new word
+word of the day	Any fancy word for today
+word of the day	New word please
+word of the day	Give me today's word
+word of the day	Expand my vocabulary
+word of the day	Learn me a word
+word of the day	What word can I learn today
+word of the day	Tell me the word for today
+what did i copy before	What did I copy before
+what did i copy before	What was on my clipboard earlier
+what did i copy before	Show me the last things I copied
+what did i copy before	Read my clipboard history
+what did i copy before	What have I copied today
+what did i copy before	List what I copied
+what did i copy before	I lost something I copied, what was it
+what did i copy before	What texts did I copy
+what did i copy before	Show my copied texts
+what did i copy before	Go through my clipboard history
+what did i copy before	What else did I copy
+what did i copy before	Which things did I copy earlier
+what did i copy before	Clipboard history please
+what did i copy before	What were the last few things on my clipboard
+what's my screen time	What's my screen time
+what's my screen time	How long have I been on this computer today
+what's my screen time	Which app did I use the most
+what's my screen time	How much time did I spend on the computer
+what's my screen time	Am I on the computer too much
+what's my screen time	Tell me my screen time
+what's my screen time	How many hours was I at the laptop today
+what's my screen time	Show me my screen time
+what's my screen time	Where did my time go today
+what's my screen time	Which apps eat my time
+what's my screen time	How long was I at the screen
+what's my screen time	What app takes most of my time
+what's my screen time	Screen time please
+what's my screen time	How much have I used the computer today
+what's my screen time	Check how long I used my apps
+what's my screen time	How long did I sit at the computer
+make a qr code for what i copied	Make a QR code for what I copied
+make a qr code for what i copied	QR code please
+make a qr code for what i copied	Turn this into a QR code
+make a qr code for what i copied	I want to open this link on my phone, make a QR code
+make a qr code for what i copied	Create a QR code
+make a qr code for what i copied	Show this as a QR code
+make a qr code for what i copied	Get this link onto my phone with a QR code
+make a qr code for what i copied	Make a code I can scan
+make a qr code for what i copied	Can I get a QR code for this
+make a qr code for what i copied	Give me a QR code of the link
+make a qr code for what i copied	Generate a QR code from my clipboard
+make a qr code for what i copied	I need a QR code for that link
+make a qr code for what i copied	Put my clipboard into a QR code
+make a qr code for what i copied	Make this link scannable
+how much did i focus today	How much did I focus today
+how much did i focus today	How long did I focus
+how much did i focus today	What's my focus time today
+how much did i focus today	Did I focus enough today
+how much did i focus today	How much focus time do I have
+how much did i focus today	How many minutes did I focus today
+how much did i focus today	Tell me my focus time
+how much did i focus today	How productive was I today, focus wise
+how much did i focus today	Show my focus time
+how much did i focus today	Add up my focus sessions
+how much did i focus today	How long was I focused today
+how much did i focus today	My focus time please
+what should we talk about	What should we talk about
+what should we talk about	I'm bored, let's chat about something
+what should we talk about	Give me something to talk about
+what should we talk about	Ask me something interesting
+what should we talk about	Start a conversation
+what should we talk about	I need a conversation starter
+what should we talk about	Pick a topic for us
+what should we talk about	Ask me a question about myself
+what should we talk about	Let's have a conversation, you start
+what should we talk about	I need an ice breaker
+what should we talk about	Suggest a topic to talk about
+what should we talk about	Give me a question for my friends tonight
+what should we talk about	Come up with a topic
+chat	I love cooking on weekends
+chat	The recipe from my grandma is the best
+chat	My workout yesterday was brutal
+chat	I pulled a muscle at the gym
+chat	Dinner was delicious
+chat	I burned the rice again
+chat	My brother is training for a marathon
+chat	That quote changed my life
+chat	I read a nice proverb this morning
+chat	My phone can't scan anything lately
+chat	We had a great talk about life
+chat	I can't focus these days
+chat	I've been so distracted lately
+chat	My screen is so dusty
+chat	I copied my homework once in school
+chat	The ingredients were really expensive
+chat	Cooking for two is harder than I thought
+chat	My coach is too strict
+chat	I walked ten thousand steps today
+chat	The next step in my career scares me
+chat	I hate stretching
+chat	My back has been hurting for weeks
+chat	She has a word for everything
+chat	Work out what you want in life, they say
+chat	I'm so hungry
+chat	Pizza would be great now
+chat	I never learned how to cook
+chat	My mom's lasagna is unbeatable
+chat	I ate way too much
+chat	I finally ran five kilometers
+chat	I like quiet evenings
+chat	My friend talks all day long
+other	How many calories are in an apple
+other	What is a healthy breakfast
+other	Why does bread rise
+other	Who invented pizza
+other	What muscles do squats train
+other	How many minutes of exercise do I need per week
+other	Is stretching before running good
+other	Who said I think therefore I am
+other	What does the word serendipity mean
+other	What's the longest word in English
+other	How do QR codes work
+other	Who invented the QR code
+other	How does copy and paste work
+other	Why do screens hurt my eyes
+other	What is the pomodoro technique
+other	How long should I sleep
+other	What's the difference between baking soda and baking powder
+other	How hot is a pizza oven
+other	Which vitamin is in oranges
+other	What temperature should chicken be cooked to
+other	How long do eggs last in the fridge
+other	Why do muscles get sore
+other	What is a proverb
+other	Which country eats the most chocolate
+other	How do I sharpen a knife
+other	What are good topics for a first date
+other	Write a poem about cooking
+other	Explain intermittent fasting
+other	How much protein do I need
+other	What are the steps of the water cycle

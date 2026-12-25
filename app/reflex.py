@@ -139,7 +139,7 @@ PLACE = re.compile(r"\b(?:in|for|at|to) (?!(?:the|my|me|a|this|today|tomorrow|he
 # Things Pilot can do something about. Talk about them may still be a wish.
 TOPICS = re.compile(r"\b(?:pilot|you|your|screens?|display|monitor|bright\w*|dark\w*|dim\w*|light|volume|sounds?|loud\w*|quiet\w*|noise|noisy|hear|speak\w*|voice|music|songs?|tracks?|tune|singer|artist|play\w*|games?|timers?|alarms?|clock|minutes?|hours?|"
                     r"wake|bed|remind\w*|forget|reminders?|tasks?|notes?|lists?|store|shop\w*|groceries|out of|ran out|weather|rain\w*|umbrella|coat|jacket|cold|hot|outside|sunny|snow\w*|schedule|plans?|planned|calendar|today|tomorrow|"
-                    r"e?-?mails?|inbox|message|write|wrote|cat|kitty|pet|files?|downloads?|folder|documents?|open|close|start|stop|turn|switch|computer|laptop|pc|lock|screenshot|browser|chrome|spotify|app|apps|window|focus|notifications?|need|want|can|could|would|should|please)\b",re.I)
+                    r"e?-?mails?|inbox|message|write|wrote|cat|kitty|pet|files?|downloads?|folder|documents?|open|close|start|stop|turn|switch|computer|laptop|pc|lock|screenshot|browser|chrome|spotify|app|apps|window|focus|notifications?|recipe|cook\w*|dinner|exercis\w*|work ?out|stretch\w*|motivat\w*|copied|clipboard|habits?|water|spent|expenses?|birthdays?|flashcards?|need|want|can|could|would|should|please)\b",re.I)
 
 
 def sure(text):

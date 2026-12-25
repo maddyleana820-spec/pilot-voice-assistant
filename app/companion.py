@@ -125,7 +125,7 @@ class Companion(QWidget):
         QMenu::separator {background:#2a3955; height:1px; margin:5px;}
         """)
         self.settings = None  # The window, once it was opened.
-        self.cat = self.arcade = None
+        self.cat = self.arcade = self.code = None
         self.switches = {}
         self.menu.addAction("Settings…",self.open_settings)
         self.menu.addAction("Type to Pilot…",lambda:self.open_settings("Talk"))
@@ -223,6 +223,14 @@ class Companion(QWidget):
             self.arcade = Arcade(self)
         self.arcade.open(name)
 
+    def show_code(self, text):
+        """A QR code in a small window of its own."""
+        from codes import Code
+        if self.code is not None:
+            self.code.close()
+        self.code = Code(text)
+        self.code.show()
+
     def look_after_cat(self):
         """Bring the cat in or send it away, as chosen by voice, menu or settings."""
         wanted = prefs.get("pet")
@@ -239,6 +247,8 @@ class Companion(QWidget):
             kind, what = SHOW.get()
             if kind=="game":
                 self.open_games(what)
+            elif kind=="qr":
+                self.show_code(what)
             elif self.cat:
                 self.cat.act(what)
 

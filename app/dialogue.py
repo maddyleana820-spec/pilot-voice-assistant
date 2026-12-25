@@ -19,6 +19,7 @@ import outside
 import papers
 import prefs
 import recall
+import scribe
 import skills
 import talents
 import temper
@@ -45,7 +46,8 @@ FOLLOW_UP = prefs.DEFAULTS["followup"]  # seconds to continue a conversation wit
 OFFLINE = "Looking things up online is turned off. You can turn it on in my settings."
 DICTATION = 120  # Seconds of silence after which dictation ends by itself.
 PAGES = {"practice":"Practice","voice practice":"Practice","voice":"Voice","voices":"Voice","sound":"Voice","microphone":"Listening","mic":"Listening","listening":"Listening","robot":"Robot","privacy":"Privacy","accessibility":"Accessibility","memory":"Memory","list":"Lists","lists":"Lists",
-         "email":"Email","gmail":"Email","mail":"Email","pet":"Pet","cat":"Pet","game":"Pet","games":"Pet"}
+         "email":"Email","gmail":"Email","mail":"Email","pet":"Pet","cat":"Pet","game":"Pet","games":"Pet","tracker":"Tracker","habit":"Tracker","habits":"Tracker","email account":"Email","email accounts":"Email",
+         "alert":"Alerts","alerts":"Alerts","notification":"Alerts","notifications":"Alerts"}
 SEND = re.compile(r"(?:(?:yes|yeah|yep|yup|sure|okay|ok|confirm|please|do it|go ahead|send it|send that|send the email|absolutely|definitely|now|that's right|correct)[ ,.!]*)+")
 SUGGEST = re.compile(r"(?:(?:do you have |have you got |got |give me )?(?:any |some |a |an )?(?:suggestions?|ideas?|recommendations?)(?: for me)?|(?:please )?(?:suggest|recommend)(?: me)? (?:something|things|anything)(?: to do)?|"
                      r"what (?:do you suggest|should i do(?: now| next)?)|i'm (?:so |really |a bit )?bored|entertain me)")
@@ -522,9 +524,13 @@ class Dialogue:
         if re.fullmatch(r"(?:start |begin |turn on )(?:dictation|dictating|typing what i say)|take dictation|write (?:down )?what i say|type what i say",key):
             self.dictating = time.monotonic()+DICTATION
             return "say","Click where I should write and start talking. Say stop dictation when you're done."
-        page = re.fullmatch(r"(?:(?:please )?(?:open|show|show me|go to|change) )?(?:(?:your|the pilot|pilot|pilot's|my pilot|the) )?(?:(voices?|sound|microphone|mic|listening|robot|privacy|accessibility|memory|lists?|e-?mail|gmail|mail|pet|cat|games?) )?(?:settings|options|preferences)(?: (?:window|menu))?",key)
+        page = re.fullmatch(r"(?:(?:please )?(?:open|show|show me|go to|change) )?(?:(?:your|the pilot|pilot|pilot's|my pilot|the) )?(?:(voices?|sound|microphone|mic|listening|robot|privacy|accessibility|memory|lists?|e-?mail|gmail|mail|pet|cat|games?|tracker|habits?|email accounts?|alerts?|notifications?) )?(?:settings|options|preferences)(?: (?:window|menu))?",key)
         if page and (not page[1] or re.search(r"\b(?:your|pilot|pilot's)\b",key) or page[1] not in ("sound","microphone","privacy","accessibility")):
             return "settings",PAGES.get(page[1],"General")
+        notes = scribe.request(said.text)
+        if notes:
+            self.dictating = 0
+            return "notes", notes
         answer = outside.request(said.plain) or access.request(said.plain)
         if answer:
             return "say",answer
@@ -533,7 +539,7 @@ class Dialogue:
             self.game, self.game_until = game, time.monotonic()+90
             return "say", game.start()
         if re.fullmatch(r"(?:let's |can we |do you want to |i want to |wanna )?play (?:a game|something|games) with (?:me|you)|(?:let's|can we) play(?: a game| something)?",said.plain):
-            return "say", "Sure! Say quiz me, guess the number, or rock paper scissors. Or say, play Snake, to open my games."
+            return "say", "Sure! Say quiz me, hangman, riddles, word chain, true or false, or rock paper scissors. Or say, play Snake, to open my games."
         if SUGGEST.fullmatch(said.plain):
             return "suggest", ""
         if re.fullmatch(r"(?:please )?(?:repeat that|say (?:that|it) again|what did you (?:just )?say|come again|pardon(?: me)?|repeat (?:it|what you said)|again,? please)",key):

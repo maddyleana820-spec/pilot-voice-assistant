@@ -1,4 +1,4 @@
-"""Four small games in one window: Snake, Star Catcher, Pairs and Tic-tac-toe against Pilot."""
+"""Small games in one window: Snake, Star Catcher, Pairs, Tic-tac-toe, and the ones in parlor.py."""
 import math
 import random
 
@@ -7,23 +7,9 @@ from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QListWidget, QPushButton, QVBoxLayout, QWidget
 
 from cat import heart, paint_cat
+from gamekit import GOOD, LINE, SIDE, TEXT, Game
+import parlor
 import prefs
-
-SIDE = 480
-GOOD, LINE, TEXT = QColor("#35b7c4"), QColor("#22304b"), QColor("#e3ecfc")
-
-
-class Game:
-    rate, help, over = 0, "", ""
-
-    def __init__(self):
-        self.score = 0
-        self.over = ""  # What to show when it has ended.
-
-    def key(self, key): pass
-    def click(self, x, y): pass
-    def pointer(self, x): pass
-    def step(self): pass
 
 
 class Snake(Game):
@@ -256,7 +242,9 @@ class Noughts(Game):
         p.setPen(Qt.NoPen)
 
 
-GAMES = {"Snake":Snake,"Star Catcher":Stars,"Pairs":Pairs,"Tic-tac-toe":Noughts}
+GAMES = {"Snake":Snake,"Star Catcher":Stars,"Pairs":Pairs,"Tic-tac-toe":Noughts,
+         "2048":parlor.Merge,"Bricks":parlor.Bricks,"Four in a Row":parlor.Four,"Mines":parlor.Mines,"Echo":parlor.Echo}
+WINS = ("Tic-tac-toe","Four in a Row")  # Here the score counts games won.
 
 
 class Board(QWidget):
@@ -300,7 +288,7 @@ class Board(QWidget):
         if self.arcade.game.over:
             self.arcade.restart()
         else:
-            self.arcade.game.click(event.position().x(),event.position().y())
+            (self.arcade.game.flag if event.button()==Qt.RightButton else self.arcade.game.click)(event.position().x(),event.position().y())
         self.update()
 
     def mouseMoveEvent(self, event):
@@ -372,7 +360,7 @@ class Arcade(QWidget):
         if self.name=="Pairs":
             self.points.setText(f"Tries  {self.game.tries}"+(f"      Best  {30-best}" if best else ""))
         else:
-            self.points.setText(f"Wins  {best}" if self.name=="Tic-tac-toe" else f"Score  {self.game.score}      Best  {max(best,self.game.score)}")
+            self.points.setText(f"Wins  {best}" if self.name in WINS else f"Score  {self.game.score}      Best  {max(best,self.game.score)}")
 
     def step(self):
         before = self.game.over
@@ -388,7 +376,7 @@ class Arcade(QWidget):
     def keep(self):
         best = dict(prefs.get("best"))
         old = best.get(self.name,0)
-        best[self.name] = old+self.game.score if self.name=="Tic-tac-toe" else max(old,self.game.score)
+        best[self.name] = old+self.game.score if self.name in WINS else max(old,self.game.score)
         try:
             prefs.put("best",best)
         except OSError:

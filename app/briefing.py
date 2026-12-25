@@ -7,6 +7,7 @@ import time
 
 import everyday
 import learning
+import tracker
 
 ASKED = re.compile(r"(?:give me |start |read |play |do )?(?:my |the |a )?(?:daily |morning |evening )?briefing|brief me|catch me up|"
                    r"(?:what's|what does|how's|how does) my day(?: look(?:s|ing)?)?(?: like)?|what's (?:on|happening|up) today|what do i have (?:on )?today")
@@ -50,7 +51,10 @@ def today(online=True, now=None):
     loose = [title for title,due in tasks if not due]
     if loose:
         said.append(f"On your task list: {', '.join(loose[:3])}"+(f", and {len(loose)-3} more" if len(loose)>3 else "")+".")
-    if not planned and not loose:
+    birthday = tracker.birthday_note(now.date())
+    if birthday:
+        said.append(birthday)
+    if not planned and not loose and not birthday:
         said.append("Nothing is planned.")
     try:
         import psutil

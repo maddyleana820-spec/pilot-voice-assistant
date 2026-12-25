@@ -125,6 +125,19 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 - **Focus and stopwatch.** “Focus for 25 minutes” tells you when to take a break. “Start a stopwatch”, “Check the stopwatch” and “Stop the stopwatch”.
 - **Small things.** “Say that again”, “Flip a coin”, “Roll two dice”, “Choose between pizza and pasta”.
 
+## Track, cook, move and play
+
+- **Water, habits, money, birthdays, flashcards.** "I drank a glass of water", "Track reading as a habit", "I spent 12 euros on lunch", "Emma's birthday is on March 3", "Make a flashcard, capital of Peru, answer Lima". Settings has a **Tracker** page with all of it, and a button that saves a copy.
+- **Cooking.** "Give me a recipe for pancakes", then "Next step", "Repeat that step", "What are the ingredients?" and "Put the ingredients on my shopping list". Recipes come from TheMealDB. Only the name of the dish is sent.
+- **Moving.** "Start a 10 minute workout", "Let's do a stretching break". The **Alerts** page has switches for eye breaks, stretching and water. Stop if anything hurts; this is not medical advice.
+- **Calm.** "Play rain sounds for 30 minutes", "Start a breathing exercise". The sounds are made on your computer.
+- **Meeting notes.** "Take meeting notes", "Mark that as important", "Pilot, stop the notes", "Summarize my last meeting". Only the text is kept, in Documents. Tell the others first; in many places you need their permission.
+- **Recordings.** "Transcribe the recording interview", "Make subtitles for the video holiday".
+- **At your desk.** "What color is under my mouse?", "Keep this window on top", "Save this layout as work", "Make a QR code for what I copied", "Tidy up my downloads", "Find duplicate files".
+- **Clipboard history and screen time** are off until you turn them on under **Privacy**. The history is only in memory and skips password managers. Screen time notes which app was in front and for how long, never what you did there.
+- **Texts and words.** Select text and say "Make this uppercase", "Sort these lines" or "Turn this into bullet points". Ask for spellings, meanings, rhymes, or the word of the day.
+- **Games.** Snake, Star Catcher, Pairs, Tic-tac-toe, 2048, Bricks, Four in a Row, Mines and Echo in a window. Capitals, sums, true or false, riddles, spelling bee, hangman, word chain and a quiz by voice.
+
 ## Control your computer
 
 - **Apps and windows.** “Minimize Discord”, “Switch to Chrome”, “Put Spotify on the left”, “Is Word open?”, “What apps are open?” or “Close Discord”.

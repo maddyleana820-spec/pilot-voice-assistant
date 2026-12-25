@@ -153,7 +153,7 @@ class HearingTests(unittest.TestCase):
         d = Dialogue(wake=True)
         self.assertEqual(d.accept("What should I cook tonight?")[0],"ignore")
         self.assertTrue(d.ignored)
-        self.assertEqual(d.accept("What should I cook tonight")[0],"ask")
+        self.assertEqual(d.accept("What should I paint tonight")[0],"ask")
         self.assertFalse(d.ignored)
 
     def test_canned_phrases_are_not_spoken(self):

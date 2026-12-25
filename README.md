@@ -26,6 +26,9 @@ Talk to a small robot on your desktop. It opens apps, plays music, writes emails
 | **Your day** | "Brief me" · "Remind me at 5 PM to call Emma" · "Add milk to my shopping list" |
 | **Writing** | "Start dictation" · "Make this more polite" · "Translate this to Spanish" |
 | **Email** | "Anything important in my inbox?" · "Reply saying thanks" |
+| **Meetings** | "Take meeting notes" · "Summarize my last meeting" · "Make subtitles for the video holiday" |
+| **Keeping track** | "I drank a glass of water" · "I spent 12 euros on lunch" · "Track reading as a habit" |
+| **Cooking and moving** | "Give me a recipe for pancakes" · "Next step" · "Start a 10 minute workout" |
 | **Finding out** | "Look into electric cars and tell me when you're done" · "What does this error mean?" |
 | **Teaching it** | "When I say movie time, open Netflix and set volume to 40" |
 
@@ -36,11 +39,13 @@ It also has:
 - **A voice with feelings.** It laughs, sighs and changes tone, and you can interrupt it at any time.
 - **Learning from mistakes.** Say "That's not what I said", and it remembers the right words.
 - **Accessibility settings.** Large text, high contrast, less movement, subtitles, and full use without a voice or a mouse.
-- **A desktop cat and small games**, because why not.
+- **A desktop cat, nine small games and voice quizzes**, because why not.
 
 <p align="center">
   <img src="docs/images/talk.png" alt="The Talk page, with a text box and a place to correct what Pilot misheard" width="49%">
   <img src="docs/images/practice.png" alt="The Practice page, asking the user to read a sentence aloud" width="49%">
+  <img src="docs/images/tracker.png" alt="The Tracker page, with water, habits, focus time and spending" width="49%">
+  <img src="docs/images/games.png" alt="The games 2048, Bricks, Four in a Row, Mines and Echo" width="49%">
 </p>
 
 ## Install
@@ -89,14 +94,14 @@ flowchart TB
     voice --> robot([Speakers and robot])
 ```
 
-A small model trained on about 6,800 example sentences handles common requests straight away. Everything else goes to a language model on the same computer, and its plan is checked against what you said before anything runs.
+A small model trained on about 7,900 example sentences handles common requests straight away. Everything else goes to a language model on the same computer, and its plan is checked against what you said before anything runs.
 
 ## Project layout
 
 | Folder | What is in it |
 |---|---|
 | [`app`](app) | The program, its launchers and pictures. Start reading at `live.py` (the main loop) and `dialogue.py` (what a sentence means). |
-| [`tests`](tests) | More than 350 automatic tests. They need no microphone, models or internet. |
+| [`tests`](tests) | More than 400 automatic tests. They need no microphone, models or internet. |
 | [`docs`](docs) | The user guide, connecting accounts, and the older push-to-talk mode. |
 
 ## Limits

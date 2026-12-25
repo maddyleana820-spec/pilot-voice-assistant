@@ -16,7 +16,7 @@ from urllib.request import HTTPSHandler, build_opener
 FILE = Path(__file__).resolve().parent/"online.json"
 DAYS = 7
 LOCAL = {"127.0.0.1","localhost","::1",""}
-WHY = (("open-meteo.com","the weather"),("frankfurter.dev","exchange rates"),("news.google.com","news headlines"),("youtube.com","finding a video"),("wikipedia.org","facts"),("wiktionary.org","facts"),
+WHY = (("open-meteo.com","the weather"),("frankfurter.dev","exchange rates"),("news.google.com","news headlines"),("youtube.com","finding a video"),("wikipedia.org","facts"),("wiktionary.org","facts"),("datamuse.com","word meanings"),("themealdb.com","recipes"),
        ("stackexchange.com","research"),("imap.gmail.com","reading your email"),("smtp.gmail.com","sending your email"),("googleapis.com","your Google account"),("graph.microsoft.com","your Microsoft account"),
        ("support.google.com","learning a skill"),("support.","learning a skill"),("videolan.org","learning a skill"),("huggingface.co","downloading a voice or model"),("github.com","downloading a voice or model"))
 ASKED = re.compile(r"(?:(?:can you |please )?(?:tell me |show me )?)?(?:what (?:did|have) you (?:send|sent|share|shared|do|done|been doing|upload|uploaded) (?:online|on the internet|to the internet)|"

@@ -11,16 +11,24 @@ import time
 from urllib.parse import urlencode
 from urllib.request import Request
 
+import calm
+import desk
 import everyday
+import handy
+import kitchen
 import organizer
 import prefs
 import talents
+import tidy
+import tracker
 import windows
+import wordplay
 import youtube
 from organizer import NUMBERS, TENS, number
 from outside import urlopen
 
-ONLINE = {"currency","time_in"}
+ONLINE = {"currency","time_in",*wordplay.ONLINE,*kitchen.ONLINE,*handy.ONLINE}
+PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy)  # Where the other do_ functions are.
 SWITCHES = queue.Queue()  # Menu entries to turn on or off, handled by the robot.
 SHOW = queue.Queue()  # ("pet", what it should do) or ("game", which one), also for the robot.
 
@@ -236,6 +244,7 @@ def do_stopwatch(action):
 
 def do_focus(minutes):
     everyday.schedule("timer","focus",minutes*60)
+    handy.focused(minutes)
     return f"Okay, {everyday.duration(minutes*60)} of focus. I'll tell you when it's time for a break."
 
 
@@ -330,7 +339,8 @@ def do_initiative(level):
 # The cat and the games ------------------------------------------------------------------
 
 GAMES = {"snake":"Snake","star catcher":"Star Catcher","catch the stars":"Star Catcher","pairs":"Pairs","memory":"Pairs","matching pairs":"Pairs",
-         "tic tac toe":"Tic-tac-toe","tic-tac-toe":"Tic-tac-toe","noughts and crosses":"Tic-tac-toe"}
+         "tic tac toe":"Tic-tac-toe","tic-tac-toe":"Tic-tac-toe","noughts and crosses":"Tic-tac-toe","2048":"2048","twenty forty eight":"2048","20 48":"2048","bricks":"Bricks","breakout":"Bricks","brick breaker":"Bricks",
+         "four in a row":"Four in a Row","connect four":"Four in a Row","connect 4":"Four in a Row","4 in a row":"Four in a Row","mines":"Mines","minesweeper":"Mines","mine sweeper":"Mines","echo":"Echo","simon":"Echo","simon says":"Echo"}
 
 
 def fullness():
@@ -410,7 +420,7 @@ def request(text):
     """(name, details) for one of these requests, or None."""
     t = re.sub(r"^(?:(?:please|can you|could you|would you|tell me)\s+)+|,? please$","",text.replace("’","'").strip().rstrip(".!?"),flags=re.I).strip()
     key = " ".join(t.lower().split())
-    found = youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key)
+    found = calm.request(t,key) or youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key)
     if found:
         return found
     m = re.fullmatch(r"(?:read|show|list|what are|check)(?: me)?(?: my| the| all my)? notes(?: (?:about|on) (.+))?|what did i (?:note|write down)(?: about (.+))?",key)
@@ -461,8 +471,9 @@ def request(text):
     m = re.fullmatch(r"(?:pick|choose|decide)(?: for me)?(?: between)?[:, ]+(.{1,60}?) (?:or|and) (.{1,60})",key)
     if m and (" between " in key or " or " in key):
         return "luck",("choice",m[1],m[2])
+    return wordplay.request(t,key)
 
 
 def run(what):
     name, details = what
-    return (globals().get("do_"+name) or getattr(youtube,"do_"+name,None) or getattr(talents,"do_"+name))(*details)
+    return (globals().get("do_"+name) or next(getattr(part,"do_"+name) for part in PARTS if hasattr(part,"do_"+name)))(*details)

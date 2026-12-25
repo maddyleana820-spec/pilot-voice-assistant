@@ -19,7 +19,7 @@ import extras
 import pc
 import windows
 from everyday import request as everyday_request
-from organizer import request as local_request
+from organizer import number, request as local_request
 from outside import urlopen
 
 BASE = Path(__file__).resolve().parent
@@ -170,6 +170,15 @@ def split_steps(text):
 _ENDS = re.compile(r"\b(?:cancel|clear|delete|remove|empty|erase|stop|end|get rid|drop|forget|take|off|cross|scrap|kill|done|finished|got|bought|grabbed|picked up|have enough|don't need|no longer|never ?mind|leave)\b",re.I)
 
 
+_UNDO = re.compile(r"\b(?:cancel|delete|remove|erase|undo|stop|get rid|drop|forget|take (?:it |that )?back|no longer|wrong|mistake)\b",re.I)
+
+
+def _counted(amount, said):
+    """Whether the user really said this number. One may also be "a glass"."""
+    words = re.findall(r"\d+(?:\.\d+)?|[a-z]+",said.replace(",",""))
+    return amount==1 or any(float(w)==amount if w[0].isdigit() else amount in (number(w),number(w+" "+after)) for w,after in zip(words,[*words[1:],""]))
+
+
 def _own_words(value, said):
     """Names, songs and list items must come from the user, never from the model's own examples."""
     name, details = value
@@ -179,6 +188,18 @@ def _own_words(value, said):
         named = [details[1]] if details[0] in ("play","search") else []
     elif name=="play":
         named = [details[0]]
+    elif name in ("habit_add","habit_done","habit_read","habit_drop","birthday_add","birthday_read","birthday_drop","card_add","snippet_add","snippet_paste","snippet_drop",
+                  "layout_save","layout_use","layout_drop","zip","spell","meaning","recipe","cook_with","far","morse","qr","apptime"):
+        named = [d for d in details if isinstance(d,str) and d and (name,d)!=("layout_save","usual")]
+    elif name in ("alike","spent"):
+        named = [d for d in details[1:] if d]
+    elif name in ("trip","loan","saving","bmi"):
+        numbers = {float(x) for x in re.findall(r"\d+(?:\.\d+)?",said.replace(",",""))}
+        return len(numbers)>=2  # These need figures the user gave.
+    elif name in ("spend","water_add"):
+        if not _counted(details[0],said):
+            return False
+        named = [details[2]] if name=="spend" and details[2] else []
     elif isinstance(details,dict):
         named = [details[k] for k in ("title","label","text","city","query") if details.get(k)]
     else:
@@ -220,6 +241,8 @@ def interpret(question, wanted, last=""):
             if not _own_words(value,said):
                 return []
             if value[0] in ("cancel_schedule","complete_task","list_clear","list_remove") and not ends:
+                return []
+            if value[0] in ("habit_drop","birthday_drop","snippet_drop","layout_drop","card_drop","spend_undo","water_undo","apptime_drop") and not _UNDO.search(question):
                 return []
         elif kind=="plan":
             if not interpret(question,value[0],last):

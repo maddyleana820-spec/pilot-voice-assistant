@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.0 (26 December 2026)
+
+New:
+
+- Meeting notes with a summary and tasks, written-out recordings, and subtitles for videos
+- A tracker for water, habits, spending, birthdays, flashcards, focus and screen time
+- Recipes read out step by step, workouts, stretching breaks and a breathing exercise
+- Rain, waves and other calm sounds, and a metronome, all made on the computer
+- Five more games in the window and seven by voice
+- QR codes, distances, loans, Morse code, word meanings, rhymes, quotes and a word of the day
+- Clipboard history and screen time, both off until you turn them on
+- Changing selected text: capital letters, sorting, numbering, bullet points
+- Window layouts, keeping a window on top, tidying Downloads and finding duplicate files
+- Switches for eye breaks, stretching and water reminders
+
+Better:
+
+- The small language model knows 64 kinds of request (it was 32)
+
 ## 1.0.0 (25 December 2026)
 
 First public release.

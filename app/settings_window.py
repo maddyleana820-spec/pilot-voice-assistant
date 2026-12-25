@@ -57,7 +57,7 @@ QScrollBar:vertical {background:transparent; width:10px;}
 QScrollBar::handle:vertical {background:#2a3955; border-radius:5px; min-height:30px;}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {background:none; height:0;}
 """
-PAGES = ["Talk","General","Accessibility","Voice","Listening","Practice","Robot","Privacy","Alerts","Email","Pet","Lists","Memory","Speed","Help"]
+PAGES = ["Talk","General","Accessibility","Voice","Listening","Practice","Robot","Privacy","Alerts","Email","Pet","Lists","Tracker","Memory","Speed","Help"]
 EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left · Set volume to 30 · How much battery is left? · Gaming mode"),
             ("Your day","Brief me · What's the weather tomorrow? · Remind me at 5 PM to call Emma · Wake me up at 7 · Focus for 25 minutes"),
             ("Lists","Add milk and eggs to my shopping list · What's on my shopping list? · Remove milk from my shopping list"),
@@ -71,7 +71,22 @@ EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left ·
             ("Finding out","Look into electric cars and tell me when you're done · What's the news? · What does this error mean?"),
             ("Email","Check my email · Anything important in my inbox? · Read the email from Sarah · Email Tom saying I'll be late · Reply saying thanks · Archive it"),
             ("Goals","Get me ready to study · Help me wind down · It's movie time · Any ideas? · Stop suggesting things"),
-            ("Cat and games","Feed the cat · Throw the ball for the cat · Play Snake · Quiz me · Guess the number · Rock paper scissors"),
+            ("Water, habits and money","I drank a glass of water · Track reading as a habit · I did my reading habit · How are my habits? · I spent 12 euros on lunch · How much did I spend this month?"),
+            ("People and learning","Sarah's birthday is on March 3 · Whose birthday is next? · Make a flashcard, capital of Peru, answer Lima · Test my flashcards"),
+            ("Calm","Play rain sounds · Play ocean waves for 30 minutes · Stop the sound · Start a breathing exercise"),
+            ("Files and windows","Tidy up my downloads · Undo the sorting · What's taking up my space? · Find duplicate files · Zip the holiday folder · Save this layout as work · Use my work layout"),
+            ("Words and numbers","What does ubiquitous mean? · How do you spell necessary? · What rhymes with moon? · 15 percent tip on 60 · Split 120 between 4 people · Make me a password"),
+            ("Sky and history","When is sunset? · What's the moon phase? · How is the air quality? · What happened on this day?"),
+            ("Meetings and recordings","Take meeting notes · Mark that as important · Pilot, stop the notes · Summarize my last meeting · Transcribe the recording interview · Make subtitles for the video holiday"),
+            ("Text you selected","Make this uppercase · Sort these lines · Number this list · Remove the line breaks · How many words are in this?"),
+            ("At your desk","What color is under my mouse? · Keep this window on top · Make this window see-through · Turn on clipboard history · What did I copy before? · What's my screen time?"),
+            ("Cooking","Give me a recipe for pancakes · What can I cook with chicken? · Next step · Repeat that step · What are the ingredients? · Put the ingredients on my shopping list"),
+            ("Move and focus","Start a 10 minute workout · Let's do a stretching break · Stop the workout · Focus for 25 minutes · How much did I focus this week?"),
+            ("Handy","Make a QR code for what I copied · How far is Paris from London? · Monthly payment for a loan of 500000 at 8 percent over 5 years · How long does it take to drive 240 km at 80 km per hour? · What's SOS in Morse code? · Start a metronome at 100 beats per minute"),
+            ("Just for fun","Give me a quote · Word of the day · Tell me a tongue twister · Would you rather · What should we talk about?"),
+            ("Texts you use often","Copy a text, then: Save my clipboard as address · Paste my address"),
+            ("Cat and games","Feed the cat · Throw the ball for the cat · Play Snake · Play minesweeper · Play connect four · Play 2048"),
+            ("Games by voice","Quiz me · Hangman · Riddles · True or false · Quiz me on capitals · Math quiz · Spelling bee · Word chain · Guess the number · Rock paper scissors"),
             ("Teaching","When I say movie time, open Netflix and set volume to 40 · Remember that my dog is called Rex"),
             ("Fun","Flip a coin · Roll two dice · Choose between pizza and pasta · Dance · Come here"),
             ("Easier to use","Make your text bigger · Turn on high contrast · Keep still · Use simple words"),
@@ -98,6 +113,10 @@ class Switch(QAbstractButton):
             p.setPen(Qt.NoPen)
             p.setBrush(QColor("#f1fbff" if self.isChecked() else "#93a2bd"))
             p.drawEllipse(QPointF(32 if self.isChecked() else 12,12),8,8)
+
+
+# (name, minutes, what Pilot says)
+CARE = (("Rest your eyes",20,"look at something far away for twenty seconds"),("Stretch",60,"stand up and stretch a little"),("Drink water",120,"drink a glass of water"))
 
 
 class Page(QScrollArea):
@@ -167,6 +186,24 @@ def button(text, action, main=False):
         made.setObjectName("main")
     made.clicked.connect(lambda checked=False:action())
     return made
+
+
+class Week(QWidget):
+    """The last seven days of a habit as dots, today on the right."""
+    def __init__(self, days):
+        super().__init__()
+        self.days = days
+        self.setFixedSize(112,18)
+        self.setAccessibleName(f"Done on {sum(days)} of the last 7 days")
+        self.setToolTip(self.accessibleName())
+
+    def paintEvent(self, event):
+        with QPainter(self) as p:
+            p.setRenderHint(QPainter.Antialiasing)
+            for i, done in enumerate(self.days):
+                p.setPen(QPen(QColor("#35b7c4") if done else QColor("#7083a5"),1.5))
+                p.setBrush(QColor("#35b7c4") if done else Qt.NoBrush)
+                p.drawEllipse(QPointF(9+i*15.5,9),5,5)
 
 
 class Combo(QComboBox):
@@ -675,6 +712,11 @@ class Settings(QWidget):
         page.group("This computer")
         page.row("Screen questions","Pilot looks only when you ask, and never saves the picture",self.linked("Screen questions",robot.look))
         page.row("Learn about me from chats","Remembers things you say about yourself, and what longer conversations were about",self.linked("Learn about me",robot.switches["learn"]))
+        import desk
+        def keep(what):
+            return lambda on:(desk.do_keep(what,on),None)[1]
+        page.row("Clipboard history","Remembers the last twenty texts you copied, until Pilot closes. Password managers are skipped. Say “What did I copy before?”",self.switch("Clipboard history",prefs.get("clips"),keep("clips")))
+        page.row("Screen time","Counts how long you use each app, not what you do there. Say “What's my screen time?”",self.switch("Screen time",prefs.get("apptime"),keep("apptime")),button("Erase",desk.do_apptime_drop))
         page.group("Permission")
         page.row("Pilot asks first","Before shutting down, restarting, emptying the recycle bin, opening a website it hasn't opened before, sending an email, running an uninstaller or a connected tool, or erasing what it learned. This can't be turned off.")
         return page
@@ -701,9 +743,22 @@ class Settings(QWidget):
         page.row("Suggestions","A break, an app you usually open now, or news about things you said you like (that topic is sent to Google News). It asks before doing anything, and stays quiet during full-screen games and films.",
                  Combo([("Off","off"),("Now and then","calm"),("Often","lively")],prefs.get("initiative"),lambda v:self.save("initiative",v)))
         page.row("Hear one now","",button("Any ideas?",lambda:self.live.ask("Any ideas?")))
+        page.group("Look after yourself")
+        with closing(everyday.db()) as con:
+            known = {label for label, in con.execute("SELECT label FROM timers WHERE kind='reminder' AND repeat LIKE 'm%'")}
+        for title, every, label in CARE:
+            page.row(title,f"Every {everyday.duration(every*60)}, while Pilot is open",self.switch(title,label in known,lambda on,every=every,label=label:self.care(on,every,label)))
         page.group("Battery")
         page.row("Low battery warning","At 15 percent, when it isn't plugged in",self.switch("Low battery warning",prefs.get("battery"),lambda v:self.save("battery",v)))
         return page
+
+    def care(self, on, every, label):
+        """A repeating reminder that is one switch instead of a sentence."""
+        with closing(everyday.db()) as con:
+            con.execute("DELETE FROM timers WHERE kind='reminder' AND label=? AND repeat LIKE 'm%'",(label,))
+        if on:
+            everyday.schedule("reminder",label,repeat=f"m{every}")
+        self.rebuild(["Lists"])
 
     def page_email(self):
         page = Page("Email","Check, read, answer and tidy up your Gmail by voice. Every email is read to you first and only goes out after your yes.")
@@ -791,6 +846,65 @@ class Settings(QWidget):
                      button("Cancel",lambda i=i:self.erase("lists","DELETE FROM timers WHERE id=?",i)))
         if not timers:
             page.row("Nothing here","Try “Set a pasta timer for 9 minutes”")
+        return page
+
+    def page_tracker(self):
+        from datetime import date
+        import desk
+        import handy
+        import tidy
+        import tracker
+        page = Page("Water, habits, money and more","What Pilot keeps track of for you. It all stays on this computer.")
+        page.group("Water")
+        had, goal = tracker.water(), prefs.get("water")
+        page.row("Today",f"{had:g} of {goal} glasses",button("One more",lambda:(tracker.do_water_add(1),self.rebuild(["Tracker"]))))
+        page.row("Goal for a day","",Combo([(f"{n} glasses",n) for n in range(4,17)],goal,lambda n:(self.save("water",n),self.rebuild(["Tracker"]))))
+        page.group("Habits")
+        for name in tracker.habits():
+            days = tracker.streak(name)
+            page.row(name[0].upper()+name[1:],f"{days} day{'s' if days!=1 else ''} in a row",Week(tracker.week(name)),
+                     button("Done today",lambda n=name:(tracker.do_habit_done(n),self.rebuild(["Tracker"]))),button("Remove",lambda n=name:(tracker.do_habit_drop(n),self.rebuild(["Tracker"]))))
+        if not tracker.habits():
+            page.row("Nothing here","Try “Track reading as a habit”")
+        page.group("Time")
+        page.row("Focus",handy.do_focused(7),button("Focus now",lambda:self.live.ask("Focus for 25 minutes")))
+        if prefs.get("apptime"):
+            for name, seconds in desk.used(1)[:6]:
+                page.row(name,everyday.duration(max(60,round(seconds/60)*60))+" today")
+            if not desk.used(1):
+                page.row("Screen time","Nothing counted yet today.")
+        else:
+            page.row("Screen time","Off. You can turn it on under Privacy.",button("Privacy",lambda:self.open("Privacy")))
+        page.group("Spending this month")
+        spent = tracker.month()
+        for i,day,amount,money,what in spent[:30]:
+            page.row(f"{amount:,.2f}".removesuffix(".00")+(" "+money if money else "")+(" for "+what if what else ""),f"{date.fromisoformat(day):%A, %B} {int(day[-2:])}",button("Remove",lambda i=i:self.erase("tracker","UPDATE spent SET gone=1 WHERE id=?",i)))
+        page.row(tracker.do_spent("this month") if spent else "Nothing here","" if spent else "Try “I spent 12 euros on lunch”")
+        page.group("Birthdays")
+        for name, when in tracker.coming():
+            page.row(name[0].upper()+name[1:],when,button("Remove",lambda n=name:self.erase("tracker","DELETE FROM birthdays WHERE name=?",n)))
+        if not tracker.coming():
+            page.row("Nothing here","Try “Sarah's birthday is on March 3”. Pilot reminds you in the briefing.")
+        page.group("Flashcards")
+        for i,front,back in tracker.cards():
+            page.row(front,back,button("Remove",lambda i=i:self.erase("tracker","DELETE FROM cards WHERE id=?",i)))
+        if not tracker.cards():
+            page.row("Nothing here","Try “Make a flashcard, capital of Peru, answer Lima”")
+        page.group("Texts to paste")
+        for name, text in tracker.snippets():
+            page.row(name[0].upper()+name[1:],text[:80]+("…" if len(text)>80 else ""),button("Remove",lambda n=name:self.erase("tracker","DELETE FROM snippets WHERE name=?",n)))
+        if not tracker.snippets():
+            page.row("Nothing here","Copy a text, then say “Save my clipboard as address”")
+        page.group("Window layouts")
+        for name in tidy.layouts():
+            page.row(name[0].upper()+name[1:],"",button("Use",lambda n=name:self.live.ask(f"Use my {n} layout")),button("Remove",lambda n=name:(tidy.do_layout_drop(n),self.rebuild(["Tracker"]))))
+        if not tidy.layouts():
+            page.row("Nothing here","Arrange your windows, then say “Save this layout as work”")
+        page.group("Your own copy")
+        kept = hint("Everything on this page as a text file in your Documents folder.")
+        page.row("Save a copy","",button("Save",lambda:self.work(kept,tracker.backup)))
+        page.card.addWidget(kept)
+        page.card.addSpacing(8)
         return page
 
     def erase(self, page, query, i):

@@ -9,9 +9,9 @@ DEFAULTS = {"speed":100, "volume":100, "tone":"auto", "night":False, "mic":"", "
             "followup":30, "briefing":"", "briefed":"", "battery":True, "keep":30, "subtitle":11,
             "initiative":"lively", "told":{}, "mailalerts":True, "pet":True, "petname":"Pixel", "petlife":"lively", "petfed":0, "best":{},
             "character":"friendly", "expression":"natural", "feelings":True, "brain":"auto", "temper":"normal", "denoise":True, "myvoice":False,
-            "textsize":100, "contrast":False, "still":False, "plain":False, "guard":True}
+            "textsize":100, "contrast":False, "still":False, "plain":False, "guard":True, "water":8, "clips":False, "apptime":False}
 MEMORY = ("briefed","told","petname","petfed","best")  # Not choices, so a reset leaves them alone.
-LIMITS = {"speed":(70,130), "volume":(30,160), "followup":(10,300), "keep":(1,1440), "subtitle":(9,18), "textsize":(100,150)}
+LIMITS = {"speed":(70,130), "volume":(30,160), "followup":(10,300), "keep":(1,1440), "subtitle":(9,18), "textsize":(100,150), "water":(1,20)}
 CHOICES = {"tone":("auto","warm","curious","gentle","excited","calm","neutral","angry"), "interrupt":("off","careful","normal","easy"), "pause":("quick","normal","patient"),
            "initiative":("off","calm","lively"), "petlife":("calm","lively"),
            "character":("friendly","playful","sarcastic","coach","calm","pirate"), "expression":("subtle","natural","strong"), "brain":("auto","gemma","qwen"), "temper":("off","normal","short")}

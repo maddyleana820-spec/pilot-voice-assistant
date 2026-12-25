@@ -14,6 +14,7 @@ This is a summary, not legal advice. The licence that comes with each part is th
 | [PySide6](https://doc.qt.io/qtforpython-6/) | Windows and robot | LGPL 3 |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Listening | MIT |
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Noise removal, voice check | Apache 2.0 |
+| [segno](https://github.com/heuer/segno) | QR codes | BSD |
 | NVIDIA CUDA libraries | Graphics card support | NVIDIA's own terms |
 
 **If you repackage Pilot** as an installer together with the GPL parts, the whole package has to follow the GPL, including offering the source. Remove those parts first if you don't want that.
@@ -38,12 +39,14 @@ The user guide mentions a listening model with extra training on [SLURP](https:/
 |---|---|---|
 | [Open-Meteo](https://open-meteo.com/en/terms) | Weather, city times | Free for non-commercial use. Weather data by Open-Meteo.com, CC BY 4.0 |
 | [Frankfurter](https://frankfurter.dev/) | Currency rates | Public service |
+| [TheMealDB](https://www.themealdb.com/api.php) | Recipes | Uses the shared test key, which is for development and education. Get your own key before you publish an app with it |
+| [Datamuse](https://www.datamuse.com/api/) | Word meanings and rhymes | Free within limits |
 | Wikipedia, Wikivoyage | Facts | CC BY-SA |
 | Google News, YouTube, Gmail | News, videos, email | Google's terms |
 
 ## Example sentences
 
-Most of the sentences in `app/training.txt` were written by Gemma on a local computer. `app/reflex.npz` is the small model trained from them.
+Most of the sentences in `app/training.txt` were written by Gemma on a local computer, and the newer ones by Claude. `app/reflex.npz` is the small model trained from them.
 
 ## Ideas
 

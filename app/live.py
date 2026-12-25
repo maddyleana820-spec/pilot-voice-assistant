@@ -17,6 +17,7 @@ import numpy as np
 from speech import Cleaner, Interrupt, SpeechSense, render
 from natural import phrases
 from feelings import feel
+import handy
 import hearing
 import recall
 import reflex
@@ -32,6 +33,8 @@ from dialogue import ADDRESS, finished, follow_up, NO, YES, OFFLINE, Dialogue, t
 from everyday import Due, due, restore
 from background import JOBS
 import briefing
+import calm
+import desk
 import everyday
 import extensions
 import extras
@@ -42,6 +45,7 @@ import papers
 import pc
 import practice
 import prefs
+import scribe
 import skills
 import sound
 import vision
@@ -175,6 +179,9 @@ class Live:
         self.last_reply = ""
         self.last_heard = ""  # The last spoken request, so that it can be corrected in the settings window.
         self.practice = None  # A round of reading aloud. Nothing that is said then is a request.
+        self.notes = None  # Notes of a meeting. What is said then is written down, not answered.
+        self.recording = None  # A file that is being written out in the background.
+        self.news = handy.SAY = deque()  # Sentences to say at the next quiet moment.
         self.written = []  # Lengths of what was dictated, for "scratch that".
         self.mic_level = 0  # For the meter in the settings.
         self.battery_check = 0
@@ -276,8 +283,10 @@ class Live:
         if item and item.kind in everyday.PLANS:
             self.carry_out(item)
             return None
-        if item or self.dialogue.dictation():
+        if item or self.dialogue.dictation() or self.notes:
             return item
+        if self.news:
+            return Due("missed","",self.news.popleft(),False)
         found = JOBS.finished()
         if found:
             return Due("research",*found,False)
@@ -335,6 +344,34 @@ class Live:
             self.hearing.learn()
         return {"mine":"Okay, I'll only listen to you.","everyone":"Okay, I'll listen to everyone.","forget":"I deleted the recording of your voice."}[what]
 
+    def take_notes(self, what):
+        """Start or end the notes of a meeting, or write out a recording."""
+        if what[0]=="start":
+            if self.notes:
+                return "I'm already taking notes. Say, Pilot, stop the notes, when you're done."
+            def hear(sound):
+                with self.reading:
+                    return self.read(sound)
+            self.notes = scribe.Notes(what[1],hear,self.ask)
+            return "Okay, I'm writing down what everyone says. Please let the others know. Say, Pilot, stop the notes, when you're done."
+        if what[0]=="stop":
+            notes, self.notes = self.notes, None
+            return notes.stop() if notes else "I'm not taking notes right now."
+        if what[0]=="mark":
+            return self.notes.mark() if self.notes else "I'm not taking notes right now. Say, take meeting notes."
+        if what[0]=="last":
+            return scribe.last(what[1])
+        if self.recording and self.recording.is_alive():
+            return f"I'm still writing out {self.recording.path.stem}. One at a time."
+        path = scribe.find(what[1])
+        if path is None:
+            return "I couldn't find a recording or video"+("." if what[1]=="*" else f" called {what[1]}.")
+        if self.whisper is None:
+            return "I'm still getting ready. Ask me again in a moment."
+        self.recording = scribe.Recording(path,self.whisper,self.reading,self.news.append,what[2])
+        self.recording.start()
+        return f"Okay, I'm {'making subtitles for' if what[2] else 'writing out'} {path.stem}. I'll tell you when it's ready."
+
     def next_frame(self):
         """The next piece from the microphone without background noise. Raises queue.Empty when there is none yet."""
         if not self.clean:
@@ -390,7 +427,7 @@ class Live:
         run = voiced = unvoiced = 0  # Longest and current runs of voiced frames.
         guess = None  # The words so far, being worked out during a pause.
         self.clean.clear()
-        while not speech and not self.frames.empty():
+        while not speech and not self.notes and not self.frames.empty():
             self.frames.get_nowait()
         generation = self.generation
         self.capture = True
@@ -432,6 +469,7 @@ class Live:
                     run, unvoiced = run+1, 0
                     if run>=3:
                         guess = None  # More was said.
+                        calm.hush()
                     voiced = max(voiced,run)
                 else:
                     run, unvoiced = 0, unvoiced+1
@@ -502,10 +540,10 @@ class Live:
     def read(self, data):
         raw, spare = getattr(data,"raw",None), None
         if raw is not None:
-            if self.hearing and self.hearing.theirs(data):
+            if self.hearing and not self.notes and self.hearing.theirs(data):
                 return ""
             # Cleaning removes a little speech too, so the original is read first. Unless there are other voices in it.
-            only = bool(self.hearing and self.hearing.voice)
+            only = bool(self.hearing and self.hearing.voice and not self.notes)
             data, spare = (data,raw) if only else (raw,data)
         def even(sound):  # An even volume is easier to recognize.
             return np.asarray(sound)*min(30,.6/max(float(np.abs(sound).max()),1e-4))
@@ -665,6 +703,7 @@ class Live:
                     if len(data)<480:
                         data = np.pad(data,(0,480-len(data)))
                     self.state = "speak"
+                    calm.hush()
                     wanted = .22 if detector.duck else 1.
                     data = data*np.linspace(volume,volume+np.clip(wanted-volume,-.8,.12),480,dtype=np.float32)*gain
                     if gain>1:
@@ -879,6 +918,8 @@ class Live:
             return self.last_reply or "I haven't said anything yet."
         if kind == "extra":
             return await asyncio.to_thread(extras.run,value)
+        if kind == "notes":
+            return await asyncio.to_thread(self.take_notes,value)
         if kind == "briefing":
             self.show("you","Let me see…")
             value = await asyncio.to_thread(briefing.today,d.online)
@@ -966,6 +1007,10 @@ class Live:
                 continue
             if self.practice and isinstance(audio,np.ndarray):
                 await asyncio.to_thread(self.rehearse,audio)
+                continue
+            if self.notes and isinstance(audio,np.ndarray) and not d.pending:
+                self.notes.add(audio)
+                self.show("you","Taking notes…")
                 continue
             heard = None
             if isinstance(audio,Due) and audio.kind=="briefing":
@@ -1141,6 +1186,7 @@ class Live:
         from mcp.client.stdio import stdio_client
         threading.Thread(target=warmup, daemon=True).start()
         self.mind.start()
+        desk.Watch(self.stop).start()
         threading.Thread(target=self.watch_sound, daemon=True).start()
         # The slow parts don't depend on each other, nor does the knowledge server.
         loading = asyncio.gather(*map(asyncio.to_thread,(self.load_apps,self.load_listening,self.load_hearing,lambda:self.load_voices(PiperVoice.load))))
