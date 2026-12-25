@@ -7,6 +7,7 @@ from commands import direct, named, plan, routine
 from streaming import Reply
 from extensions import aliases
 import access
+import agenda
 import around
 import background
 import briefing
@@ -30,6 +31,7 @@ import temper
 import vision
 import voicegames
 import windows
+import wording
 import writer
 from feelings import CUE, fits
 from everyday import request as everyday_request
@@ -116,6 +118,10 @@ MY_VOICE = {"learn":r"(?:please )?(?:learn|remember|memori[sz]e|recogni[sz]e|sav
             "forget":r"(?:please )?(?:forget|delete|erase|remove) (?:the recording of )?my voice(?: (?:sample|recording))?"}
 
 
+# Python keeps 512 patterns ready and builds the others again every time. Pilot has more,
+# and building them for each sentence took half a second.
+re._MAXCACHE = max(getattr(re,"_MAXCACHE",0),8192)
+
 # "Check the weather for me": the last two words mean nothing.
 FOR_ME = re.compile(r"^(\s*(?:please |(?:can|could|would|will) you (?:please )?)*(?:open|launch|start|close|cancel|delete|stop|check|turn|show|play|find|look|get|take|lock|mute|pause|set|clear|remove|kill|search|put|end|shut|read)\b.{3,}?),? for me(?=(?: please| now)?[ .!?]*$)",re.I)
 
@@ -162,6 +168,13 @@ class Dialogue:
         self.game = None
         self.game_until = 0
         self.letter = None  # An email that still needs its text, and until when to wait for it.
+
+    @classmethod
+    def warm(cls):
+        """Build every pattern before the first request, on a sentence that means nothing."""
+        d = cls()
+        d.wake = False
+        d.accept("zorb the quiet lantern")
 
     def compose(self, letter):
         self.letter = (letter,time.monotonic()+45)
@@ -341,9 +354,21 @@ class Dialogue:
             return said
         for stage in self.STAGES:
             found = stage(self,said)
+            if found and found[0]=="ask":
+                break
             if found:
                 return self._better(said,found)
-        return "ask", said.text
+        return self._plainer(said) or ("ask",said.text)
+
+    def _plainer(self, said):
+        """Try the same request in other words before the language model gets it."""
+        for other in wording.plainer(said.text):
+            for stage in self.STAGES[4:]:
+                found = stage(self,Said(other))
+                if found and not (found[0]=="say" and found[1].startswith(("I don't know how to","I didn't catch"))) and found[0] not in ("ask","goal","story","search","skill"):
+                    return found
+            self.teaching = None
+        return None
 
     def _better(self, said, found):
         """A guess such as closing an app called "clock" gives way when the small model knows what was meant."""
@@ -697,6 +722,14 @@ class Dialogue:
             self.private_request = ("extra",("close_all",(*extra[1],True)))
             self.confirm_by = time.monotonic()+12
             return "say",f"That closes every window{' except '+extra[1][0] if extra[1][0] else ''}. Should I go ahead?"
+        if extra and extra[0]=="event_clear":
+            found = agenda._matching(*extra[1])
+            if len(found)<2:
+                return "extra",("event_cancel",extra[1])
+            self.pending = ["clear the calendar"]
+            self.private_request = ("extra",("event_cancel",(*extra[1],True)))
+            self.confirm_by = time.monotonic()+12
+            return "say",f"That deletes {len(found)} events{' '+extra[1][1] if extra[1][1] else ''}. Are you sure?"
         if extra and extra[0]=="press_name" and press.CAREFUL.search(extra[1][0]):
             self.pending = ["press a button"]
             self.private_request = ("extra",("press_name",(*extra[1],True)))
@@ -705,6 +738,9 @@ class Dialogue:
         if extra:
             return ("extra",extra) if self.online or extra[0] not in extras.ONLINE else ("say",OFFLINE)
         local = everyday_request(text) or local_request(text)
+        later = agenda.reminder(text) if not local or local[0]=="say" else None
+        if later:
+            return "tool",("add_task",{"title":later[0],"delay_seconds":later[1]})
         if local and local[0]=="say" and len(key.split())<=5:
             return self.question(text,local[1])
         if local and local[0]=="say":

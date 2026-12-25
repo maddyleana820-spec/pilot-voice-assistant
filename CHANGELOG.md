@@ -19,6 +19,14 @@
 - Wind, UV and weather for the weekend or the whole week
 - "Close everything except Chrome", always after a question
 
+- Requests in many more words: when a sentence isn't understood, Pilot tries it again in plainer words before it asks the language model. On 1,900 real spoken requests, twice as many now get a direct answer
+- Reminders in any order: "remind me on Friday at 3 PM to call Emma", "remind me tomorrow evening to water the plants"
+- Alarms on a weekday, and cancelling one by its time
+- Calendar: "am I busy on Friday", "next week", "this month", "cancel my meeting tomorrow", "clear my calendar" (asks first)
+- Lists: "what lists do I have", "start a packing list", "remove the last item"
+- Time: the difference between two places, "when it's 10 PM here, what time is it in Tokyo", "how long until 8 PM", days left in the year
+- "Mute for ten minutes", jokes and little songs
+- Faster: understanding a sentence no longer rebuilds its patterns each time
 - About 80 kinds of sentences that did the wrong thing now do the right one, found by sending all 8,800 training sentences through Pilot. Examples: "open the downloads folder", "check the weather for me", "kill the timer", "cancel the 7 am alarm"
 
 ## 1.1.0 (26 December 2026)

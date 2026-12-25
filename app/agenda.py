@@ -47,7 +47,8 @@ def listed(events):
 
 
 _DAYWORD = (r"(?:on )?(?:(?:the )?day after tomorrow|today|tonight|tomorrow(?: (?:morning|afternoon|evening|night))?|(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: (?:morning|afternoon|evening|night))?|"
-            r"(?:the )?(?:"+"|".join(talents.MONTHS)+r") (?:the )?[\w-]+(?: (?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth))?|(?:the )?\d{1,2}(?:st|nd|rd|th)?(?: of)? (?:"+"|".join(talents.MONTHS)+r"))")
+            r"the (?:\d{1,2}(?:st|nd|rd|th)|(?:(?:twenty|thirty)[- ])?(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)|(?:ten|eleven|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twentie|thirtie)th|twelfth)(?! (?:of|"+"|".join(talents.MONTHS)+r"|time|one|thing|place|floor))|(?:the )?(?:"+"|".join(talents._ORDINALS)+r"|(?:twenty|thirty)[- ](?:"+"|".join(talents._ORDINALS[:9])+r"))(?: of)? (?:"+"|".join(talents.MONTHS)+r")|"
+            r"(?:the )?(?:"+"|".join(talents.MONTHS)+r") (?:the )?(?:twenty|thirty)[- ](?:one|two|three|four|five|six|seven|eight|nine)|(?:the )?(?:"+"|".join(talents.MONTHS)+r") (?:the )?[\w-]+(?: (?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth))?|(?:the )?\d{1,2}(?:st|nd|rd|th)?(?: of)? (?:"+"|".join(talents.MONTHS)+r"))")
 _TIME = r"\b(?:at|from) (?P<hour>\d{1,2}|noon|midnight|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?::(?P<minute>[0-5]\d))?(?: ?(?P<half>[ap])\.?m\b\.?| o'?clock)?"
 
 
@@ -99,7 +100,29 @@ def do_event_add(title, start, whole):
     return f"It's on your calendar: {title}, {_day(datetime.fromtimestamp(start).date())}{'' if whole else ' '+_clock(start,0)}."+(f" That's close to {clash[0][1]} {_clock(clash[0][2],0)}." if clash else "")
 
 
+def _span(words):
+    """(first day, how many days) of "next week", "this month" or "the weekend", or None."""
+    words, today = re.sub(r"^(?:for |on )?(?:the |this |my )*","",words), date.today()
+    if words in ("week","next 7 days"):
+        return today, 7
+    if words=="next week":
+        return today+timedelta(days=7-today.weekday()), 7
+    if words in ("weekend","next weekend"):
+        ahead = max(5-today.weekday(),0)
+        return today+timedelta(days=ahead), 7-(today+timedelta(days=ahead)).weekday()
+    if words in ("month","next month"):
+        after = (today.replace(day=1)+timedelta(days=32)).replace(day=1)
+        return (today,(after-today).days) if words=="month" else (after,((after+timedelta(days=32)).replace(day=1)-after).days)
+    return None
+
+
 def do_events(words):
+    span = _span(words) if words else None
+    if span and span!=(date.today(),7):
+        said = [f"{_day(d)[0].upper()+_day(d)[1:]}: {listed(day_events(d))}." for d in (span[0]+timedelta(days=n) for n in range(span[1])) if day_events(d)]
+        return " ".join(said[:10]) or f"Your calendar is empty {words}."
+    if span:
+        words = "this week"
     if words in ("this week","week","the week","next 7 days"):
         first = date.today()
         said = [f"{_day(d)[0].upper()+_day(d)[1:]}: {listed(day_events(d))}." for d in (first+timedelta(days=n) for n in range(7)) if day_events(d)]
@@ -116,6 +139,73 @@ def do_event_next():
     with closing(_db()) as con:
         row = con.execute("SELECT title,start,whole FROM events WHERE start>=? ORDER BY start LIMIT 1",(time.time(),)).fetchone()
     return f"{row[0]}, {_day(datetime.fromtimestamp(row[1]).date())}{'' if row[2] else ' '+_clock(row[1],0)}." if row else "Nothing is coming up on your calendar."
+
+
+def _matching(words, day):
+    """Events with these words, on this day when there is one. No words means all of them."""
+    wanted = set(re.findall(r"\w+",words.lower()))-{"the","my","a","an","event","events","appointment","appointments","meeting","meetings","plan","plans","with","date","scheduled","calendar","all"}
+    span = _span(day) if day else (date.today(),3660)
+    if not span:
+        found = day_of(day)
+        if not found:
+            return []
+        span = found, 1
+    start = datetime.combine(span[0],datetime.min.time())
+    return [e for e in between(max(start.timestamp(),datetime.combine(date.today(),datetime.min.time()).timestamp()),(start+timedelta(days=span[1])).timestamp()) if wanted<=set(re.findall(r"\w+",e[1].lower()))]
+
+
+def do_event_cancel(words, day, sure=False):
+    """Take one event off the calendar, or several after a yes."""
+    if words=="next":
+        found = between(time.time(),time.time()+3660*86400)[:1]
+    else:
+        found = _matching(words,day)
+    if not found:
+        return "Nothing like that is on your calendar."
+    if len(found)>1 and not sure:
+        return f"That could be {listed(found[:5])}. Which one?"
+    with closing(_db()) as con:
+        con.executemany("DELETE FROM events WHERE id=?",[(e[0],) for e in found])
+    return f"I took {found[0][1]} off your calendar." if len(found)==1 else f"I took {len(found)} events off your calendar."
+
+
+def reminder(text):
+    """(title, seconds from now) of a reminder said in any order, such as "remind me on Friday at 3 PM to call Emma", or None."""
+    t = " ".join(text.replace("’","'").strip(" .!?").split())
+    t = re.sub(r"^(?:(?:please|can you|could you|would you|and|hey) )+","",t,flags=re.I)
+    if not re.search(r"\bremind me\b",t,re.I) or re.search(r"\b(?:every|each|daily|weekly|when|if|before|after|until|unless)\b",re.sub(r"\bto .*","",t),re.I) or re.search(r"\bevery\b",t,re.I):
+        return None
+    t = re.sub(r"\bremind me\b","",t,count=1,flags=re.I)
+    m = re.search(r"\bin (?=(?:\w+ |half ){1,3}?(?:an? )?(?:seconds?|minutes?|hours?|days?|weeks?)\b)(.*)",t,re.I)
+    seconds, rest = 0, t
+    if m:
+        length = re.match(r"((?:\w+ ){1,4}?(?:seconds?|minutes?|hours?|days?|weeks?)(?: and (?:a half|\w+ minutes?))?)(.*)",m[1],re.I)
+        n = re.fullmatch(r"(an?|\w+) (day|week)s?",length[1],re.I) if length else None
+        if n and organizer.number(n[1].lower()):
+            seconds, left = organizer.number(n[1].lower())*(86400 if n[2].lower()=="day" else 604800), ""
+        else:
+            seconds, left = everyday.take_duration(length[1]) if length else (0,"")
+        rest = t[:m.start()]+" "+length[2] if seconds and not left.strip() else t
+        seconds = seconds if rest!=t else 0
+    if not seconds:
+        found = moment(t)
+        if not found:
+            return None
+        start, whole, rest = found
+        if whole:  # A day without a time: the morning, or the part of the day that was said.
+            part = re.search(r"\b(?:morning|afternoon|evening|night|tonight)\b",t,re.I)
+            start += {"afternoon":15,"evening":18,"night":20,"tonight":20}.get(part[0].lower() if part else "",9)*3600
+            if start<=time.time():
+                start = time.time()+3600
+        elif not re.search(_DAYWORD,everyday.clock_words(t),re.I) and not re.search(r"[ap]\.?m\b|noon|midnight",t,re.I) and start-43200>time.time():
+            start -= 43200
+        seconds = round(start-time.time())
+    if not 0<seconds<=31536000:
+        return None
+    title = re.sub(r"^(?:(?:to|about|of|that|for|on|at|in|the)\b[ ,]*)+(?=.*\w)","",rest.strip(" ,"),flags=re.I) if not re.match(r"(?:to|that) ",rest.strip(" ,"),re.I) else re.sub(r"^(?:to|that) ","",rest.strip(" ,"),flags=re.I)
+    title = re.sub(r"^(?:(?:for|about|of|an?) )+(?=\w)","",title,flags=re.I)
+    title = re.sub(r"(?: (?:for|on|at|in|about|to))+$","",title.strip(" ,"),flags=re.I)
+    return title[:240] or "It's time", max(1,seconds)
 
 
 def do_event_until(words):
@@ -293,7 +383,7 @@ def request(t, key):
         return found
     m = (re.fullmatch(r"(?:what's|what is|what do i have|what have i got|is there anything|do i have anything|do i have any (?:events|appointments|meetings)|show(?: me)?|read(?: me)?|check) (?:planned |coming up )?(?:on |in )?(?:my |the )?(?:calendar|schedule|agenda)(?: (?:for )?(.{3,30}))?",key) or
          re.fullmatch(r"(?:what do i have|what's planned|what have i got|do i have (?:anything|any (?:events|appointments|meetings)))(?: planned| on| going on)? (?:for )?("+_DAYWORD+r"|this week)",key))
-    if m and (not m[1] or m[1] in ("this week","the week","next 7 days") or day_of(m[1])):
+    if m and (not m[1] or _span(m[1]) or day_of(m[1])):
         return "events",(m[1] or "",)
     if re.fullmatch(r"(?:when is|when's|what is|what's) (?:my |the )?next (?:event|appointment|meeting|thing on my calendar)|what's next on my (?:calendar|schedule|agenda)|what's coming up(?: on my calendar)?",key):
         return "event_next",()
@@ -302,9 +392,20 @@ def request(t, key):
         found = moment(m[2])
         if found and not found[2]:
             return "event_add",(m[1],found[0],found[1])
+    m = re.fullmatch(r"when(?:'s| is) my (.{2,40}? (?:appointment|meeting))",key)
+    if m and not _event(m[1]):
+        return "event_until",(m[1],)
     m = re.fullmatch(r"(?:how (?:many days|long)(?: is it| are there| is left| left)?|countdown|days) (?:until|till|til|to|before) (?:my |the )?(.{3,40})|when(?:'s| is) (?:my |the )(.{3,40})",key)
     if m and _event(m[1] or m[2]):
         return "event_until",(m[1] or m[2],)
+    if key=="cancel my next event":
+        return "event_cancel",("next","")
+    m = re.fullmatch(r"clear my calendar(?: (?:for |on )?(.{3,30}))?",key)
+    if m and (not m[1] or _span(m[1]) or day_of(m[1])):
+        return "event_clear",("",m[1] or "")
+    m = re.fullmatch(r"cancel (?:the |my )?(.{2,60}?) ("+_DAYWORD+r"|(?:this |next |the )?(?:week|weekend|month))(?: on my calendar)?",key)
+    if m and _matching(m[1],m[2]):
+        return "event_cancel",(m[1],m[2])
     m = re.fullmatch(r"(?:cancel|delete|remove|take|drop) (?:the |my )?(.{2,60}?)(?: (?:event|appointment|meeting))?(?: (?:from|off|on) (?:my |the )?calendar)",key) or re.fullmatch(r"(?:cancel|delete|remove) (?:the |my )?(.{2,60}?) (?:event|appointment|meeting)",key)
     if m and (key.endswith("calendar") or _event(m[1])):
         return "event_drop",(m[1],)

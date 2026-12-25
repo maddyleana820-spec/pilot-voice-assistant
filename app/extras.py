@@ -28,6 +28,7 @@ import press
 import talents
 import sticky
 import tidy
+import timely
 import tracker
 import windows
 import wordplay
@@ -35,8 +36,8 @@ import youtube
 from organizer import NUMBERS, TENS, number
 from outside import urlopen
 
-ONLINE = {"currency","time_in",*wordplay.ONLINE,*kitchen.ONLINE,*handy.ONLINE,*clever.ONLINE,*basics.ONLINE,*around.ONLINE}
-PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever,basics,planner,press,agenda,around,leisure,sticky)  # Where the other do_ functions are.
+ONLINE = {"currency","time_in",*wordplay.ONLINE,*kitchen.ONLINE,*handy.ONLINE,*clever.ONLINE,*basics.ONLINE,*around.ONLINE,*timely.ONLINE}
+PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever,basics,planner,press,agenda,around,leisure,sticky,timely)  # Where the other do_ functions are.
 SWITCHES = queue.Queue()  # Menu entries to turn on or off, handled by the robot.
 SHOW = queue.Queue()  # ("pet", what it should do) or ("game", which one), also for the robot.
 
@@ -219,7 +220,31 @@ def do_list_read(name):
     return f"Your {name} list is empty." if not found else f"On your {name} list: {_joined(found[:15])}"+(f", and {len(found)-15} more." if len(found)>15 else ".")
 
 
+def do_list_names():
+    count = {}
+    for _,name,_ in items():
+        count[name] = count.get(name,0)+1
+    if not count:
+        return "You don't have any lists yet. Say, for example, add milk to my shopping list."
+    if len(count)==1:
+        return do_list_read(next(iter(count)))
+    return f"You have {len(count)} lists: "+_joined([f"{name} with {n} thing{'s' if n!=1 else ''}" for name,n in count.items()])+"."
+
+
+def do_list_new(name):
+    if not name:
+        return "What is the list for? Say, for example, add milk to my shopping list."
+    return do_list_read(name) if items(name) else f"Your {name} list is ready. Say, add something to my {name} list."
+
+
 def do_list_remove(name, text):
+    if not name:  # Only "my list" was said.
+        names = {n for _,n,_ in items()}
+        name = next(iter(names)) if len(names)==1 else next((n for _,n,item in items() if item.casefold()==text.casefold()),"")
+        if not name:
+            return "Which list do you mean?" if names else "You don't have any lists yet."
+    if text in ("last item","the last item","last one","the last one") and items(name):
+        text = items(name)[-1][2]
     gone = [(i,item) for i,_,item in items(name) if item.casefold()==text.casefold()] or [(i,item) for i,_,item in items(name) if text.casefold() in item.casefold()][:1]
     if not gone:
         return f"{text.capitalize()} isn't on your {name} list."
@@ -431,7 +456,7 @@ def request(text):
     """(name, details) for one of these requests, or None."""
     t = re.sub(r"^(?:(?:please|can you|could you|would you|tell me)\s+)+|,? please$","",text.replace("’","'").strip().rstrip(".!?"),flags=re.I).strip()
     key = " ".join(t.lower().split())
-    found = sticky.request(t,key) or agenda.request(t,key) or planner.request(t,key) or around.request(t,key) or leisure.request(t,key) or calm.request(t,key) or youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key) or basics.request(t,key) or press.request(t,key)
+    found = sticky.request(t,key) or timely.request(t,key) or agenda.request(t,key) or planner.request(t,key) or around.request(t,key) or leisure.request(t,key) or calm.request(t,key) or youtube.request(text) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key) or basics.request(t,key) or press.request(t,key)
     if found:
         return found
     m = re.fullmatch(r"(?:read|show|list|what are|check)(?: me)?(?: my| the| all my)? notes(?: (?:about|on) (.+))?|what did i (?:note|write down)(?: about (.+))?",key)
@@ -455,10 +480,18 @@ def request(text):
     m = re.fullmatch(r"(?:remove|take|cross|delete) (.{1,80}?) (?:from|off|off of) "+name,key)
     if m:
         return "list_remove",(_list(m[2]),m[1])
+    if key in ("what lists do i have","show my lists","what are my lists"):
+        return "list_names",()
+    m = re.fullmatch(r"start a new list(?: (.{2,30}))?",key)
+    if m:
+        return "list_new",(_list(m[1]) if m[1] else "",)
+    m = re.fullmatch(r"remove (.{1,80}) from my list",key)
+    if m:
+        return "list_remove",("",m[1])
     m = re.fullmatch(r"(?:what's on|what is on|read|read me|read out|show|show me|check|what's in) "+name,key)
     if m:
         return "list_read",(_list(m[1]),)
-    m = re.fullmatch(r"(?:clear|empty|delete|erase) "+name,key)
+    m = re.fullmatch(r"(?:clear|empty|delete|erase|remove|get rid of) "+name,key)
     if m:
         return "list_clear",(_list(m[1]),)
     m = re.fullmatch(r"(start|stop|check|end|reset|restart) (?:the |a |my )?stop ?watch",key)

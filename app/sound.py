@@ -72,6 +72,12 @@ def get_volume() -> str:
         return f"The volume is {_read(speaker)} percent"+(" and muted." if muted.value else ".")
 
 
+def set_mute(on):
+    """Mute the speakers, or bring the sound back."""
+    with _speaker() as speaker:
+        _check(_call(speaker, 14, c.c_int, PTR)(speaker, int(on), None))
+
+
 def set_volume(percent: int, relative: bool = False) -> str:
     """Set the speaker volume from 0 to 100, or change it by an amount."""
     with _speaker() as speaker:

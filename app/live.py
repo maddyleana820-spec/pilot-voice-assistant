@@ -1180,6 +1180,7 @@ class Live:
         load_shortcuts()
         pc.add_games()
         reflex.ready()
+        Dialogue.warm()
 
     def load_voices(self, load):
         self.voices = Voices(ROOT/"voices",load)

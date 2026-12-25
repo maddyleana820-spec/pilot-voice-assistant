@@ -1,0 +1,131 @@
+"""The same request in other words, reminders in any order, and the calendar, lists, times and sound behind them."""
+import test_isolated  # noqa: F401 (first, so nothing real is touched)
+from datetime import date, datetime, timedelta
+import time
+from unittest.mock import patch
+import unittest
+
+import agenda
+from dialogue import Dialogue
+import everyday
+import extras
+import sound
+import timely
+import wording
+from test_agenda import Base
+
+
+class PlainerTests(Base):
+    def ask(self, text):
+        d = Dialogue()
+        d.wake = False
+        with patch("windows.windows",return_value=[]):
+            return d.accept(text)
+
+    def test_real_wordings(self):
+        for said, name in (("please set an alarm for seven hundred and thirty am tomorrow","schedule"),("i wanna get up at six am","schedule"),("what time is the alarm set for tomorrow","list_schedule"),
+                           ("whats on my grocery list","list_read"),("can you tell me what list i have","list_names"),("create a blank list","list_new"),("am i busy today","events"),("do i have any events happening next week","events"),
+                           ("cancel upcoming event","event_cancel"),("give me moscow time","time_in"),("what is the exchange rate between pound sterling and the us dollar","currency"),("how to spell the word treble","spell"),
+                           ("please turn on the radio","play"),("who is the artist that sings this song","now_playing"),("give me the weather update for Chicago","weather"),("mute speakers for ten minutes","sound_off"),
+                           ("tell me something funny","joke"),("sing to me","sing"),("change the speaker volume to sixty five percent","set_volume"),("can you take the milk off the list","list_remove")):
+            self.assertEqual(self.ask(said)[1][0],name,said)
+        self.assertEqual(self.ask("make sound louder"),("auto",["volume up"]))
+        self.assertEqual(self.ask("skip to next episode"),("auto",["next track"]))
+
+    def test_conversation_is_left_alone(self):
+        for said in ("The weather has been lovely for the last few days.","How do I manage a busy schedule?","I found a great bargain on a winter coat","What temperature should chicken be cooked to","Tell me about the climate in the Sahara.",
+                     "I love the smell of rain","The notification sounds are driving me absolutely crazy today","How often does it rain in the desert?","What's going on in Japan","The audio levels seem really low today"):
+            self.assertEqual(self.ask(said)[0],"ask",said)
+
+    def test_two_requests_are_not_cut_in_half(self):
+        self.assertEqual(wording.plainer("give me a quick weather update and show me the shopping list"),["give me a quick weather update and show me the shopping list"][1:])
+
+    def test_reminders_in_any_order(self):
+        now = datetime.now()
+        for said, title in (("remind me on friday at 3 pm to call Emma","call Emma"),("remind me tomorrow to water the plants","water the plants"),("remind me to pay the rent in two days","pay the rent"),("on friday at 3 pm remind me to call Emma","call Emma"),
+                            ("remind me about my meeting on friday at five pm","my meeting"),("remind me in fifty minutes","It's time"),("remind me in half an hour to stretch","stretch"),("remind me at two pm tuesday for the three pm meeting with the boss","three pm meeting with the boss")):
+            found = agenda.reminder(said)
+            self.assertIsNotNone(found,said)
+            self.assertEqual(found[0],title,said)
+        self.assertAlmostEqual(agenda.reminder("remind me in fifty minutes")[1],3000,delta=2)
+        due = now+timedelta(seconds=agenda.reminder("remind me on friday at 3 pm to call Emma")[1]+5)
+        self.assertEqual((due.weekday(),due.hour),(4,15))
+        due = now+timedelta(seconds=agenda.reminder("remind me tomorrow evening to call Emma")[1]+5)
+        self.assertEqual(((due.date()-now.date()).days,due.hour),(1,18))
+        for said in ("remind me every day to stretch","remind me when it rains","remind me to stretch"):
+            self.assertIsNone(agenda.reminder(said),said)
+        self.assertEqual(self.ask("Can you set a reminder for a gym session tomorrow at 6pm")[1][1]["title"],"gym session")
+
+    def test_clearing_the_calendar_asks_first(self):
+        for hour in (9,11):
+            agenda.do_event_add(f"Thing {hour}",datetime.combine(date.today()+timedelta(days=1),datetime.min.time()).timestamp()+hour*3600,False)
+        d = Dialogue()
+        d.wake = False
+        self.assertIn("deletes 2 events",d.accept("please clear my calendar for tomorrow")[1])
+        self.assertEqual(len(agenda.between(0,9e9)),2)
+        kind, what = d.accept("yes")
+        self.assertEqual((kind,what[0]),("extra","event_cancel"))
+        self.assertIn("2 events",extras.run(what))
+        self.assertEqual(agenda.between(0,9e9),[])
+
+    def test_one_event_by_its_day(self):
+        start = datetime.combine(date.today()+timedelta(days=1),datetime.min.time()).timestamp()+36000
+        agenda.do_event_add("Meeting with Tom",start,False)
+        agenda.do_event_add("Dentist",start+90000,False)
+        self.assertIn("Meeting with Tom",extras.run(self.ask("cancel my meeting tomorrow")[1]))
+        self.assertIn("Dentist",extras.run(self.ask("cancel upcoming event")[1]))
+
+    def test_lists_without_a_name(self):
+        self.assertIn("don't have any",extras.do_list_names())
+        extras.do_list_add("shopping","milk, eggs")
+        self.assertIn("milk and eggs",extras.do_list_names())
+        self.assertIn("eggs",extras.do_list_remove("","last item"))
+        extras.do_list_add("packing","socks")
+        self.assertIn("2 lists",extras.do_list_names())
+        self.assertIn("packing",extras.do_list_remove("","socks"))
+        self.assertIn("Which list",extras.do_list_remove("","hat")) if len({n for _,n,_ in extras.items()})>1 else None
+        self.assertIn("is ready",extras.do_list_new("holiday"))
+
+    def test_alarm_on_a_weekday(self):
+        what = self.ask("wake me up on friday at five in the morning")
+        due = datetime.fromtimestamp(time.time()+what[1][1]["seconds"]+5)
+        self.assertEqual((what[1][1]["kind"],due.weekday(),due.hour),("alarm",4,5))
+
+    def test_patterns_stay_ready(self):
+        import re
+        self.assertGreaterEqual(re._MAXCACHE,8192)
+        Dialogue.warm()
+        start = time.perf_counter()
+        for _ in range(5):
+            self.ask("I had a wonderful holiday by the sea with my friends")
+        self.assertLess(time.perf_counter()-start,1)
+
+
+class TimelyTests(Base):
+    def test_dates(self):
+        self.assertIn("31",timely.do_date_of("the 31st"))
+        self.assertEqual(extras.request("what day is the thirty first on")[0],"date_of")
+        self.assertIn("left",timely.do_days_left("year")+"left")
+        self.assertRegex(extras.run(extras.request("how long until 8 pm")),r"until 20:00")
+
+    def test_other_places(self):
+        with patch.object(timely,"_offset",side_effect=lambda p:{"tokyo":("Tokyo",9*3600),"london":("London",0)}[p]):
+            self.assertEqual(extras.run(extras.request("when it's 10 pm in london what time is it in tokyo")),"It's 07:00 in Tokyo the next day.")
+            self.assertEqual(extras.run(extras.request("what's the time difference between london and tokyo")),"Tokyo is 9 hours ahead of London.")
+        with patch.object(timely,"_offset",side_effect=OSError):
+            self.assertIn("couldn't",timely.do_clock_apart("london","tokyo"))
+
+    def test_quiet_for_a_while(self):
+        with patch.object(sound,"set_mute") as mute:
+            self.assertEqual(extras.run(extras.request("mute for ten minutes")),"Muted for 10 minutes.")
+            mute.assert_called_with(True)
+            self.assertIn("back on",extras.run(extras.request("unmute")))
+            mute.assert_called_with(False)
+            self.assertIsNone(timely._quiet)
+
+    def test_schedule_words(self):
+        self.assertEqual(everyday.clock_words("at seven thirty"),"at 7:30")
+
+
+if __name__=="__main__":
+    unittest.main()

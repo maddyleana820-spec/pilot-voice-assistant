@@ -447,6 +447,11 @@ def _alarm(t):
     tail = re.sub(r"^((?:today|tomorrow) )?for ((?:today|tomorrow) )?(?:at )?",lambda m:(m[1] or m[2] or "")+"at ",tail.strip(" ,"),flags=re.I)
     clock = re.fullmatch(CLOCK+r"(?: (?:to|for|called|named) (?P<label>.+))?",tail,re.I)
     found = _timed("alarm",(clock["label"] or label)[:60],clock,days,part) if clock else None
+    if not found and not days:
+        import agenda
+        start = agenda.moment(tail)
+        if start and not start[1] and re.fullmatch(r"(?:for|on|at|in|the|,| )*",start[2],re.I) and 0<start[0]-time.time()<=31536000:
+            return "schedule",{"kind":"alarm","label":label,"seconds":round(start[0]-time.time())}
     return found or ("say","I didn't catch that time. Try, set an alarm for 7 AM.")
 
 

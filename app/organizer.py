@@ -73,8 +73,11 @@ def add_task(title: str, delay_seconds: int=0) -> str:
     due = time.time()+delay_seconds if delay_seconds else None
     with closing(db()) as con:
         i = con.execute("INSERT INTO tasks(title,due) VALUES (?,?)",(title,due)).lastrowid
-    when = time.strftime(" Reminder set for %B %d at %H:%M:%S.", time.localtime(due)) if due else ""
-    return f"Added task {i}. {title}."+when
+    if not due:
+        return f"Added task {i}. {title}."
+    ahead = (datetime.fromtimestamp(due).date()-datetime.now().date()).days
+    day = "" if not ahead else "tomorrow " if ahead==1 else time.strftime("on %A " if ahead<7 else "on %B %d ",time.localtime(due))
+    return f"Okay, I'll remind you {day}at {time.strftime('%H:%M',time.localtime(due))}: {title}."
 
 
 def list_tasks() -> str:

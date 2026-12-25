@@ -75,6 +75,8 @@ def _number(word):
     tens, _, unit = word.replace("-"," ").partition(" ")
     if tens in ("twenty","thirty") and unit in _ORDINALS[:9]:
         return TENS[tens]+_ORDINALS.index(unit)+1
+    if tens in ("twenty","thirty") and unit in NUMBERS[1:10]:
+        return TENS[tens]+NUMBERS.index(unit)
     return 30 if word=="thirtieth" else _ORDINALS.index(word)+1 if word in _ORDINALS else NUMBERS.index(word) if word in NUMBERS else 0
 
 
@@ -97,6 +99,17 @@ def the_day(text, back=False, today=None):
     month, day = FEASTS.get(key,(0,0))
     if not month:
         names = "|".join(MONTHS)
+        if re.fullmatch(r"\d{1,2}(?:st|nd|rd|th)|(?:(?:twenty|thirty)[- ])?(?:"+"|".join(_ORDINALS)+r")|thirtieth",key):  # "The thirty first": the next one there is.
+            first = today.replace(day=1)
+            for ahead in range(1 if back else 0,14):
+                month = first.month-1+(-ahead if back else ahead)
+                try:
+                    found = date(first.year+month//12,month%12+1,_number(key))
+                except ValueError:
+                    continue
+                if (found<=today) if back else (found>=today):
+                    return found
+            return None
         m = re.fullmatch(rf"({names})(?: the)? ([\w-]+(?: [a-z]+)?)()|([\w-]+(?: (?!of\b)[a-z]+)?)(?: of)? ({names})",key)
         if not m:
             return None

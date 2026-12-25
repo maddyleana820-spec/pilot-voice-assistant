@@ -20,6 +20,18 @@ FACTS = ("Honey found in ancient Egyptian tombs was still edible.","Octopuses ha
          "There are more ways to shuffle a deck of cards than there are atoms on Earth.","Oxford University is older than the Aztec Empire.","A teaspoon of a neutron star would weigh billions of tons.","Cows have best friends and get stressed when they are apart.",
          "The shortest war in history, between Britain and Zanzibar, was over in under an hour.","Hummingbirds can fly backwards.","The dot over a small i is called a tittle.","Butterflies taste with their feet.","Water can boil and freeze at the same time, at what is called its triple point.",
          "Crows remember human faces for years.","The moon moves almost four centimeters farther from Earth every year.","Koala fingerprints look so much like ours that they are hard to tell apart.","About nine in ten people are right-handed.")
+JOKES = ("Why did the computer go to the doctor? It had a virus.","I told my laptop a joke. It didn't laugh, but it did crash.","Why don't skeletons fight each other? They don't have the guts.","What do you call a fish without eyes? A fsh.",
+         "Why did the scarecrow win a prize? He was outstanding in his field.","I'm reading a book about anti-gravity. I can't put it down.","What do you call a sleeping dinosaur? A dino-snore.","Why was the maths book sad? It had too many problems.",
+         "What do you get when you cross a snowman and a vampire? Frostbite.","Why can't a bicycle stand up on its own? It's two tired.","What did the zero say to the eight? Nice belt.","Why did the coffee call the police? It got mugged.",
+         "How does the moon cut its hair? Eclipse it.","What do you call cheese that isn't yours? Nacho cheese.","Why did the golfer bring two pairs of trousers? In case he got a hole in one.","What's orange and sounds like a parrot? A carrot.",
+         "Why do bees have sticky hair? They use honeycombs.","What do clouds wear under their shorts? Thunderpants.","I would tell you a joke about pizza, but it's a bit cheesy.","Why did the tomato blush? It saw the salad dressing.",
+         "What do you call a bear with no teeth? A gummy bear.","Why was six afraid of seven? Because seven, eight, nine.","How do you organise a space party? You planet.","What did one wall say to the other? I'll meet you at the corner.",
+         "Why did the robot go on holiday? To recharge its batteries.","What's a cat's favourite colour? Purr-ple.","Why don't eggs tell jokes? They'd crack each other up.","What do you call a factory that makes okay products? A satisfactory.",
+         "I used to be afraid of hurdles, but I got over it.","Why did the picture go to jail? It was framed.","What did the ocean say to the beach? Nothing, it just waved.","Why are ghosts bad liars? You can see right through them.",
+         "What do you call a dog that does magic? A Labracadabrador.","Why did the keyboard break up with the mouse? It just didn't click.","My wifi and I have a strong connection. We're just not on speaking terms today.","What's a computer's favourite snack? Microchips.",
+         "Why did the bicycle fall asleep? It had a long ride.","How do trees get online? They log in.","What did the buffalo say when his son left? Bison.","Why did the banana see a doctor? It wasn't peeling well.")
+SONGS = ("Okay, here goes. La la la, the kettle sings, the morning shines on little things. A cup of tea, a sky of blue, and one small robot humming, just for you.","Ahem. Oh, I float upon your screen all day, I chase the boring clouds away. I've got no legs, I've got no shoes, but I can sing the battery blues.",
+         "Here's a tiny one. Slow down, slow down, the day is long, the rain is playing you a song. Put down the work, put up your feet, and listen to its gentle beat.","Beep, bop, a doo wop. I've got a circuit in my heart, and you were kind right from the start. Beep, bop, that's all I know. Now clap your hands, and end the show.")
 TRUTHS = ("What's the silliest thing you were ever afraid of?","What's a song you secretly love?","What was your most awkward moment this year?","Which habit would you like to lose?","What's the last thing you searched for online?","Who do you admire most, and why?",
           "What's a small lie you told recently?","What would you do with one free week and no phone?","What's the best compliment you ever got?","What did you want to be as a child?")
 DARES = ("Talk like a pirate until your next turn.","Do your best robot dance for ten seconds.","Say the alphabet backwards as far as you can.","Balance on one leg for thirty seconds.","Sing the last thing you said.","Make up a poem about the nearest object.",
@@ -41,6 +53,14 @@ def _fresh(kind, choices):
     one = random.choice([c for c in choices if c not in told])
     told.append(one)
     return one
+
+
+def do_joke():
+    return _fresh("joke",JOKES)
+
+
+def do_sing():
+    return _fresh("song",SONGS)
 
 
 def do_fact():
@@ -120,6 +140,10 @@ def request(t, key):
         return "activity_read",()
     if re.fullmatch(r"(?:tell me |give me |do you know |say )?(?:a |an(?:other)? |one more |some )?(?:random |fun |interesting |cool |weird )+facts?|(?:tell me )?something (?:interesting|cool|i don't know)|surprise me with a fact|another fact",key):
         return "fact",()
+    if re.fullmatch(r"(?:tell me |give me |say |do you know |got )?(?:a(?:nother)? |any |one more |some )?(?:good |funny |new )?jokes?|make me laugh",key):
+        return "joke",()
+    if re.fullmatch(r"sing(?: (?:me|us))?(?: (?:a|another|your) (?:song|tune|lullaby))?(?: (?:to|for) me)?|can you sing",key):
+        return "sing",()
     if re.fullmatch(r"(?:back ?up|make a (?:backup|copy) of|save a (?:backup|copy) of) (?:everything|all)?(?: ?(?:you know|my pilot data|your data|yourself|your memory|my data in pilot))(?: about me)?",key):
         return "backup",()
     m = re.fullmatch(r"(?:let's play |play )?truth or dare|(?:i (?:pick|choose|take) |give me a )?(truth|dare)",key)
