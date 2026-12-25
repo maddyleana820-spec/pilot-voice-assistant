@@ -30,6 +30,23 @@ class SettingsTests(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
+    def test_searching_the_examples(self):
+        from PySide6.QtWidgets import QLabel, QLineEdit
+        from settings_window import PAGES
+        w = self.window()
+        w.side.setCurrentRow(PAGES.index("Help"))
+        page = w.pages.currentWidget()
+        box = next(e for e in page.findChildren(QLineEdit) if e.accessibleName()=="Search the examples")
+        shown = lambda: [q.text() for q in page.findChildren(QLabel) if q.isVisibleTo(page)]
+        everything = len(shown())
+        box.setText("pause timer")
+        self.assertIn("Pause the timer",shown())
+        self.assertLess(len(shown()),12)
+        box.setText("zzzz")
+        self.assertTrue(any("Nothing here" in x for x in shown()))
+        box.clear()
+        self.assertEqual(len(shown()),everything)
+
     def window(self):
         self.app = QApplication.instance() or QApplication([])
         self.live = Live()

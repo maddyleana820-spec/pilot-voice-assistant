@@ -186,9 +186,15 @@ class Watch(threading.Thread):
                     self.clip()
                 else:
                     self.seen = None
-                if prefs.get("apptime") and time.monotonic()>=self.next:
+                if time.monotonic()>=self.next:
                     self.next = time.monotonic()+self.STEP
-                    self.app()
+                    import handy
+                    import planner
+                    waiting = planner.waiting()
+                    if waiting or prefs.get("apptime"):
+                        name = self.app()
+                        if waiting and name:
+                            handy.SAY.extend(planner.opened(name))
             except Exception as error:
                 logging.info("Watching paused (%s)",type(error).__name__)
                 self.stopped.wait(20)
@@ -221,7 +227,10 @@ class Watch(threading.Thread):
         number = ctypes.c_ulong()
         _user().GetWindowThreadProcessId(ctypes.c_void_p(window),ctypes.byref(number))
         name = psutil.Process(number.value).name().removesuffix(".exe").removesuffix(".EXE")
-        count(windows.label(name) or name,self.STEP)
+        name = windows.label(name) or name
+        if prefs.get("apptime"):
+            count(name,self.STEP)
+        return {"Msedge":"Microsoft Edge","Winword":"Microsoft Word","Powerpnt":"Microsoft PowerPoint","Code":"VS Code","Explorer":"File Explorer"}.get(name,name)
 
 
 # Requests ------------------------------------------------------------------------

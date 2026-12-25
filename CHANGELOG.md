@@ -20,6 +20,9 @@ New:
 - "Where are my keys?", tips and bills, number systems, shapes, folder sizes, new folders, dark mode, a speed test and pictures
 - The weather, or almost anything else, every day at a set time
 - Pausing, extending and shortening timers, moving reminders, ticking off tasks by name
+- Reminders that wait until you open an app, and quiet time for as long as you say
+- Deleting a file into the recycle bin, always after a question
+- A search box on the Help page
 - Renaming and copying files, printing, private windows, screen recording, and more websites
 - Switches for eye breaks, stretching and water reminders
 

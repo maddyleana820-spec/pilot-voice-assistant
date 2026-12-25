@@ -143,5 +143,77 @@ class PhraseTests(Base):
         self.assertEqual(opened.call_args_list[1].args[0],"https://www.youtube.com/")
 
 
+class AppReminderTests(Base):
+    def setUp(self):
+        super().setUp()
+        planner._front = None
+
+    def test_waiting_for_an_app(self):
+        self.assertFalse(planner.waiting())
+        for said in ("when I open chrome, remind me to check mail","remind me when I open Chrome to check mail","remind me to check mail the next time I open chrome"):
+            what = extras.request(said)
+            self.assertEqual((what[0],what[1][0].lower(),what[1][1]),("when_open","chrome","check mail"),said)
+        self.say("when I open chrome, remind me to check mail")
+        self.assertTrue(planner.waiting())
+        self.assertIn("check mail",self.say("list my app reminders"))
+        self.assertEqual(planner.opened("Chrome"),[])  # It was already open.
+        self.assertEqual(planner.opened("Notepad"),[])
+        self.assertEqual(planner.opened("Chrome"),["Reminder. You wanted to check mail."])
+        self.assertFalse(planner.waiting())
+
+    def test_quiet_time(self):
+        self.addCleanup(planner.do_hush,0)
+        self.assertIn("1 hour",self.say("be quiet for an hour"))
+        self.assertTrue(planner.hushed())
+        self.say("you can talk again")
+        self.assertFalse(planner.hushed())
+
+    def test_quiet_time_holds_news_but_not_timers(self):
+        from live import Live
+        self.addCleanup(planner.do_hush,0)
+        live = Live()
+        live.battery_check = float("inf")
+        live.news.append("Something new.")
+        planner.do_hush(600)
+        self.assertIsNone(live.upcoming())
+        everyday._add("timer","tea",time.time()-1)
+        self.assertEqual(live.upcoming().kind,"timer")
+        planner.do_hush(0)
+        self.assertEqual(live.upcoming().sentence,"Something new.")
+
+
+class DeleteTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.file = self.base/"ideas.txt"
+        self.file.write_text("x")
+        p = patch("pc._files",lambda *a:[self.file])
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_asks_first(self):
+        for answer, kind in (("yes","extra"),("no","say")):
+            d = Dialogue()
+            d.wake = False
+            kind_, asked = d.accept("delete the file ideas")
+            self.assertEqual(kind_,"say")
+            self.assertIn("ideas.txt",asked)
+            found = d.accept(answer)
+            self.assertEqual(found[0],kind)
+            if answer=="yes":
+                self.assertEqual(found[1],("recycle",(str(self.file),)))
+        self.assertTrue(self.file.exists())
+
+    def test_no_way_around_the_question(self):
+        self.say("delete the file ideas")
+        self.assertTrue(self.file.exists())
+
+    def test_uses_the_recycle_bin(self):
+        with patch("win32com.shell.shell.SHFileOperation",return_value=(0,False)) as call:
+            self.assertIn("couldn't",planner.do_recycle(str(self.file)))  # Still there.
+        flags = call.call_args.args[0][4]
+        self.assertTrue(flags & 0x40 and flags & 0x4000)
+
+
 if __name__=="__main__":
     unittest.main()

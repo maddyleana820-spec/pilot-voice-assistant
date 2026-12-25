@@ -43,6 +43,7 @@ import learning
 import mind
 import papers
 import pc
+import planner
 import practice
 import prefs
 import scribe
@@ -292,13 +293,14 @@ class Live:
             return None
         if item or self.dialogue.dictation() or self.notes:
             return item
-        if self.news:
+        hushed = planner.hushed()
+        if self.news and not hushed:
             return Due("missed","",self.news.popleft(),False)
-        found = JOBS.finished()
+        found = None if hushed else JOBS.finished()
         if found:
             return Due("research",*found,False)
         wanted = prefs.get("briefing")
-        if wanted and prefs.get("briefed")!=time.strftime("%Y-%m-%d"):
+        if wanted and not hushed and prefs.get("briefed")!=time.strftime("%Y-%m-%d"):
             minutes = time.localtime().tm_hour*60+time.localtime().tm_min-int(wanted[:2])*60-int(wanted[3:])
             if 0<=minutes<120:  # Later than that it is no longer a briefing.
                 prefs.put("briefed",time.strftime("%Y-%m-%d"))
@@ -308,6 +310,8 @@ class Live:
             low = self.battery()
             if low:
                 return low
+        if hushed:
+            return None
         kind, found = self.mind.take() or ("",None)
         if kind=="mail":
             mail._show(found.steps)  # So that "read it" works.

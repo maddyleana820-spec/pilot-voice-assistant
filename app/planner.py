@@ -180,6 +180,93 @@ def do_page(page, said):
     return said
 
 
+# Reminders that wait for an app ---------------------------------------------------------
+
+_front = None  # The app that was in front at the last look.
+
+
+def _apps():
+    con = _db()
+    con.execute("CREATE TABLE IF NOT EXISTS when_open (id INTEGER PRIMARY KEY, app TEXT, text TEXT)")
+    return con
+
+
+def do_when_open(app, text):
+    with closing(_apps()) as con:
+        con.execute("INSERT INTO when_open(app,text) VALUES (?,?)",(app,text[:240]))
+    return f"Okay. The next time you open {app}, I'll remind you to {text}."
+
+
+def do_when_open_list():
+    with closing(_apps()) as con:
+        rows = con.execute("SELECT app,text FROM when_open ORDER BY id LIMIT 10").fetchall()
+    return " ".join(f"When you open {app}: {text}." for app,text in rows) or "No reminders are waiting for an app."
+
+
+def do_when_open_clear():
+    with closing(_apps()) as con:
+        gone = con.execute("DELETE FROM when_open").rowcount
+    return "They're gone." if gone else "No reminders are waiting for an app."
+
+
+def waiting():
+    """Whether it is worth looking at which app is in front."""
+    global _front
+    with closing(_apps()) as con:
+        found = con.execute("SELECT 1 FROM when_open LIMIT 1").fetchone()
+    if not found:
+        _front = None
+    return bool(found)
+
+
+def opened(name):
+    """The sentences to say now that this app is in front. Only a change of app counts."""
+    global _front
+    before, _front = _front, name
+    if before is None or before==name:
+        return []
+    said = []
+    with closing(_apps()) as con:
+        for i,app,text in con.execute("SELECT id,app,text FROM when_open").fetchall():
+            if set(re.findall(r"\w+",app.lower())) <= set(re.findall(r"\w+",name.lower())):
+                con.execute("DELETE FROM when_open WHERE id=?",(i,))
+                said.append(f"Reminder. You wanted to {text}.")
+    return said
+
+
+# Quiet time ----------------------------------------------------------------------------
+
+quiet_until = 0.
+
+
+def do_hush(seconds):
+    global quiet_until
+    quiet_until = time.time()+seconds
+    if not seconds:
+        return "Okay, I'll speak up again."
+    return f"I won't bring anything up for {everyday.duration(seconds)}. Timers, alarms, reminders and battery warnings still come through."
+
+
+def hushed():
+    return time.time()<quiet_until
+
+
+# Deleting a file -----------------------------------------------------------------------
+
+def do_delete_file(name):
+    return "I ask before I delete a file, so please tell me directly: delete the file, and its name."
+
+
+def do_recycle(path):
+    """Into the recycle bin. Only dialogue.py asks for this, after a yes."""
+    from win32com.shell import shell, shellcon
+    flags = shellcon.FOF_ALLOWUNDO|shellcon.FOF_NOCONFIRMATION|shellcon.FOF_SILENT|shellcon.FOF_NOERRORUI|0x4000  # Windows itself asks if it can't be brought back.
+    code, stopped = shell.SHFileOperation((0,shellcon.FO_DELETE,path,None,flags,None,None))
+    if code or stopped or os.path.exists(path):
+        return "I couldn't delete it. It may be open in an app."
+    return f"{os.path.basename(path)} is in the recycle bin."
+
+
 # Requests ------------------------------------------------------------------------------
 
 def request(t, key):
@@ -218,6 +305,25 @@ def request(t, key):
     m = re.fullmatch(r"(?:set|change) my name to ([a-z][a-z' -]{1,30})",key)
     if m:
         return "set_name",(m[1].title(),)
+    m = (re.fullmatch(r"remind me (?:when(?:ever)?|once|as soon as|the next time|next time) i (?:next )?(?:open|start|launch|use) (?P<app>[\w .+-]{2,30}?),? (?:to|that i (?:have|need|want) to) (?P<text>.{2,200})",t,re.I) or
+         re.fullmatch(r"(?:when|once|as soon as|the next time|next time) i (?:next )?(?:open|start|launch|use) (?P<app>[\w .+-]{2,30}?),? remind me to (?P<text>.{2,200})",t,re.I) or
+         re.fullmatch(r"remind me to (?P<text>.{2,200}?) (?:when|once|as soon as|the next time|next time) i (?:next )?(?:open|start|launch|use) (?P<app>[\w .+-]{2,30})",t,re.I))
+    if m:
+        return "when_open",(re.sub(r"^(?:the|my) ","",m["app"],flags=re.I),m["text"])
+    if re.fullmatch(r"(?:what|which) reminders (?:are waiting|wait|do i have) for (?:an app|apps|my apps)|(?:show|list) (?:my )?app reminders",key):
+        return "when_open_list",()
+    if re.fullmatch(r"(?:cancel|delete|clear|forget) (?:all )?(?:my |the )?app reminders",key):
+        return "when_open_clear",()
+    m = re.fullmatch(r"(?:please )?(?:be quiet|stay quiet|keep quiet|don't disturb me|do not disturb me|don't bother me|leave me alone|no interruptions|don't interrupt me|no suggestions)(?: please)? for (?P<time>.{2,30})",key)
+    if m:
+        seconds, rest = everyday.take_duration(m["time"].replace("the next ",""))
+        if seconds and not rest.strip():
+            return "hush",(min(seconds,86400),)
+    if re.fullmatch(r"you (?:can|may) (?:speak|talk|bother me|disturb me) again|(?:end|stop) (?:the )?quiet time",key):
+        return "hush",(0,)
+    m = re.fullmatch(r"(?:delete|remove|erase|trash|throw away) (?:the |my )?file (?:called |named )?(.{2,60})",key)
+    if m:
+        return "delete_file",(m[1],)
     m = re.fullmatch(r"(?:rename|call) (?:the |my )?(?:file )(?:called |named )?(.{2,60}?) (?:to|as|into) (.{1,80})",t,re.I)
     if m:
         return "rename",(m[1],m[2])

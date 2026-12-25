@@ -17,6 +17,7 @@ import mind
 import pc
 import outside
 import papers
+import planner
 import prefs
 import recall
 import scribe
@@ -404,7 +405,7 @@ class Dialogue:
                     recall.forget()
                     fixes.forget()
                     return "say",learning.forget_everything()
-                if private and private[0]=="routine":
+                if private and private[0] in ("routine","extra"):
                     return private
                 if private and private[0]=="site":
                     learning.trust_site(private[1])
@@ -647,6 +648,14 @@ class Dialogue:
         if marked:
             return "marked",marked
         extra = extras.request(text)
+        if extra and extra[0]=="delete_file":
+            path, problem = planner._one(extra[1][0])
+            if not path:
+                return "say",problem
+            self.pending = ["delete a file"]
+            self.private_request = ("extra",("recycle",(str(path),)))
+            self.confirm_by = time.monotonic()+12
+            return "say",f"Should I move {path.name} from {path.parent.name} to the recycle bin?"
         if extra:
             return ("extra",extra) if self.online or extra[0] not in extras.ONLINE else ("say",OFFLINE)
         local = everyday_request(text) or local_request(text)
