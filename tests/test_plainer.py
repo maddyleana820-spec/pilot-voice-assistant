@@ -208,6 +208,12 @@ class TimelyTests(Base):
         self.assertEqual(self.ask("find me a good pizza place")[0],"extra")
         for said in ("stop the music and tell me a story about it","find me a good reason","tell me when it's over","sing something in the shower every day, that is my advice"):
             self.assertEqual(self.ask(said)[0],"ask",said)
+        for said, want in {"what do I need to buy":("extra",("list_read",("shopping",))),"we're out of rice":("extra",("list_add",("shopping","rice"))),"did I add milk":("extra",("list_has",("shopping","milk"))),
+                           "bluetooth off":("extra",("switch_page",("bluetooth",))),"open Chrome and go to YouTube":("auto",["open youtube"]),"start recording my screen":("auto",["record screen"]),
+                           "make a note buy a gift for Dad":("tool",("save_note",{"text":"buy a gift for Dad"}))}.items():
+            self.assertEqual(self.ask(said),want,said)
+        for said in ("we're out of time","I'm out of breath","did I add too much salt to the soup, it tastes odd","did I put on weight","did I add too much"):
+            self.assertEqual(self.ask(said)[0],"ask",said)
         for said in ("I had surgery for 3 hours","I can't hear you when the train passes, what should I do","my friend's laptop is slow, which one should they buy","why is the music in cinemas too loud","I got married for love","I had a dog for 10 years"):
             self.assertEqual(self.ask(said)[0],"ask",said)
 

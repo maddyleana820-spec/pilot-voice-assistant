@@ -313,6 +313,9 @@ _EVERYDAY = tuple((re.compile(said),known) for said, known in (
     (r"skip (?:this|that|it|the song|the track)(?: one| song| track)?|i don't like this (?:song|track|one)|next (?:one|song|track)","next track"),
     (r"(?:show|give)(?: me)? (?:the|my) desktop|hide (?:all (?:the |my )?windows|everything)","show desktop"),
     (r"(?:reopen|bring back|open again|restore) (?:the |my |that )?(?:last |closed )?tab(?: (?:that )?i (?:just )?closed)?(?: again)?","reopen tab"),
+    (r"what (?:do|did) (?:i|we) (?:need|have|want) to (?:buy|get)(?: (?:at|from) the (?:shop|store|supermarket|market))?","what's on my shopping list"),
+    (r"what year (?:is it|are we in)|which year is it","what's today's date"),
+    (r"(?:start )?record(?:ing)? (?:my|the|this) screen","record my screen"),
     (r"scroll (?:down|further down) (?:a (?:bit|little)|more|further)","scroll down"),
     (r"scroll (?:up|further up) (?:a (?:bit|little)|more|further)","scroll up"),
     (r"paste (?:it|this|that)(?: (?:here|in here|in there|there))?","paste"),
@@ -322,7 +325,7 @@ _EVERYDAY = tuple((re.compile(said),known) for said, known in (
     (r"did i miss (?:any|a|some) reminders?|what (?:are|were) my reminders","list my reminders"),
     (r"(?:play|put on) (?:something|some music|music) (?:for|to help me|while i|to) (?:stud(?:y|ying)|focus(?:ing)?|concentrat(?:e|ing)|read(?:ing)?|homework)","play study music"),
     (r"(?:play|put on) (?:something|some music|music) (?:for|to help me|to) (?:sleep(?:ing)?|fall asleep|bed(?:time)?)","play sleep music"),
-    (r"(?:make|turn) (?:the |my )?(?:screen|display|monitor) (?:less bright|down|dimmer)|(?:the |my )?(?:screen|display|monitor) is (?:way |much |a bit )?too bright","lower the brightness"),
+    (r"(?:make|turn) (?:the |my )?(?:screen|display|monitor) (?:less bright|down|dimmer)|(?:the |my )?(?:screen|display|monitor) is (?:way |much |a bit )?too bright|too bright","lower the brightness"),
     (r"(?:the |my )?(?:screen|display|monitor) is (?:way |much |a bit )?too (?:dark|dim)|make (?:the |my )?(?:screen|display|monitor) less dark","increase the brightness"),
     (r"(?:my |the |this )?(?:laptop|computer|pc) is (?:so |very |really |too |running |being )*(?:slow|sluggish|laggy)(?: today)?|what(?:'s| is) (?:using|eating|taking)(?: up)? (?:all )?(?:my|the) (?:memory|ram|cpu|processor)","why is my computer slow"),
     (r"how much (?:space|room|storage) (?:is|do i have|have i got) (?:left|free)(?: on (?:my|the|this) (?:computer|laptop|pc|disk|drive))?|(?:is|am i running) (?:my (?:disk|drive|computer) (?:almost )?full|out of space)","how much disk space is left"),
@@ -337,6 +340,18 @@ def _everyday(key):
     for said, known in _EVERYDAY:
         if said.fullmatch(key):
             return known
+    m = re.fullmatch(r"(?:we're|we are|i'm|i am|we've run|i've run|we ran|i ran) (?:almost |nearly )?out of (?!here|time|breath|office|town|money|ideas?|control|battery|space|memory|luck|patience|the|my|order)([a-z][a-z ]{1,24})",key)
+    if m:
+        return f"add {m[1]} to my shopping list"
+    m = re.fullmatch(r"(?:did|have) (?:i|we) (?:add|added|put) (?!too\b|enough\b|on\b|it\b|that\b|this\b|him\b|her\b|them\b|you\b|my\b|in\b)([a-z]+(?: [a-z]+)??)(?: (?:to|on) (?:the|my) (?:shopping )?list)?(?: already| yet)?",key)
+    if m:
+        return f"is {m[1]} on my shopping list"
+    m = re.fullmatch(r"(?:turn )?(bluetooth|wi-?fi|airplane mode|night light) (on|off)",key)
+    if m:
+        return f"turn {m[2]} {m[1]}"
+    m = re.fullmatch(r"open (chrome|edge|firefox|my browser|the browser) and (?:go to|open) ([a-z][a-z.]{1,30})",key)
+    if m:
+        return f"open {m[2]}"
     m = re.fullmatch(r"i (?:need|have|want) to focus for (.+)",key)
     if m:
         return "focus for "+m[1].replace("half an hour","30 minutes")
@@ -370,5 +385,8 @@ def plainer(text):
     key = said.lower()
     if not key or len(key.split())>22:
         return []
+    note = re.fullmatch(r"(?:make|take|write|leave) (?:me )?a note(?: (?:that|to|saying|of))? (?!about\b|for\b|on\b|of\b|in\b)(.{3,150})|note down (?:that )?(.{3,150})",said,re.I)
+    if note:
+        return ["take a note: "+(note[1] or note[2])]
     found = [f(key) for f in (_everyday,_alarm,_remind,_calendar,_lists,_time,_sound,_music,_facts,_post,_weather,_news,_near)]
     return [x for x in dict.fromkeys([said,*filter(None,found)]) if x.lower()!=text.lower().strip(" .!?,")]
