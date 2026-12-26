@@ -182,6 +182,8 @@ def request(key):
             return "radio_next",(-1,)
         if re.fullmatch(r"what(?:'s| is) (?:this|playing|on)(?: (?:station|channel|radio station))?|(?:what|which) (?:radio )?(?:station|channel) is (?:this|it|on|playing)|what am i listening to",key):
             return "radio_name",()
+    if re.fullmatch(r"(?:next|another|change the|find another|different) (?:radio )?station|play (?:another|a different|the next) (?:radio )?station",key):
+        return "radio_next",()
     if re.fullmatch(r"(?:stop|turn off|switch off|pause|end|close) (?:the |my )?radio|(?:turn|switch) (?:the )?radio off|radio off|no more radio",key):
         return "radio_stop",()
     if re.fullmatch(_PLAY+r" (?:the |some |my |a )?(?:live |internet |online |web )?radio(?: station)?(?: please)?|radio(?: on| please)?|(?:turn|switch) (?:the )?radio on",key):

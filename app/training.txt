@@ -9260,3 +9260,305 @@ chat	I prefer radio to television
 chat	She keeps a journal by her bed
 chat	We played truth or dare at camp
 chat	The button on my coat came off
+next station	Next station
+next station	Change the station
+next station	Put on another station
+next station	I don't like this station
+next station	Try a different radio channel
+next station	Switch the radio station
+next station	Find me another station
+next station	Skip to the next station
+next station	Something else on the radio please
+next station	Move on to the following station
+next station	Flip to another channel on the radio
+next station	This station is boring, change it
+play the radio	Play the radio
+play the radio	Turn on the radio
+play the radio	Put the radio on
+play the radio	I feel like listening to the radio
+play the radio	Get the radio going
+play the radio	Let's have the radio on
+play the radio	Could you switch the radio on
+play the radio	Start up the radio
+play the radio	I want some live radio
+play the radio	Fire up the radio
+play the radio	Let me hear the radio
+play the radio	Some radio in the background would be nice
+play the radio	Have we got a radio
+turn off the radio	Turn off the radio
+turn off the radio	Radio off
+turn off the radio	Stop the radio
+turn off the radio	Kill the radio
+turn off the radio	No more radio
+turn off the radio	Switch that radio off
+turn off the radio	Shut the radio off
+turn off the radio	I've had enough of the radio
+turn off the radio	End the radio
+turn off the radio	Please silence the radio
+turn off the radio	Can you turn the radio off now
+turn off the radio	Cut the radio
+continue my podcast	Continue my podcast
+continue my podcast	Resume the podcast I was listening to
+continue my podcast	Go on with my podcast
+continue my podcast	Pick up my podcast where I stopped
+continue my podcast	Keep going with the podcast
+continue my podcast	Carry on with that podcast
+continue my podcast	Back to my podcast
+continue my podcast	Play the rest of my podcast
+continue my podcast	I want to finish my podcast
+continue my podcast	Put my podcast back on
+continue my podcast	Let's get back to the podcast
+continue my podcast	Start my podcast from where I left it
+continue my podcast	Finish that podcast episode for me
+continue my podcast	Return to the podcast
+continue my audiobook	Continue my audiobook
+continue my audiobook	Go on reading my audiobook
+continue my audiobook	Resume the audiobook
+continue my audiobook	Pick up the audiobook where we stopped
+continue my audiobook	Back to my audiobook
+continue my audiobook	Keep reading the audiobook
+continue my audiobook	Carry on with the audiobook
+continue my audiobook	I want to hear more of my audiobook
+continue my audiobook	Play the rest of my audiobook
+continue my audiobook	Put my audiobook back on
+continue my audiobook	Let's continue the audiobook
+continue my audiobook	Get back to the audiobook I was on
+play my favorite songs	Play my favorite songs
+play my favorite songs	Put on the songs I love
+play my favorite songs	Play something from my favorites
+play my favorite songs	I want to hear my favorite music
+play my favorite songs	Play my favourites
+play my favorite songs	Play the tracks I like most
+play my favorite songs	Start my favorite songs
+play my favorite songs	Let's hear my favorite tunes
+play my favorite songs	Play the songs I saved
+play my favorite songs	Give me my favorites
+play my favorite songs	Play music I love
+play my favorite songs	Put my favourite tracks on
+play my favorite songs	Play one of my favorite songs
+play my favorite songs	Shuffle through my favorites
+I love this song	I love this song
+I love this song	This song is great, save it
+I love this song	Add this song to my favorites
+I love this song	Remember this song for me
+I love this song	This is my new favorite song
+I love this song	Save this track to my favorites
+I love this song	I really like this song, keep it
+I love this song	Mark this song as a favorite
+I love this song	This tune is amazing, remember it
+I love this song	Put this song in my favorites
+I love this song	Keep this song for later
+I love this song	Favorite this track
+I love this song	I adore this song
+I love this song	Give this song a heart
+shuffle	Shuffle
+shuffle	Mix up the songs
+shuffle	Play the songs in random order
+shuffle	Turn shuffle on
+shuffle	Shuffle this playlist
+shuffle	Randomize the order of the tracks
+shuffle	I want the songs mixed up
+shuffle	Put it on shuffle
+shuffle	Play these in any order
+shuffle	Jumble the playlist
+shuffle	Shuffle my music
+shuffle	Don't play them in order
+repeat this song	Repeat this song
+repeat this song	Play this song on a loop
+repeat this song	Loop this track
+repeat this song	Keep playing this same song
+repeat this song	Put this song on repeat
+repeat this song	I want to hear this one over and over
+repeat this song	Repeat the track
+repeat this song	Again and again, this song
+repeat this song	Set this song to repeat
+repeat this song	Play this one non stop
+repeat this song	Keep this song looping
+repeat this song	Don't move on, repeat this one
+start this song over	Start this song over
+start this song over	Play this song from the beginning
+start this song over	Restart the track
+start this song over	Go back to the start of this song
+start this song over	From the top please, this song
+start this song over	Begin this song again
+start this song over	I missed the start of this song, play it again
+start this song over	Rewind to the beginning of the song
+start this song over	Take this song back to the start
+start this song over	Restart this song
+how much of this song is left	How much of this song is left
+how much of this song is left	How long until this song ends
+how much of this song is left	When does this song finish
+how much of this song is left	How many minutes are left in this track
+how much of this song is left	How long is left on this song
+how much of this song is left	Is this song almost over
+how much of this song is left	How far into the song are we
+how much of this song is left	How much longer is this track
+get me a taxi	Get me a taxi
+get me a taxi	I need a cab
+get me a taxi	Call me a cab
+get me a taxi	Book me a ride
+get me a taxi	Can you order an Uber
+get me a taxi	I need a ride home
+get me a taxi	Find me a taxi right now
+get me a taxi	I want to take a taxi
+get me a taxi	Order a cab for me
+get me a taxi	Get me a ride to the airport
+get me a taxi	Could you hail me a cab
+get me a taxi	I need someone to drive me home
+get me a taxi	Grab me an Uber
+order some food	Order some food
+order some food	I want takeaway tonight
+order some food	Let's get something delivered
+order some food	I'm hungry, order in
+order some food	Get me some takeout
+order some food	Can we order dinner in
+order some food	I want food delivered
+order some food	Order me something to eat
+order some food	Let's do delivery tonight
+order some food	I'd like to order takeout
+order some food	Find a place that delivers food
+order some food	No cooking tonight, order something
+find a restaurant near me	Find a restaurant near me
+find a restaurant near me	Where can I eat around here
+find a restaurant near me	I want to go out for dinner
+find a restaurant near me	Any good places to eat nearby
+find a restaurant near me	Suggest somewhere to eat
+find a restaurant near me	Where's a nice restaurant
+find a restaurant near me	Show me restaurants close by
+find a restaurant near me	Is there anywhere good to eat near here
+find a restaurant near me	Help me pick a restaurant for tonight
+find a restaurant near me	What restaurants are around
+find a restaurant near me	Find somewhere to have lunch
+find a restaurant near me	Recommend a place for dinner nearby
+what movies are playing near me	What movies are playing near me
+what movies are playing near me	What's on at the cinema
+what movies are playing near me	Which films are showing tonight
+what movies are playing near me	What's playing at the movies
+what movies are playing near me	Any good films in the cinema right now
+what movies are playing near me	Show me cinema times
+what movies are playing near me	I want to go to the movies
+what movies are playing near me	What can I watch at the cinema this weekend
+what movies are playing near me	Movie times please
+what movies are playing near me	What's showing in theaters
+what movies are playing near me	Which movies are out now
+what movies are playing near me	Are there any new films in theaters
+events near me	Events near me
+events near me	What's going on in town
+events near me	Is there anything fun happening around here
+events near me	Find something to do this weekend nearby
+events near me	What's on in my city
+events near me	Any concerts close by
+events near me	Are there festivals near here
+events near me	What can we do in town tonight
+events near me	Show me things happening nearby
+events near me	Anything interesting going on in the neighbourhood
+events near me	I'm looking for something to do in town
+events near me	Which events are coming up in my area
+how's the traffic	How's the traffic
+how's the traffic	Is there a lot of traffic
+how's the traffic	Are the roads busy
+how's the traffic	Will I get stuck in traffic
+how's the traffic	How do the roads look
+how's the traffic	Any traffic jams around
+how's the traffic	Is the traffic bad right now
+how's the traffic	Check the traffic for me
+how's the traffic	What's traffic like this morning
+how's the traffic	Are there any accidents on the road
+how's the traffic	How busy are the roads
+how's the traffic	Is my drive to work clear
+how's the traffic	Traffic report please
+how's the traffic	Any delays on the roads
+what's trending	What's trending
+what's trending	What are people talking about online
+what's trending	What's going viral
+what's trending	Show me the trending topics
+what's trending	What's hot on the internet today
+what's trending	Which topics are popular right now
+what's trending	What is everyone searching for
+what's trending	What's the big thing online today
+what's trending	Trending topics please
+what's trending	What's popular on Twitter now
+how's the stock market doing	How's the stock market doing
+how's the stock market doing	How are the markets today
+how's the stock market doing	Is the stock market up
+how's the stock market doing	Did stocks fall today
+how's the stock market doing	What are the markets doing
+how's the stock market doing	Is the Dow up or down
+how's the stock market doing	How did the stock market close
+how's the stock market doing	Give me a market update
+how's the stock market doing	Are stocks down today
+how's the stock market doing	How's Wall Street doing
+how's the stock market doing	What's the market like today
+how's the stock market doing	Check the stock market
+what's the weather today	Is it nasty outside
+what's the weather today	What's it like out there
+what's the weather today	Do I need a hat today
+what's the weather today	Is it stormy at the moment
+what's the weather today	Is it freezing out
+what's the weather today	Should I put on sunscreen or a coat
+what's the weather today	Is it warm enough for shorts
+what's the weather today	How hot will it get this afternoon
+what's the weather today	Is it a good day for the beach
+what's the weather today	Could I hang the washing outside today
+what's the weather today	Is it still raining
+what's the weather today	Will I need my umbrella this evening
+what's the weather today	Should I wear a sweater today
+what's the weather today	What are the conditions outside
+what's the weather today	Is it chilly out
+what's the weather today	Is it nice enough for a picnic today
+what lists do i have	Name all of my lists
+what lists do i have	Which lists did I make so far
+what lists do i have	What are my lists called
+what lists do i have	Tell me all the lists
+what lists do i have	Do I have some lists already
+what lists do i have	Go through the names of my lists
+tell me a joke	Humour me
+tell me a joke	A joke would be nice
+tell me a joke	Tell me something hilarious
+tell me a joke	Do you have a joke for me
+tell me a joke	Amuse me
+tell me a joke	I need a good laugh
+tell me a joke	Joke of the day please
+tell me a joke	Can you be funny
+chat	I heard this song at my cousin's wedding
+chat	The radio used to be how my grandma heard everything
+chat	I was stuck in traffic for two hours yesterday
+chat	My taxi driver told me his whole life story
+chat	Podcasts have changed how I spend my commute
+chat	We went to a restaurant last night and it was awful
+chat	I think the stock market is just gambling
+chat	That movie made me cry
+chat	I love songs that tell a story
+chat	The festival got cancelled because of rain
+chat	I used to work at a radio station
+chat	People drive so badly in this town
+chat	I ordered food an hour ago and it still isn't here
+chat	My brother loves audiobooks but I prefer paper
+chat	The traffic noise keeps me awake
+chat	Everyone keeps talking about that viral video
+chat	I never understood why people like shuffle
+chat	The cinema smells like popcorn and feet
+chat	I lost money on stocks once
+chat	Listening to the same song all day drives my roommate mad
+chat	My favorite songs are all from the nineties
+chat	Concerts are too loud for me these days
+chat	I hate taking taxis alone
+chat	I finished an amazing audiobook last week
+other	Play the song that was in the film we saw
+other	Get me a taxi to 14 Mill Road at six
+other	Book a table at Luigi's for four people
+other	Order two large pizzas and a cola from Mario's
+other	Find a vegan restaurant in Lisbon that opens late
+other	How long is the drive from Leeds to York
+other	What's the share price of Tesla
+other	Add this song to my gym playlist
+other	Which movies did that director make
+other	How far is the airport from here
+other	Play the third episode of that show about trains
+other	Who sings the song from the car advert
+other	Compare the price of a taxi and the train to the airport
+other	Tell me about the history of radio
+other	Why does traffic get worse when it rains
+other	Which festival is the biggest in Europe
+other	Explain how the stock market works
+other	Write a review of the restaurant we went to

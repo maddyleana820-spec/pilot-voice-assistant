@@ -163,6 +163,16 @@ class TimelyTests(Base):
     def test_schedule_words(self):
         self.assertEqual(everyday.clock_words("at seven thirty"),"at 7:30")
 
+    def test_news_traffic_and_events(self):
+        for said, wanted in {"show me the top news stories":"what's the news","Get me today's breaking news":"what's the news","what's going on in the world right now":"what's the news","give me updates on the election":"news about election",
+                             "are there any traffic delays":"how's the traffic","how heavy is the traffic now":"how's the traffic","show me upcoming concerts in Chicago":"events in chicago","what's going on in Boston this weekend":"events in boston",
+                             "what is happening in my area this weekend":None,"is there anything about air traffic control":None,"how is traffic measured":None,"write a news story about bees":None,"I have good news":None,"what's going on in Japan":None}.items():
+            found = wording.plainer(said)
+            if wanted:
+                self.assertIn(wanted,found,said)
+            else:
+                self.assertFalse([f for f in found if f.startswith(("what's the news","news about","how's the traffic","events"))],said)
+
 
 if __name__=="__main__":
     unittest.main()

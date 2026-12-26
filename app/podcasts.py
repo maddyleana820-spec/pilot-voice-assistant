@@ -254,7 +254,7 @@ def request(key):
     m = re.fullmatch(r"(?:play |start |go to |skip to )?(?:the )?(next|previous|last) (?:podcast )?(?:episode|chapter)(?: of (?:the|my) (?:podcast|book))?(?: please)?",key)
     if m and (playing() or prefs.get("listening")):
         return "episode",(1 if m[1]=="next" else -1,)
-    if re.fullmatch(r"(?:continue|resume|go on with|keep playing|carry on with|continue (?:playing|reading)|resume playing|play)(?: with)? (?:my|the|that|this) (?:last )?(?:podcast|audio ?book|book|episode)(?: where (?:i|we) (?:left off|stopped))?(?: please)?",key) and prefs.get("listening"):
+    if re.fullmatch(r"(?:continue|resume|go on with|keep playing|carry on with|continue (?:playing|reading)|resume playing|play)(?: with)? (?:my|the|that|this) (?:last )?(?:podcast|audio ?book|book|episode)(?: where (?:i|we) (?:left off|stopped))?(?: please)?",key) and (prefs.get("listening") or re.match(r"(?!play).*(?:podcast|audio ?book)",key)):
         return "listen_on",()
     if prefs.get("listening") and re.fullmatch(_PLAY+r"(?: (?:my|the|that|this))?(?: last(?: played)?)? (?:podcast|audio ?book|book)(?: (?:that )?i (?:was )?listen(?:ed|ing) to| (?:from )?where (?:i|we) (?:left off|stopped))?",key):
         return "listen_on",()

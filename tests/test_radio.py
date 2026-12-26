@@ -58,7 +58,7 @@ class RadioTests(unittest.TestCase):
         return what[0] if kind=="extra" else kind
 
     def test_while_it_plays(self):
-        self.assertNotEqual(self.name("next station"),"radio_next")
+        self.assertNotIn("radio",self.name("next"))
         with patch("radio.playing",return_value="Some FM"):
             for said, wanted in {"stop":"radio_stop","pause":"radio_stop","quiet":"radio_stop","next station":"radio_next","change the channel":"radio_next","what station is this":"radio_name"}.items():
                 self.assertEqual(self.name(said),wanted,said)

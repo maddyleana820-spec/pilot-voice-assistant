@@ -27,6 +27,7 @@
 - Places nearby, trains, flights, taxis, food, films, events and shares open on the right page; booking stays with you
 - Internet radio without another app: “Play jazz radio”, “Play BBC Radio 4”, “Next station”
 - Podcasts and free audiobooks that remember your place: “Play the podcast Science Friday”, “Continue my book”
+- The small request model knows 131 kinds of request, and news, traffic and events can be asked for in many more ways
 - Favorite songs: “I love this song”, then “Play my favorite songs”
 - An honest answer when asked to switch lamps or machines it isn't connected to
 - Shuffle, repeat, start over, jump forward or back, and how much of a song is left

@@ -236,6 +236,36 @@ def _facts(key):
     return None
 
 
+_LEAD = r"(?:(?:please |can you |could you |hey )*(?:tell me|show me|show|give me|get me|get|read me|read|bring up|pull up|check|find me|find|let me hear|let me know|update me on|catch me up on|fill me in on|i want|i need|i'd like|do you have|are there|is there|any|what are|what is|what's|what about) )?"
+_FILL = r"(?:(?:me|some|any|a|all|about|the|today's|this morning's|current|latest|most recent|recent|breaking|top|trending|main|big|hot|daily|important|world|morning|evening|new|live) )*"
+
+
+def _news(key):
+    if re.search(r"\b(?:write|post|email|letter|sensor|software|driver|windows|app|computer|laptop|feed|subscribe|stop|good news|bad news|fake news)\b",key):
+        return None
+    if re.fullmatch(_LEAD+_FILL+r"(?:news(?: stories| topics| updates?)?|headlines?|current affairs|world events)(?: (?:today|tonight|now|right now|please|updates?|of the (?:day|hour|week)|(?:of|from) (?:today|this (?:morning|week))|(?:in|around) the world|is it))*",key) or \
+       re.fullmatch(r"what(?:'s| is|s) (?:going on|happening|new)(?: today| right now| now)* (?:in|around) the world(?: today| right now| now)*",key):
+        return "what's the news"
+    m = re.fullmatch(_LEAD+_FILL+r"(?:news(?: stories)?|headlines?|updates?|stories|reports?) (?:on|about|regarding|concerning|from) (?:the )?(.{2,60}?)(?: (?:today|now|right now|please))*",key)
+    if m and not re.search(r"\b(?:me|my|you|your|it|this|that|him|her|them)\b",m[1]):
+        return f"news about {m[1]}"
+    return None
+
+
+def _near(key):
+    """Traffic, and what happens around here."""
+    if re.search(r"\btraffic\b",key) and re.match(r"(?:how|what|is|are|any|check|show|tell|give|look|update|current|see|find)\b",key) and not re.search(r"\b(?:lights?|cones?|site|website|web|air|ticket|law|police|rules?|yesterday|human|drugs?|internet|network|cause[sd]?|mean|stuck|measured|controlled|made)\b",key):
+        return "how's the traffic"
+    when = r"(?: (?:today|tonight|tomorrow|now|right now|this week|this weekend|on (?:friday|saturday|sunday)))"
+    evening = r" (?:tonight|this weekend)"
+    m = re.fullmatch(r"(?:"+_LEAD+r"|search for |list )(?:(?:the|any|some|an?|upcoming|latest|local|current|interesting|cultural|live|fun|free|cool|good) )*(?:events?|concerts?|festivals?|shows|gigs|activities|things to do)(?: (?:are |that are )?(?:happening|going on|coming up|on))?"+when+r"? (?:in|around|near|at) (?:the )?([a-z][a-z .'-]{2,30}?)(?: area)?"+when+r"?",key) or \
+        re.fullmatch(r"what (?:events|concerts) are (?:happening|going on|on) in ((?!the|my|this|here)[a-z][a-z .'-]{2,30}?)"+when+r"?",key) or \
+        re.fullmatch(r"what(?:'s| is) (?:happening|going on|on) in ((?!the|my|this|here)[a-z][a-z .'-]{2,30}?)"+evening,key)  # Without the evening, it is a question about the news.
+    if m:
+        return "events near me" if re.fullmatch(r"(?:me|here|my (?:area|city|town|neighbou?rhood)|town|city|neighbou?rhood|area)",m[1]) else f"events in {m[1]}"
+    return None
+
+
 def _money(name):
     return {"american dollar":"us dollar","american dollars":"us dollars","united states dollar":"us dollar","pound sterling":"pound","pounds sterling":"pounds","mexican peso":"peso","indian rupee":"rupee","indian rupees":"rupees","japanese yen":"yen","swiss franc":"franc"}.get(name,name)
 
@@ -267,5 +297,5 @@ def plainer(text):
     key = said.lower()
     if not key or len(key.split())>22:
         return []
-    found = [f(key) for f in (_alarm,_remind,_calendar,_lists,_time,_sound,_music,_facts,_post,_weather)]
+    found = [f(key) for f in (_alarm,_remind,_calendar,_lists,_time,_sound,_music,_facts,_post,_weather,_news,_near)]
     return [x for x in dict.fromkeys([said,*filter(None,found)]) if x.lower()!=text.lower().strip(" .!?,")]
