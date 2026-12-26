@@ -15,8 +15,10 @@ import agenda
 import around
 import basics
 import calm
+import chesstalk
 import clever
 import desk
+import errands
 import everyday
 import handy
 import leisure
@@ -38,7 +40,7 @@ from organizer import NUMBERS, TENS, number
 from outside import urlopen
 
 ONLINE = {"currency","time_in",*wordplay.ONLINE,*kitchen.ONLINE,*handy.ONLINE,*clever.ONLINE,*basics.ONLINE,*around.ONLINE,*timely.ONLINE}
-PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever,basics,planner,press,agenda,around,leisure,sticky,timely,player)  # Where the other do_ functions are.
+PARTS = (youtube,talents,tracker,wordplay,calm,tidy,desk,kitchen,handy,clever,basics,planner,press,agenda,around,leisure,sticky,timely,player,chesstalk,errands)  # Where the other do_ functions are.
 SWITCHES = queue.Queue()  # Menu entries to turn on or off, handled by the robot.
 SHOW = queue.Queue()  # ("pet", what it should do) or ("game", which one), also for the robot.
 
@@ -327,7 +329,7 @@ def play(text):
     if windows.ALSO.search(key) or re.search(r"\bwith me\b|\b(?:mode|disturb|lights?|headphones|captions|subtitles)$",key,re.I):
         return None
     m = re.fullmatch(r"play (?:me )?(?:the song |some |a song by |songs by |music by )?(.{2,80}?)(?: (?:on|in) (youtube|spotify)(?: music)?)?",key,re.I)
-    if m and not re.fullmatch(r"(?:(?:the |my |some |a |any )?(?:music|song|songs|video|something|anything|it|this|that|game|games|next(?! to\b)|previous|pause)(?: .*)?|with .+|.*\bgames?|dead|along|nothing|(?:back (?:the|my|what|that)|about) .+|(?:the|my|those|these) notes.*)",m[1],re.I):
+    if m and not re.fullmatch(r"(?:(?:the |my |some |a |any )?(?:music|song|songs|video|something|anything|it|this|that|game|games|next(?! to\b)|previous|pause)(?: .*)?|with .+|.*\bgames?|dead|along|nothing|nice(?: .*)?|(?:back (?:the|my|what|that)|about) .+|(?:the|my|those|these) notes.*)",m[1],re.I):
         return "play",(m[1],(m[2] or "youtube").lower())
 
 
@@ -459,7 +461,7 @@ def request(text):
     """(name, details) for one of these requests, or None."""
     t = re.sub(r"^(?:(?:please|can you|could you|would you|tell me)\s+)+|,? please$","",text.replace("’","'").strip().rstrip(".!?"),flags=re.I).strip()
     key = " ".join(t.lower().split())
-    found = sticky.request(t,key) or timely.request(t,key) or agenda.request(t,key) or planner.request(t,key) or around.request(t,key) or leisure.request(t,key) or calm.request(t,key) or youtube.request(text) or player.request(key) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key) or basics.request(t,key) or press.request(t,key)
+    found = sticky.request(t,key) or timely.request(t,key) or errands.request(t,key) or agenda.request(t,key) or planner.request(t,key) or around.request(t,key) or leisure.request(t,key) or calm.request(t,key) or youtube.request(text) or player.request(key) or talents.request(t,key) or about_pilot(key) or fun(key) or tracker.request(t,key) or tidy.request(t,key) or desk.request(t,key) or kitchen.request(t,key) or handy.request(t,key) or clever.request(t,key) or basics.request(t,key) or press.request(t,key)
     if found:
         return found
     m = re.fullmatch(r"(?:read|show|list|what are|check)(?: me)?(?: my| the| all my)? notes(?: (?:about|on) (.+))?|what did i (?:note|write down)(?: about (.+))?",key)

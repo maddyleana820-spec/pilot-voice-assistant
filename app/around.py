@@ -188,6 +188,8 @@ def _outlook(key):
     if not found:
         return None
     rest = (key[:found.start()]+key[found.end():]).strip(" ,")
+    if re.search(r" (?:is|was|were|are|like|than|because|so|very)\b",rest):
+        return None  # Something is told about the weather.
     m = re.fullmatch(r"(?:(?:tell me|show me|give me|check|what's|what is|what will|how's|how is|how will|will|is) )?(?:the )?(?:weather|forecast|it)(?: forecast| report)?(?: going to)?(?: be| rain| snow| look)?(?: like| nice| sunny)? (?:in|for|at) (?!the |an? |my |me\b)([^\d]{2,60})",rest)
     return ("weekend" if found[1]=="weekend" else "week",m[1]) if m else None
 

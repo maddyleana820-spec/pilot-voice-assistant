@@ -53,7 +53,7 @@ class UnderstandTests(Base,unittest.TestCase):
             self.assertEqual(understand.steps(said,"",answers(wrong)),[],said)
 
     def test_half_a_request_is_not_done(self):
-        self.assertEqual(understand.steps("turn it down and email Tom","",answers("volume down","order a pizza")),[])
+        self.assertEqual(understand.steps("turn it down and email Tom","",answers("volume down","paint the fence")),[])
 
     def test_plain_questions_skip_the_step(self):
         for text in ("why is milk white","tell me a joke","who is the president of France","hello"):

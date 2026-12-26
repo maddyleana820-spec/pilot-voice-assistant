@@ -9,6 +9,7 @@ from extensions import aliases
 import access
 import agenda
 import around
+import chesstalk
 import background
 import briefing
 import extras
@@ -505,6 +506,9 @@ class Dialogue:
     def _game_move(self, said):
         """A move in a game played by voice."""
         text, key = said.text, said.key
+        chess = chesstalk.request(said.plain)
+        if chess:
+            return "extra",chess
         if self.game_on():
             plain = said.plain
             if re.fullmatch(r"(?:please )?(?:stop|end|quit|exit|leave)(?: (?:the |this )?(?:game|quiz|playing))|(?:i )?(?:quit|give up)|i'm done|(?:let's )?stop playing|no more",plain):

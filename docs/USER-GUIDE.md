@@ -136,6 +136,9 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 - **At your desk.** "What color is under my mouse?", "Keep this window on top", "Save this layout as work", "Make a QR code for what I copied", "Tidy up my downloads", "Find duplicate files".
 - **Clipboard history and screen time** are off until you turn them on under **Privacy**. The history is only in memory and skips password managers. Screen time notes which app was in front and for how long, never what you did there.
 - **Texts and words.** Select text and say "Make this uppercase", "Sort these lines" or "Turn this into bullet points". Ask for spellings, meanings, rhymes, or the word of the day.
+- **Out and about.** “Find a restaurant near me”, “When is the next train to Berlin?”, “Get me a taxi”, “Flights to Rome”, “What movies are playing?”, “Events near me”, “Apple stock price” or “How's the traffic?” Pilot opens the right page, which sends your words to that site. Booking, ordering and posting are always up to you.
+- **Your songs.** Say “I love this song” while it plays, then “Play my favorite songs” any time. They are kept as a list on this computer.
+- **Chess by voice.** While the chess board is open, say “knight to f3”, “e2 to e4” or “castle”. Pilot tells you its answer. Also “Give me a hint” and “Take that move back”.
 - **Games.** Snake, Star Catcher, Pairs, Tic-tac-toe, 2048, Bricks, Four in a Row, Mines, Echo, Chess and Solitaire in a window. Twenty questions, capitals, sums, true or false, riddles, spelling bee, hangman, word chain and a quiz by voice.
 
 - **Sums and planning.** "Solve 2x plus 5 equals 15", "What's the average of 4, 8 and 15?", "Split Anna, Ben, Cara and Dan into two teams", "When it's 5 PM in London, what time is it here?" and "Make a packing list for a beach trip". The time in another city needs the internet.

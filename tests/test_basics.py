@@ -86,7 +86,7 @@ class ComputerTests(Base):
     def test_dark_mode(self):
         self.assertEqual(extras.request("switch to dark mode"),("theme",(True,)))
         self.assertEqual(extras.request("turn off dark mode"),("theme",(False,)))
-        self.assertIsNone(extras.request("turn on the light"))
+        self.assertEqual(extras.request("turn on the light"),("no_device",("light",)))  # A lamp, not the light theme.
         with patch("winreg.OpenKey"), patch("winreg.SetValueEx") as written, patch("basics.ctypes.windll.user32.SendMessageTimeoutW"):
             self.assertEqual(basics.do_theme(True),"Dark mode is on.")
         self.assertEqual([c.args[4] for c in written.call_args_list],[0,0])

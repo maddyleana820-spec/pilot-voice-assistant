@@ -7,6 +7,7 @@ from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QListWidget, QPushButton, QVBoxLayout, QWidget
 
 from cat import heart, paint_cat
+import chesstalk
 from gamekit import GOOD, LINE, SIDE, TEXT, Game
 import parlor
 import prefs
@@ -353,11 +354,16 @@ class Arcade(QWidget):
 
     def restart(self):
         self.game = GAMES[self.name]()
+        self.listen()
         self.help.setText(self.game.help)
         if self.isVisible():
             self.timer.start(self.game.rate)
         self.board.setFocus()
         self.show_points()
+
+    def listen(self):
+        """Chess moves can be said aloud while the board is open."""
+        chesstalk.GAME = self.game if self.name=="Chess" and self.isVisible() else None
 
     def show_points(self):
         best = prefs.get("best").get(self.name,0)
@@ -387,7 +393,9 @@ class Arcade(QWidget):
             pass
 
     def showEvent(self, event):
+        self.listen()
         self.timer.start(self.game.rate)
 
     def hideEvent(self, event):
+        chesstalk.GAME = None
         self.timer.stop()

@@ -32,6 +32,11 @@ class PlainerTests(Base):
         self.assertEqual(self.ask("make sound louder"),("auto",["volume up"]))
         self.assertEqual(self.ask("skip to next episode"),("auto",["next track"]))
 
+    def test_going_somewhere_cancels_nothing(self):
+        for said in ("take the bus home tomorrow","take the kids to school on monday"):
+            self.assertNotEqual((self.ask(said)[1] or ("",))[0],"event_drop",said)
+        self.assertEqual(self.ask("take the dentist appointment off my calendar")[1][0],"event_drop")
+
     def test_details_survive(self):
         self.assertFalse(self.ask("set a weekly meeting for friday nine am")[1][1][2])  # Not the whole day.
         self.assertEqual(self.ask("what is the weather in lagos for the coming week")[1],("sky",("week","lagos")))

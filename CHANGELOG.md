@@ -23,6 +23,10 @@
 - Your words appear next to the robot while you're still talking (Settings, Listening; needs a graphics card)
 - The small language model learned 17 new kinds of requests from 470 more sentences
 - Chess against Pilot and Solitaire in the games window; twenty questions by voice, where Pilot finds the animal you think of
+- Say your chess moves (“knight to f3”), and Pilot says its own; ask for a hint or take a move back
+- Places nearby, trains, flights, taxis, food, films, events and shares open on the right page; booking stays with you
+- Favorite songs: “I love this song”, then “Play my favorite songs”
+- An honest answer when asked to switch lamps or machines it isn't connected to
 - Shuffle, repeat, start over, jump forward or back, and how much of a song is left
 - Weather for the week or weekend in any city, and live traffic on a map
 - Names of other assistants before a request are ignored

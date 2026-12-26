@@ -1,5 +1,7 @@
 """Chess, Solitaire, twenty questions, and what is said to a music player."""
 import random
+import threading
+import time
 import unittest
 from unittest.mock import patch
 
@@ -13,7 +15,10 @@ import guessing
 import player
 import voicegames
 from dialogue import Dialogue
-from tabletop import HOMES, MATE, WASTE, Chess, Position, Solitaire, search
+from chessrules import MATE, Position, search, spoken
+from chessrules import square as square_name
+import chesstalk
+from tabletop import HOMES, WASTE, Chess, Solitaire
 
 app = QApplication.instance() or QApplication([])
 
@@ -87,6 +92,64 @@ class ChessTests(unittest.TestCase):
         game.now = placed({"K":"f6","Q":"g5","k":"h8"})
         game.play((square("g5"),square("g6"),""))
         self.assertIn("Stalemate",game.over)
+
+
+class SpokenChessTests(unittest.TestCase):
+    def setUp(self):
+        self.game = chesstalk.GAME = Chess()
+        self.addCleanup(setattr,chesstalk,"GAME",None)
+
+    def say(self, text):
+        """What Pilot answers, with the window's timer running in another thread."""
+        dialogue = Dialogue()
+        dialogue.wake = False
+        kind, what = dialogue.accept(text)
+        self.assertEqual((kind,what[0]),("extra","chess"),text)
+        stop = threading.Event()
+        def window():
+            while not stop.is_set():
+                self.game.step()
+                time.sleep(.001)
+        timer = threading.Thread(target=window)
+        timer.start()
+        try:
+            return extras.run(what)
+        finally:
+            stop.set()
+            timer.join()
+
+    def test_moves(self):
+        for said, wanted in {"e2 to e4":"e2e4","E four":"e2e4","pawn to d4":"d2d4","night to f3":"g1f3","knight f 3":"g1f3","Knight to see three.":"b1c3"}.items():
+            found = chesstalk.find(self.game.now,said.lower().strip("."))
+            self.assertEqual(["".join(map(square_name,m[:2])) for m in found],[wanted],said)
+        self.assertEqual(chesstalk.find(self.game.now,"queen to d5"),[])
+        for said in ("open spotify","what time is it","tell me about knights","play some music","a cup of tea"):
+            self.assertIsNone(chesstalk.find(self.game.now,said),said)
+        both = placed({"K":"e1","R":"a1 h1","N":"b1 f3","k":"e8"},rights="KQ")
+        self.assertEqual(len(chesstalk.find(both,"knight to d2")),2)
+        self.assertEqual(len(chesstalk.find(both,"knight f to d2")),1)
+        self.assertEqual([m[1] for m in chesstalk.find(both,"castle")],[square("g1")])  # The knight is in the way on the other side.
+
+    def test_a_game_aloud(self):
+        answer = self.say("Pilot, e2 to e4")
+        self.assertRegex(answer,r"^(?:Pawn|Knight) to [a-h][1-8]\.$")
+        self.assertEqual((self.game.now.board[square("e4")],self.game.now.white),("P",True))
+        self.assertIn("isn't possible",self.say("king to e8"))
+        self.assertIn("I'd play",self.say("give me a hint"))
+        self.assertIn("I played",self.say("whose turn is it"))
+        self.assertIn("gone",self.say("take that move back"))
+        self.game.step()
+        self.assertEqual(self.game.now.board[square("e4")],".")
+
+    def test_words_for_moves(self):
+        ready = placed({"K":"e1","P":"b7","k":"e8","r":"a8"})
+        move = (square("b7"),square("a8"),"q")
+        self.assertEqual(spoken(ready,move,ready.after(move)),"pawn takes a8 and becomes a queen, check")
+
+    def test_only_while_the_board_is_open(self):
+        chesstalk.GAME = None
+        self.assertIsNone(chesstalk.request("e2 to e4"))
+        self.assertIn("play chess",chesstalk.do_chess("hint"))
 
 
 class SolitaireTests(unittest.TestCase):

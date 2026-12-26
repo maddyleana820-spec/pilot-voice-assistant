@@ -97,12 +97,12 @@ def _calendar(key):
          re.fullmatch(r"(?:calendar invite for|set up|set|fix|arrange|organize|book|make|create|put|mark|schedule|add) (?P<what>(?:an? |my |the |our )?(?:[\w']+ ){0,4}(?:meeting|appointment|event|dinner|lunch|breakfast|party|visit|interview|exam|birthday|reservation|class)\b.*)(?P<when>)",key))
     if m and not re.search(r"\b(?:list|reminder|alarm|timer|note|playlist|every)\b|^(?:book|make) .*\b(?:flight|reservation|booking)\b",key):
         return _at_clock(f"add {re.sub(r'^(?:an? |the |my )?(?:calendar )?(?:event|entry) (?:for |called |named )?','',m['what'])} to my calendar{m['when']}")
-    m = re.fullmatch(r"(?:cancel|cancels|clear|delete|remove|erase|empty|wipe|take|get rid of)(?: up| off| away)? (?:all |everything |out )?(?:of )?(?:my |the |on my |in my |entire |whole )*(?:scheduled |calendar )*(?:calendar|schedule|events?|appointments|meetings|day)?(?: (?:of|from|in|on) (?:my |the |all )*(?:calendar|schedule|events))?(?: (?:of all events))?(?: (?P<day>"+_DAY+r"))?",key)
+    m = re.fullmatch(r"(?:cancel|cancels|clear|delete|remove|erase|empty|wipe|take(?= (?:off|away|.+ off)\b)|get rid of)(?: up| off| away)? (?:all |everything |out )?(?:of )?(?:my |the |on my |in my |entire |whole )*(?:scheduled |calendar )*(?:calendar|schedule|events?|appointments|meetings|day)?(?: (?:of|from|in|on) (?:my |the |all )*(?:calendar|schedule|events))?(?: (?:of all events))?(?: (?P<day>"+_DAY+r"))?",key)
     if m and re.search(r"\b(?:calendar|schedule|events|appointments|meetings|day)\b",key) and not re.search(r"\bnext (?:calendar )?event\b",key):
         return f"clear my calendar {m['day'] or ''}".strip()
     if re.fullmatch(r"(?:cancel|delete|remove)(?: my| the)? (?:next|upcoming) (?:calendar |scheduled )?(?:event|meeting|appointment)",key):
         return "cancel my next event"
-    m = re.fullmatch(r"(?:cancels?|clear|delete|remove|take)(?: off)? (?:my |the )?(.+?)(?: (?:from|off) (?:my |the )?(?:calendar|schedule|agenda))?(?: (?:for |on |at )?("+_DAY+r"))?(?: (?:from|off) (?:my |the )?(?:calendar|schedule|agenda))?",key)
+    m = re.fullmatch(r"(?:cancels?|clear|delete|remove|take(?= .+ (?:off|from)\b))(?: off)? (?:my |the )?(.+?)(?: (?:from|off) (?:my |the )?(?:calendar|schedule|agenda))?(?: (?:for |on |at )?("+_DAY+r"))?(?: (?:from|off) (?:my |the )?(?:calendar|schedule|agenda))?",key)
     if m and (m[2] or re.search(r"calendar|agenda|schedule",key)) and not re.search(r"\b(?:alarm|reminder|timer|list|note|email|plan)s?\b",m[1]):
         return f"cancel {m[1]} {m[2] or ''} on my calendar".replace("  "," ")
     return None
