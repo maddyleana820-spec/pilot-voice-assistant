@@ -32,6 +32,7 @@ Talk to a small robot on your desktop. It opens apps, plays music, writes emails
 | **Keeping track** | "I drank a glass of water" · "I spent 12 euros on lunch" · "Track reading as a habit" |
 | **Cooking and moving** | "Give me a recipe for pancakes" · "Next step" · "Start a 10 minute workout" |
 | **Finding out** | "Look into electric cars and tell me when you're done" · "What does this error mean?" |
+| **By phone** (needs Twilio) | "Call me" · "Call me at 5 PM" · "Call me and tell me the weather" |
 | **Websites** (add-on) | "Go to wikipedia.org and find out how tall the Eiffel Tower is" |
 | **Seeing and reading** (add-ons) | "What am I holding?" · "Copy the text from this window" |
 | **Smart home** | "Turn off the kitchen lights" · "Set the heating to 21 degrees" · "Is the front door locked?" |
@@ -85,13 +86,14 @@ It also has:
    | [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) | Seeing things and people through the camera | About 1 GB and a camera |
    | [CosyVoice](https://github.com/QwenAudio/CosyVoice) | Two more expressive voices | About 10 GB, [Git](https://git-scm.com), an NVIDIA card with 8 GB or more |
 
-   Lamps, heating and locks work through your own [Home Assistant](https://www.home-assistant.io). Connect it in Settings, under Smart home.
+   Lamps, heating and locks work through your own [Home Assistant](https://www.home-assistant.io). Connect it in Settings, under Smart home. Calls to your phone need your own paid [Twilio](https://www.twilio.com) account. See [Phone calls](docs/USER-GUIDE.md#phone-calls).
 
 More detail, tuning and troubleshooting are in the [user guide](docs/USER-GUIDE.md).
 
 ## Privacy
 
 - Listening, thinking, speaking and looking at the screen all happen on your computer.
+- The exception is phone calls, if you set them up: what is said during a call passes through Twilio and Cloudflare.
 - Pilot goes online only for things that need it, such as weather, news, radio, podcasts, looking up facts, videos and email you connect. Ask "What did you send online?" and it tells you which websites it contacted.
 - It asks before anything risky: sending email, shutting down, erasing data, opening a website it hasn't opened before, using the camera for the first time, unlocking a door, or pressing a button that buys or sends something on a website.
 - Settings, lists, memories and voice recordings are plain files in the `app` folder. They are listed in `.gitignore`, so they aren't committed by accident.
@@ -121,7 +123,7 @@ A small model trained on about 8,600 example sentences handles common requests s
 | Folder | What is in it |
 |---|---|
 | [`app`](app) | The program, its launchers and pictures. Start reading at `live.py` (the main loop) and `dialogue.py` (what a sentence means). |
-| [`tests`](tests) | 591 automatic tests. They need no microphone, models or internet. |
+| [`tests`](tests) | 606 automatic tests. They need no microphone, models or internet. |
 | [`docs`](docs) | The user guide, connecting accounts, and the older push-to-talk mode. |
 
 ## Limits

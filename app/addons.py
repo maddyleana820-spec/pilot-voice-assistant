@@ -21,7 +21,8 @@ TORCH = "https://download.pytorch.org/whl/"
 ALL = {"web":("Controls websites","about 20 MB","Playwright MCP","Apache 2.0"),
        "reader":("Copies text out of pictures and scans","about 1 GB","PaddleOCR","Apache 2.0"),
        "camera":("Sees things and people through the camera","about 1 GB","Ultralytics YOLO","AGPL 3.0"),
-       "cosyvoice":("Speaks with more feeling. Needs an NVIDIA card with 8 GB or more","about 10 GB","CosyVoice 3","Apache 2.0")}
+       "cosyvoice":("Speaks with more feeling. Needs an NVIDIA card with 8 GB or more","about 10 GB","CosyVoice 3","Apache 2.0"),
+       "phone":("Carries calls to your phone","55 MB","cloudflared","Apache 2.0")}
 
 
 class Trouble(Exception):
@@ -37,7 +38,7 @@ def installed(name):
 
 
 def missing(name):
-    return f"That needs {ALL[name][2]}, which isn't installed yet. Open my settings, then Add-ons, to add it."
+    return f"That needs {ALL[name][2]}, which isn't installed yet. Open my settings, then {'Phone' if name=='phone' else 'Add-ons'}, to add it."
 
 
 class Helper:
@@ -144,12 +145,35 @@ def _pip(name, *what):
     _run(python(name),"-m","pip","install","--disable-pip-version-check","--timeout","60","--retries","15",*what,folder=ROOT/name)
 
 
+TUNNEL = ("https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-windows-amd64.exe","6957105acaf646bd45a85f651057bde93738a7124dc41d6324f8abfe530a7264")
+
+
+def _tunnel(folder):
+    """Download Cloudflare's program and keep it only if it is exactly the expected one."""
+    import hashlib
+    import urllib.request
+    part, total = folder/"cloudflared.part", hashlib.sha256()
+    try:
+        with urllib.request.urlopen(TUNNEL[0],timeout=60) as source, part.open("wb") as target:
+            while block := source.read(1<<20):
+                target.write(block)
+                total.update(block)
+    except OSError:
+        raise SystemExit("The download stopped. Check your internet connection and run this again.") from None
+    if total.hexdigest()!=TUNNEL[1]:
+        part.unlink()
+        raise SystemExit("The downloaded file isn't the expected one, so it was deleted.")
+    part.replace(folder/"cloudflared.exe")
+
+
 def install(name):
     """Download one project into its own folder. Pilot itself isn't touched."""
     folder = ROOT/name
     folder.mkdir(parents=True,exist_ok=True)
     print(f"Adding {ALL[name][2]} ({ALL[name][3]}), {ALL[name][1]}")
-    if name=="web":
+    if name=="phone":
+        _tunnel(folder)
+    elif name=="web":
         npm = shutil.which("npm.cmd")
         if not npm:
             raise SystemExit("This one needs Node.js. Get the LTS version from https://nodejs.org, then run this again.")
@@ -193,6 +217,6 @@ def _cosyvoice(folder):
 
 
 if __name__ == "__main__":
-    wanted = [n for n in sys.argv[1:] if n in ALL] or [n for n in ALL if n!="cosyvoice"]
+    wanted = [n for n in sys.argv[1:] if n in ALL] or [n for n in ALL if n not in ("cosyvoice","phone")]
     for one in wanted:
         install(one)

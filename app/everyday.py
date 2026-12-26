@@ -496,7 +496,7 @@ def when(planned):
 def plan(planned, confirmed=False):
     what, seconds, days, hour, minute = planned
     _add("confirmed" if confirmed else "action",what,next_due(days,hour,minute,datetime.now()).timestamp() if days else time.time()+min(seconds,31536000),days)
-    return f"Okay, I'll {what} {when(planned)}."
+    return f"Okay, I'll {re.sub(r'\bme\b','you',what)} {when(planned)}."
 
 
 def snapshot():

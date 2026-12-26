@@ -22,6 +22,7 @@ import mail
 import mind
 import outside
 import pc
+import phone
 import practice
 from home import Home
 import prefs
@@ -60,7 +61,7 @@ QScrollBar:vertical {background:transparent; width:10px;}
 QScrollBar::handle:vertical {background:#2a3955; border-radius:5px; min-height:30px;}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {background:none; height:0;}
 """
-PAGES = ["Talk","Today","Media","Routines","General","Accessibility","Voice","Listening","Practice","Robot","Privacy","Alerts","Email","Smart home","Add-ons","Pet","Lists","Tracker","Memory","Speed","Help"]
+PAGES = ["Talk","Today","Media","Routines","General","Accessibility","Voice","Listening","Practice","Robot","Privacy","Alerts","Email","Smart home","Phone","Add-ons","Pet","Lists","Tracker","Memory","Speed","Help"]
 EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left · Set volume to 30 · How much battery is left? · Gaming mode"),
             ("Your day","Brief me · What's the weather tomorrow? · Remind me at 5 PM to call Emma · Wake me up at 7 · Focus for 25 minutes"),
             ("Lists","Add milk and eggs to my shopping list · What's on my shopping list? · Remove milk from my shopping list"),
@@ -70,6 +71,7 @@ EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left ·
             ("Diary and dates","Dear diary, today I went swimming · Read my diary from yesterday · How many days until Christmas?"),
             ("Quick answers","What's 15 percent of 80? · Convert 5 miles to kilometers · 50 dollars in euros · What time is it in Tokyo?"),
             ("Out and about","Find a restaurant near me · Trains to Berlin · Get me a taxi · Flights to Rome · What movies are playing? · Events near me · Apple stock price · How's the traffic?"),
+    ("Phone","Call me · Call me at 5 PM · Call me and tell me the weather · Goodbye"),
     ("Radio","Play the radio · Play jazz radio · Play BBC Radio 4 · Next station · What station is this? · Turn off the radio"),
     ("Podcasts and books","Play the podcast Science Friday · Previous episode · Skip ahead 2 minutes · Play the audiobook Treasure Island · Next chapter · Continue my book"),
     ("Your songs","I love this song · Play my favorite songs · Shuffle · Repeat this song · Skip forward 30 seconds"),
@@ -327,7 +329,7 @@ class Settings(Home,QWidget):
             QTimer.singleShot(0,new,lambda n=new,s=spot:n.verticalScrollBar().setValue(s))
 
     def turn(self, i):
-        if PAGES[i] in ("Today","Media","Routines","Accessibility","Privacy","Listening","Practice","Lists","Memory","Speed","Email","Smart home","Add-ons","Pet"):
+        if PAGES[i] in ("Today","Media","Routines","Accessibility","Privacy","Listening","Practice","Lists","Memory","Speed","Email","Smart home","Phone","Add-ons","Pet"):
             self.rebuild([PAGES[i]])
         if PAGES[i]!="Practice":
             self.stop_practice()
@@ -860,10 +862,60 @@ class Settings(Home,QWidget):
             smarthome.disconnect()
             self.rebuild(["Smart home"])
 
+    def page_phone(self):
+        page = Page("Phone","Say “call me” and Pilot rings your phone. You can then ask for anything you would ask here, and the answers come through the phone.")
+        if not addons.installed("phone"):
+            page.group("First, a small download")
+            page.row("cloudflared","A free program by Cloudflare, 55 MB. It lets Twilio reach Pilot, only while a call is going on.",button("Add",lambda:self.add_on("phone")),button("I've added it",lambda:self.rebuild(["Phone"])))
+        if phone.connected():
+            page.group("Connected")
+            page.row("Twilio","The sign-in, your number and the code are encrypted for this Windows account",button("Disconnect",self.drop_phone))
+            page.row("Try it","Twilio charges for the call",button("Call me now",lambda:self.live.ask("Call me")))
+            page.row("Try saying","Call me · Call me at 5 PM · In 20 minutes call me · Call me and tell me the weather. To end a call, say goodbye.")
+        else:
+            page.group("Connect Twilio")
+            page.row("1. A Twilio account","Get a phone number there that can make calls. In its Voice settings, under Privacy and Security, turn on the AI features. A trial account may only call numbers you have verified there.",button("Open Twilio",lambda:os.startfile("https://console.twilio.com/")))
+            said = hint("Pilot only ever calls the one number you enter here.")
+            fields = {}
+            for key, title, text, example, hidden in (("sid","2. Account SID","On the first page of Twilio's console","AC…",False),("token","3. Auth Token","Right below it. Treat it like a password.","Auth Token",True),
+                                                      ("number","4. Your Twilio number","With a plus and the country code","+1 555 010 0000",False),("mine","5. Your own phone","The number Pilot should call","+44 7700 900000",False),
+                                                      ("code","6. A code","4 to 8 digits. You type it on the phone before Pilot listens, so nobody else can use a call.","Code",True)):
+                field = QLineEdit(placeholderText=example)
+                field.setFixedWidth(260)
+                field.setAccessibleName(title[3:])
+                if hidden:
+                    field.setEchoMode(QLineEdit.Password)
+                fields[key] = field
+                page.row(title,text,field)
+            def connect():
+                values = [fields[key].text() for key in ("sid","token","number","mine","code")]
+                fields["token"].clear()
+                fields["code"].clear()
+                def job():
+                    answer = phone.connect(*values)
+                    if phone.connected():
+                        self.changed.emit("Phone")
+                    return answer
+                self.work(said,job)
+            page.row("","",button("Connect",connect,True))
+            page.card.addWidget(said)
+            page.card.addSpacing(8)
+        page.group("Good to know")
+        page.row("What it costs","Twilio charges your account. In the US this was 7 cents a minute for the conversation in December 2026, and the call itself may cost extra. A call ends after 15 minutes at most, and Pilot calls no more than 20 times a day.")
+        page.row("Privacy","Unlike the rest of Pilot, a call goes over the internet. What you both say passes through Twilio and Cloudflare. Pilot still thinks on this computer, which has to be on and awake.")
+        return page
+
+    def drop_phone(self):
+        if QMessageBox.question(self,"Pilot","Disconnect Twilio? Pilot forgets the token, your number and the code.")==QMessageBox.Yes:
+            phone.disconnect()
+            self.rebuild(["Phone"])
+
     def page_addons(self):
         page = Page("Add-ons","Bigger open-source projects that give Pilot more abilities. Each one is a separate download in its own folder, and everything they do stays on this computer.")
         says = {"web":"Go to wikipedia.org and find out how tall the Eiffel Tower is","reader":"Copy the text from this picture","camera":"What am I holding?","cosyvoice":"Use the Cosy voice"}
         for name, (what,size,project,license) in addons.ALL.items():
+            if name not in says:
+                continue  # It belongs to the Phone page.
             page.group(project)
             if addons.installed(name):
                 page.row(what,f"Installed. Say: {says[name]}")

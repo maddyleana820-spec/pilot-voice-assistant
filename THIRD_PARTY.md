@@ -18,6 +18,7 @@ This is a summary, not legal advice. The licence that comes with each part is th
 | [comtypes](https://github.com/enthought/comtypes) | Pressing buttons by name | MIT |
 | [pycaw](https://github.com/AndreMiras/pycaw) | The volume of one app | MIT |
 | [segno](https://github.com/heuer/segno) | QR codes | BSD |
+| [websockets](https://github.com/python-websockets/websockets) | Phone calls | BSD |
 | NVIDIA CUDA libraries | Graphics card support | NVIDIA's own terms |
 
 **If you repackage Pilot** as an installer together with the GPL parts, the whole package has to follow the GPL, including offering the source. Remove those parts first if you don't want that.
@@ -32,6 +33,7 @@ This is a summary, not legal advice. The licence that comes with each part is th
 | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) and its models | Text in pictures | Apache 2.0 |
 | [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) and its models | Camera | **AGPL 3.0**, or a paid licence from Ultralytics |
 | [CosyVoice](https://github.com/QwenAudio/CosyVoice) and Fun-CosyVoice3-0.5B, with [Matcha-TTS](https://github.com/shivammehta25/Matcha-TTS) (MIT) | Voices | Apache 2.0 |
+| [cloudflared](https://github.com/cloudflare/cloudflared) | Carries phone calls | Apache 2.0 |
 | [Home Assistant](https://github.com/home-assistant/core) | Smart home. Pilot only talks to the one you run | Apache 2.0 |
 
 **The AGPL is strict.** `app/addon_camera.py` uses YOLO, so that file is under the [AGPL 3.0](https://www.gnu.org/licenses/agpl-3.0.html) too, unlike the rest of Pilot. If you offer something with YOLO in it to others, also over a network, you have to offer its source. For a closed product, leave the camera add-on out or buy a licence from Ultralytics.
@@ -59,6 +61,7 @@ The user guide mentions a listening model with extra training on [SLURP](https:/
 | [TheMealDB](https://www.themealdb.com/api.php) | Recipes | Uses the shared test key, which is for development and education. Get your own key before you publish an app with it |
 | [Cloudflare speed test](https://speed.cloudflare.com/) | Internet speed | Only when you ask for a speed test |
 | [Datamuse](https://www.datamuse.com/api/) | Word meanings and rhymes | Free within limits |
+| [Twilio](https://www.twilio.com/en-us/legal/tos) and [Cloudflare quick tunnels](https://try.cloudflare.com/) | Phone calls | Your own paid Twilio account. Quick tunnels are meant for testing and come without a guarantee |
 | Wikipedia, Wikivoyage | Facts | CC BY-SA |
 | Google News, YouTube, Gmail | News, videos, email | Google's terms |
 

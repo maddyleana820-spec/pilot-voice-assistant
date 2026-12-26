@@ -2,6 +2,7 @@
 
 ## Coming next
 
+- **Pilot can call your phone** through your own Twilio account: "call me", "call me at 5 PM", "call me and tell me the weather". You type a code first, then ask for anything as usual. Tried with a stand-in for Twilio through a real tunnel, not yet with a real call
 - With only one language model installed, Pilot uses that one, whatever the setting says
 
 ## 1.3.0 (26 December 2026)

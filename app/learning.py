@@ -715,7 +715,7 @@ def manage(text):
     m = re.fullmatch(r"(?:please )?(?:remember|don't forget) (?:that )?((?:i|i'm|i've|my|we|our)\b.+)|(?:please )?remember that (.+)",t,re.I)
     if m:
         return add_fact(m[1] or m[2])
-    m = re.fullmatch(r"(my name is (?!hard|easy|so|very|too|not|on|in|really|difficult|long|short|the|always|never|often|also)[\w' -]{2,40}|call me [\w' -]{2,40})",t,re.I)
+    m = re.fullmatch(r"(my name is (?!hard|easy|so|very|too|not|on|in|really|difficult|long|short|the|always|never|often|also)[\w' -]{2,40}|call me (?!and\b)[\w' -]{2,40})",t,re.I)
     if m and not re.search(r"\b(?:when|at|in|a|later|back)\b",t,re.I):
         import planner
         return planner.do_set_name(m[1][8:].strip().title()) if m[1].lower().startswith("call me") else add_fact(m[1])

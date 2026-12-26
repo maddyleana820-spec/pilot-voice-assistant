@@ -42,6 +42,7 @@ import fixes
 import learning
 import mind
 import papers
+import phone
 import agenda
 import pc
 import planner
@@ -170,6 +171,7 @@ class Live:
         self.dialogue.noisy = self.noisy
         youtube.allowed = lambda:self.dialogue.online
         youtube.sounding = self.sounding
+        phone.heard = lambda text:self.typed.put(text)
         self.reports = {}  # What a command found out, such as the battery level.
         self.caption = ("","",0)  # Who said it, the text and when. Shown by the robot, never saved.
         self.last_frame = None
@@ -473,6 +475,8 @@ class Live:
                     frame = self.next_frame()
                 except queue.Empty:
                     continue
+                if phone.line():
+                    continue  # The user is on the phone, so nobody in the room is talking to Pilot.
                 power = rms(frame)
                 if not speech:
                     frames.append(frame)
@@ -621,6 +625,9 @@ class Live:
 
     def speak(self, text, generation, speaker=None, force=False):
         # Text is a phrase, a streamed Reply or ready audio. Alarms use force to sound while muted.
+        line = phone.line()
+        if line and not isinstance(text,np.ndarray):
+            return self.speak_on_phone(line,text)
         if isinstance(text,youtube.Quiet):
             self.show("pilot",text)
             return False
@@ -761,6 +768,20 @@ class Live:
             if interrupted:
                 self.subtitle = ("",0,0)
 
+    def speak_on_phone(self, line, text):
+        """During a call the answer goes there, and the speakers stay silent."""
+        reply = text if isinstance(text,Reply) else None
+        self.state = "speak"
+        def source():
+            for phrase, _ in reply.phrases():
+                reply.first_phrase = reply.first_phrase or time.monotonic()
+                yield phrase
+        try:
+            return line.say(source(),reply.played.append) if reply else line.say(phrases(str(text)))
+        finally:
+            if reply:
+                reply.cancel()
+
     def acknowledge(self, actions):
         """A short spoken answer for what was just done. Pointer movements stay silent."""
         said = []
@@ -898,7 +919,7 @@ class Live:
 
     async def deliver(self, item, generation):
         try:
-            if item.rings:
+            if item.rings and not phone.line():
                 text = await self.ring(item,generation)
             else:
                 text = None
@@ -1201,7 +1222,7 @@ class Live:
             if gen != self.generation:
                 d.sleep()
             elif d.pending:
-                d.confirm_by = time.monotonic() + 12
+                d.confirm_by = time.monotonic() + (25 if phone.line() else 12)
 
     def load_apps(self):
         load_shortcuts()

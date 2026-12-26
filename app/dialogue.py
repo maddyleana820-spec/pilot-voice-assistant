@@ -61,7 +61,7 @@ DICTATION = 120  # Seconds of silence after which dictation ends by itself.
 PAGES = {"today":"Today","routine":"Routines","routines":"Routines","practice":"Practice","voice practice":"Practice","voice":"Voice","voices":"Voice","sound":"Voice","microphone":"Listening","mic":"Listening","listening":"Listening","robot":"Robot","privacy":"Privacy","accessibility":"Accessibility","memory":"Memory","list":"Lists","lists":"Lists",
          "email":"Email","gmail":"Email","mail":"Email","pet":"Pet","cat":"Pet","game":"Pet","games":"Pet","tracker":"Tracker","habit":"Tracker","habits":"Tracker","email account":"Email","email accounts":"Email",
          "alert":"Alerts","alerts":"Alerts","notification":"Alerts","notifications":"Alerts",
-         "smart home":"Smart home","home assistant":"Smart home","add-ons":"Add-ons","add-on":"Add-ons","add ons":"Add-ons","addons":"Add-ons","addon":"Add-ons"}
+         "smart home":"Smart home","home assistant":"Smart home","add-ons":"Add-ons","add-on":"Add-ons","add ons":"Add-ons","addons":"Add-ons","addon":"Add-ons","phone":"Phone","phone call":"Phone","phone calls":"Phone"}
 SEND = re.compile(r"(?:(?:yes|yeah|yep|yup|sure|okay|ok|confirm|please|do it|go ahead|send it|send that|send the email|absolutely|definitely|now|that's right|correct)[ ,.!]*)+")
 SUGGEST = re.compile(r"(?:(?:do you have |have you got |got |give me )?(?:any |some |a |an )?(?:suggestions?|ideas?|recommendations?)(?: for me)?|(?:please )?(?:suggest|recommend)(?: me)? (?:something|things|anything)(?: to do)?|"
                      r"what (?:do you suggest|should i do(?: now| next)?)|i'm (?:so |really |a bit )?bored|entertain me)")

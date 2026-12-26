@@ -3,7 +3,7 @@ cd /d "%~dp0"
 if not defined PILOT_PYTHON set "PILOT_PYTHON=%~dp0.venv\Scripts\python.exe"
 if not exist "%PILOT_PYTHON%" goto setup
 echo This adds bigger open-source projects to Pilot. Each gets its own folder in addons.
-echo Names: web, reader, camera, cosyvoice. Without a name, the first three are added.
+echo Names: web, reader, camera, cosyvoice, phone. Without a name, the first three are added.
 "%PILOT_PYTHON%" -B addons.py %* || goto fail
 echo Done. Close Pilot from its menu and start it again.
 pause

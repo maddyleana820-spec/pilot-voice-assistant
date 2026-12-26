@@ -241,6 +241,20 @@ These four are add-ons. Install them with `Add-Features.cmd` or in Settings, und
 
 **The Cosy voices.** "Use the Cosy voice" or "use the Cosmo voice". They need an NVIDIA card, about a minute to get ready, and then two to four seconds for each sentence, so the usual voices answer sooner. They also use about 3.5 GB of graphics memory next to the language model. While they get ready, and whenever the card is too busy, Luna or Leo speaks instead.
 
+## Phone calls
+
+Say "call me" and Pilot rings your phone. Type your code, then ask for anything you would ask at the computer. The answers come through the phone, and anything risky still needs a yes. Say "goodbye" to end the call. "Call me at 5 PM", "in 20 minutes call me" and "call me and tell me the weather" work too.
+
+It takes some setting up, in Settings under **Phone**:
+
+1. Add the small download, Cloudflare's program cloudflared (55 MB).
+2. Make your own [Twilio](https://www.twilio.com) account and get a phone number there that can make calls. In its Voice settings, under Privacy and Security, turn on the AI features. A trial account may only call numbers you have verified there.
+3. Enter the Account SID, the Auth Token, both phone numbers and a code of 4 to 8 digits. They are encrypted for your Windows account.
+
+- **It costs money.** Twilio charges your account. In the US this was 7 cents a minute for the conversation in December 2026, and the call itself may cost extra. A call ends after 15 minutes at most, and Pilot places no more than 20 a day.
+- **It goes over the internet.** What you both say passes through Twilio and Cloudflare. Thinking still happens on your computer, which has to be on and awake.
+- Pilot only calls the one number you entered. You can't ring Pilot. English only.
+
 ## Smart home
 
 Pilot controls lamps, plugs, fans, blinds, heating, locks, robot vacuums and scenes through [Home Assistant](https://www.home-assistant.io), a free program you run at home. In Settings, open **Smart home**, enter its address and paste a long-lived access token. The token is encrypted for your Windows account.

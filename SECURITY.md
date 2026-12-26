@@ -10,4 +10,5 @@ Please report security problems privately, through **Security, Report a vulnerab
 - **Pilot acts with your Windows permissions.** It asks first for risky things, such as sending email, shutting down, opening a new website or erasing data.
 - **Your data is stored unencrypted** in the `app` folder: lists, notes, diary, memories and practice recordings. Keep that folder private. Email sign-ins are encrypted for your Windows account.
 - **Text from outside is not trusted.** Web pages, emails and the screen are read and summarized, and are not treated as commands.
+- **Phone calls open a way in, only during a call.** Twilio reaches Pilot through a Cloudflare tunnel at a random address that works once. Pilot also checks that it is the call it just placed, and listens to nothing until your code was typed. Whoever has your unlocked phone and the code can use Pilot. Twilio's request signature is not checked.
 - **Tool servers** you add in `connections.json` can do whatever your account can do. Add only ones you trust.
