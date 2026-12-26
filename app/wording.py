@@ -316,6 +316,13 @@ _EVERYDAY = tuple((re.compile(said),known) for said, known in (
     (r"what (?:do|did) (?:i|we) (?:need|have|want) to (?:buy|get)(?: (?:at|from) the (?:shop|store|supermarket|market))?","what's on my shopping list"),
     (r"what year (?:is it|are we in)|which year is it","what's today's date"),
     (r"(?:start )?record(?:ing)? (?:my|the|this) screen","record my screen"),
+    (r"full volume|(?:set |turn )?(?:the )?volume (?:to |up to )?(?:the )?(?:max|maximum|full)|volume all the way up","set volume to 100"),
+    (r"(?:put|set) (?:it|the sound|the volume) (?:on|to) mute","mute"),
+    (r"(?:increase|raise|turn up) (?:the )?brightness (?:a (?:bit|little)|slightly)","raise the brightness"),
+    (r"(?:decrease|reduce|lower|turn down) (?:the )?brightness (?:a (?:bit|little)|slightly)","lower the brightness"),
+    (r"(?:maximi[sz]e|enlarge) (?:this|the|my)(?: window)?","maximize window"),
+    (r"what(?:'s| are| is) (?:my |the )?(?:tasks?|to-?dos?)(?: (?:for )?(?:today|now))?|what (?:do|should) i (?:have|need) to do(?: today)?","what's on my to do list"),
+    (r"where(?:'s| is| are) (?:my |the )?downloads(?: folder)?|where did (?:my|the) downloads? go","open the downloads folder"),
     (r"scroll (?:down|further down) (?:a (?:bit|little)|more|further)","scroll down"),
     (r"scroll (?:up|further up) (?:a (?:bit|little)|more|further)","scroll up"),
     (r"paste (?:it|this|that)(?: (?:here|in here|in there|there))?","paste"),
@@ -343,6 +350,15 @@ def _everyday(key):
     m = re.fullmatch(r"(?:we're|we are|i'm|i am|we've run|i've run|we ran|i ran) (?:almost |nearly )?out of (?!here|time|breath|office|town|money|ideas?|control|battery|space|memory|luck|patience|the|my|order)([a-z][a-z ]{1,24})",key)
     if m:
         return f"add {m[1]} to my shopping list"
+    m = re.fullmatch(r"(?:put|move|snap) (.{2,25}?) (?:on|to) the (left|right)(?: side)?,? and (?:put |move |snap )?(.{2,25}?) (?:on|to) the (left|right)(?: side)?",key)
+    if m and m[2]!=m[4]:
+        return f"put {m[1]} on the {m[2]}, put {m[3]} on the {m[4]}"
+    m = re.fullmatch(r"(?:calculate |what(?:'s| is) )?(\d+(?:\.\d+)?) into (\d+(?:\.\d+)?)",key)  # In India, "into" means times.
+    if m:
+        return f"{m[1]} times {m[2]}"
+    m = re.fullmatch(r"(?:the |what's the |live |latest )*((?:cricket|football|ipl|match|game) scores?|gold (?:price|rate)|silver (?:price|rate)|petrol (?:price|rate))(?: today| now)?",key)
+    if m:
+        return "search google for "+m[1]
     m = re.fullmatch(r"(?:did|have) (?:i|we) (?:add|added|put) (?!too\b|enough\b|on\b|it\b|that\b|this\b|him\b|her\b|them\b|you\b|my\b|in\b)([a-z]+(?: [a-z]+)??)(?: (?:to|on) (?:the|my) (?:shopping )?list)?(?: already| yet)?",key)
     if m:
         return f"is {m[1]} on my shopping list"

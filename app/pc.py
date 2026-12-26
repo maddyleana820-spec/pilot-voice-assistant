@@ -76,7 +76,7 @@ def request(text):
         if m[1] in ("minimize","minimise","maximize","maximise","switch to","bring up") or windows.match(m[2],windows.windows())[0]:  # "Show" and "hide" have many other meanings.
             return "window",verb,m[2]
     m = re.fullmatch(r"(?:snap|put|move|dock) (?:the |my )?(.{2,40}?)(?: (?:app|window))? (?:to|on|onto) (?:the )?(left|right)(?: (?:side|half))?(?: of (?:the|my) screen)?",key)
-    if m and m[1] not in ("window","this","it","this window","mouse","cursor","pointer","yourself"):
+    if m and " on the " not in m[1] and m[1] not in ("window","this","it","this window","mouse","cursor","pointer","yourself"):
         return "window",m[2],m[1]
     m = re.fullmatch(r"is (.{2,40}) (?:open|running)(?: right now)?",key)
     if m:

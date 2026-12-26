@@ -212,6 +212,11 @@ class TimelyTests(Base):
                            "bluetooth off":("extra",("switch_page",("bluetooth",))),"open Chrome and go to YouTube":("auto",["open youtube"]),"start recording my screen":("auto",["record screen"]),
                            "make a note buy a gift for Dad":("tool",("save_note",{"text":"buy a gift for Dad"}))}.items():
             self.assertEqual(self.ask(said),want,said)
+        for said, want in {"put chrome on the left and word on the right":("routine",("",["put chrome on the left","put word on the right"])),"full volume":("tool",("set_volume",{"percent":100})),
+                           "maximise this window":("auto",["maximize window"]),"what are my tasks for today":("extra",("todo",())),"calculate 45 into 12":("extra",("sum",("45 * 12",))),"gold price":("extra",("site_search",("google","gold price"))),
+                           "where is my Downloads folder":("auto",["open downloads"]),"put it on mute":("auto",["mute"])}.items():
+            self.assertEqual(self.ask(said),want,said)
+        self.assertEqual(self.ask("put chrome on the left"),("pc",("window","left","chrome")))
         for said in ("we're out of time","I'm out of breath","did I add too much salt to the soup, it tastes odd","did I put on weight","did I add too much"):
             self.assertEqual(self.ask(said)[0],"ask",said)
         for said in ("I had surgery for 3 hours","I can't hear you when the train passes, what should I do","my friend's laptop is slow, which one should they buy","why is the music in cinemas too loud","I got married for love","I had a dog for 10 years"):

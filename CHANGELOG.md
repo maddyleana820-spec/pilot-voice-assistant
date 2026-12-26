@@ -4,7 +4,8 @@
 
 - "Stop the music" only ever stops. Before, it could start a paused song
 - Honest, instant answers about itself: its name, who made it, and that it can't make phone calls or draw
-- About 45 everyday wordings get a direct answer instead of waiting for the language model, such as "it's too loud", "my laptop is slow", "skip this one", "tell me my day" and "add eggs to the list"
+- "Put Chrome on the left and Word on the right" moves both windows
+- About 55 everyday wordings get a direct answer instead of waiting for the language model, such as "it's too loud", "my laptop is slow", "skip this one", "tell me my day" and "add eggs to the list"
 
 ## 1.2.0 (26 December 2026)
 
