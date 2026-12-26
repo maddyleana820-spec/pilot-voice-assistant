@@ -335,6 +335,8 @@ def request(t, key):
     if re.fullmatch(r"when(?:'s| is) (?:the )?(?:next )?full moon",key):
         return "moon",(True,)
     m = re.fullmatch(r"(?:when(?:'s| is| does)|what time(?:'s| is| does)) (?:the )?(sunrise|sunset|sun (?:rises?|sets?|come up|go down|coming up|going down))(?: today| tonight| tomorrow)?|(sunrise|sunset)(?: time)?(?: today| tomorrow)?",key)
+    if re.fullmatch(r"(?:when|what time) (?:does|will) it (?:get|be) (?:dark|light)(?: outside)?(?: today| tonight| tomorrow)?|(?:is it|will it|is it going to) (?:going to )?(?:be|get) (?:dark|light)(?: outside)? (?:by|at|before) [a-z\d: ]{1,12}",key):
+        return "sun",("sunrise" if re.search(r"\blight\b",key) else "sunset",*((1,) if key.endswith("tomorrow") else ()))
     if m:
         said = m[1] or m[2]
         return "sun",("sunrise" if re.search("rise|up",said) else "sunset",*((1,) if key.endswith("tomorrow") else ()))

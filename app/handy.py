@@ -272,7 +272,7 @@ def request(t, key):
     if m and not re.search(r"\b(?:sun|moon|earth|mars|star|planet|galaxy|jupiter|venus|saturn)\b",key):
         a, b = (m[1],m[2]) if m[1] else (m[3],m[4])
         return "far",(a,"" if re.fullmatch(r"(?:here|me|us|home|my (?:home|city|place))",b) else b)
-    m = re.fullmatch(r"how far(?: away)? is (?!it\b|that\b|this\b|the\b|my\b|too\b)([a-z][a-z .,'-]{2,40}?)(?: from here| from me| away)?",key)
+    m = re.fullmatch(r"how far(?: away)? is (?!it\b|that\b|this\b|the\b|my\b|too\b|he\b|she\b|your\b|our\b|his\b|her\b|their\b|a\b|an\b|one\b)([a-z][a-z .,'-]{2,40}?)(?: from here| from me| away)?",key)
     if m and not re.search(r"\b(?:sun|moon|earth|mars|star|planet|jupiter|venus|saturn|space)\b",key):
         return "far",(m[1],"")
     m = re.fullmatch(r"how long (?:does it take|will it take|would it take|do i need|is the drive)?(?: to (?:drive|go|ride|cycle|walk|travel))? ?(?:does |for )?([\d,.]+|[a-z]+) ?(?:km|kilometers|kilometres|miles)(?: take)? (?:at|with|going) ([\d.]+|[a-z]+) ?(?:km|kilometers|kilometres|miles|kmh|mph|km/h)?(?: ?(?:per|an|/) ?(?:hour|h))?",key)

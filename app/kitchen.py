@@ -126,7 +126,8 @@ def do_shop():
 
 def request(t, key):
     m = re.fullmatch(r"(?:(?:give|find|get|show|read|i need|i want|look for|search for|do you have|have you got)(?: me)?(?: a| the| some| any)?(?: good| easy| simple| quick)* )?(?:the )?recipes? (?:for|of) (?:a |an |some |the )?([a-z][a-z' -]{1,40})",key) or re.fullmatch(
-        r"(?:give|find|get|show|read)(?: me)? (?:a |an |the )?([a-z][a-z' -]{1,40}?) recipe",key) or re.fullmatch(r"how (?:do|can|should) (?:i|you|we) (?:cook|bake) (?:a |an |some |the )?([a-z][a-z' -]{1,40})",key)
+        r"(?:give|find|get|show|read)(?: me)? (?:a |an |the )?([a-z][a-z' -]{1,40}?) recipe",key) or re.fullmatch(r"how (?:do|can|should) (?:i|you|we) (?:cook|bake) (?:a |an |some |the )?([a-z][a-z' -]{1,40})",key) or re.fullmatch(
+        r"(?:i'm|i am) (?:hungry for|craving|in the mood for) (?:a |an |some )?([a-z][a-z' -]{1,30}?),? (?:and )?how (?:is it made|do i (?:make|cook|bake) (?:it|one|some|that))",key)
     if m and not re.fullmatch(r"random|new|good|easy|simple|quick|nice|dinner|lunch|breakfast|something|this|that|it|different|the ingredients",m[1]):
         return "recipe",(m[1],)
     if re.fullmatch(r"(?:give|find|show|tell|suggest)(?: me)? (?:a |some )?(?:random |new |good |easy |nice |different )?recipe(?: idea)?|(?:give me|do you have|i need|any)(?: an?| some| any)? (?:idea|ideas|suggestion|suggestions) (?:for|on) (?:dinner|lunch|what to cook|cooking)(?: tonight| today)?|"

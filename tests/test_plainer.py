@@ -192,6 +192,13 @@ class TimelyTests(Base):
         self.assertEqual(self.ask("close call of duty"),("close","call of duty"))
         self.assertEqual(self.ask("google pizza near me")[0] in ("search","extra"),True)
 
+    def test_loosely_worded_questions(self):
+        for said, want in {"I'm hungry for lasagna, how is it made":("recipe",("lasagna",)),"how far away is Bangalore":("far",("bangalore","")),
+                           "is it going to be dark by six":("sun",("sunset",)),"what time will it be light tomorrow":("sun",("sunrise",1))}.items():
+            self.assertEqual(self.ask(said),("extra",want),said)
+        for said in ("how far away is she","how far is a mile","is it dark by nature","I'm in the mood for love"):
+            self.assertEqual(self.ask(said)[0],"ask",said)
+
     def test_questions_about_a_list(self):
         extras.do_list_add("shopping","milk, two eggs and bread")
         for said, wanted in {"Is milk on my shopping list?":"Yes, milk is on","Did I add eggs to the shopping list?":"Yes, two eggs is on","Is there any rice on my shopping list?":"No, rice isn't on","How many things are on my shopping list?":"There are 3 things",
