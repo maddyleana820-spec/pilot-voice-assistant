@@ -97,7 +97,7 @@ def model():
         try:
             conn.request("GET","/api/tags")
             installed = {m["name"] for m in json.load(conn.getresponse())["models"]}
-            _model = next((name for name in order() if name in installed),PREFERRED[-1])
+            _model = next((name for name in (*order(),*PREFERRED) if name in installed),PREFERRED[-1])
         except (OSError,ValueError,KeyError,http.client.HTTPException):
             return PREFERRED[-1]  # Ask again next time, Ollama may still be starting.
         finally:

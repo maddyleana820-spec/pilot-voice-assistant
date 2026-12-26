@@ -1,5 +1,9 @@
 # Changelog
 
+## Coming next
+
+- With only one language model installed, Pilot uses that one, whatever the setting says
+
 ## 1.3.0 (26 December 2026)
 
 Four bigger open-source projects as add-ons, each in its own folder and its own process, and a smart home connection.

@@ -210,6 +210,14 @@ class Brain(Local):
             with patch.object(commands,"graphics_memory",lambda s=size:s):
                 self.assertEqual(commands.order()[0],first)
 
+    def test_only_one_installed(self):
+        import io
+        from types import SimpleNamespace
+        prefs.put("brain","qwen")
+        link = SimpleNamespace(request=lambda *a:None,getresponse=lambda:io.BytesIO(b'{"models":[{"name":"gemma4:12b"}]}'),close=lambda:None)
+        with patch.object(commands,"_model",None), patch("commands.http.client.HTTPConnection",lambda *a,**k:link):
+            self.assertEqual(commands.model(),"gemma4:12b")
+
     def test_checker(self):
         for said, step, fine in (("never mind the timer","cancel the timer",True),("move notepad to the left","put word on the left",False),("move word to the left","put word on the left",True),
                                  ("grab a picture of my screen","take screenshot",True),("power the computer off at midnight","at 12 AM shut down computer",True)):
