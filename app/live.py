@@ -221,6 +221,7 @@ class Live:
         """Clicking the robot or pressing the hotkey stops any reply and listens without the name."""
         if not self.muted.is_set():
             self.summon.set()
+            calm.hush(6,True)
             self.dialogue.awake_until = self.dialogue.called = time.monotonic()+30
 
     def noisy(self):
@@ -737,7 +738,7 @@ class Live:
                     if len(data)<480:
                         data = np.pad(data,(0,480-len(data)))
                     self.state = "speak"
-                    calm.hush()
+                    calm.hush(pilot=True)
                     wanted = .22 if detector.duck else 1.
                     data = data*np.linspace(volume,volume+np.clip(wanted-volume,-.8,.12),480,dtype=np.float32)*gain
                     if gain>1:

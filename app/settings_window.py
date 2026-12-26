@@ -68,6 +68,7 @@ EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left ·
             ("Diary and dates","Dear diary, today I went swimming · Read my diary from yesterday · How many days until Christmas?"),
             ("Quick answers","What's 15 percent of 80? · Convert 5 miles to kilometers · 50 dollars in euros · What time is it in Tokyo?"),
             ("Out and about","Find a restaurant near me · Trains to Berlin · Get me a taxi · Flights to Rome · What movies are playing? · Events near me · Apple stock price · How's the traffic?"),
+    ("Radio","Play the radio · Play jazz radio · Play BBC Radio 4 · Next station · What station is this? · Turn off the radio"),
     ("Your songs","I love this song · Play my favorite songs · Shuffle · Repeat this song · Skip forward 30 seconds"),
     ("Later","In 30 minutes pause the music · At 11 PM turn off the screen · Every weekday at 8 brief me · What's planned? · Cancel all my plans"),
             ("In your own words","It's way too loud · We're out of milk · Give me a shout in ten minutes about the oven · Actually, make it 15 · Do that again"),

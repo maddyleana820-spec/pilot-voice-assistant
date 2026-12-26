@@ -25,6 +25,7 @@
 - Chess against Pilot and Solitaire in the games window; twenty questions by voice, where Pilot finds the animal you think of
 - Say your chess moves (“knight to f3”), and Pilot says its own; ask for a hint or take a move back
 - Places nearby, trains, flights, taxis, food, films, events and shares open on the right page; booking stays with you
+- Internet radio without another app: “Play jazz radio”, “Play BBC Radio 4”, “Next station”
 - Favorite songs: “I love this song”, then “Play my favorite songs”
 - An honest answer when asked to switch lamps or machines it isn't connected to
 - Shuffle, repeat, start over, jump forward or back, and how much of a song is left

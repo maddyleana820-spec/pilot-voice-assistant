@@ -26,7 +26,7 @@ class PlainerTests(Base):
         for said, name in (("please set an alarm for seven hundred and thirty am tomorrow","schedule"),("i wanna get up at six am","schedule"),("what time is the alarm set for tomorrow","list_schedule"),
                            ("whats on my grocery list","list_read"),("can you tell me what list i have","list_names"),("create a blank list","list_new"),("am i busy today","events"),("do i have any events happening next week","events"),
                            ("cancel upcoming event","event_cancel"),("give me moscow time","time_in"),("what is the exchange rate between pound sterling and the us dollar","currency"),("how to spell the word treble","spell"),
-                           ("please turn on the radio","play"),("who is the artist that sings this song","now_playing"),("give me the weather update for Chicago","weather"),("mute speakers for ten minutes","sound_off"),
+                           ("please turn on the radio","radio"),("who is the artist that sings this song","now_playing"),("give me the weather update for Chicago","weather"),("mute speakers for ten minutes","sound_off"),
                            ("tell me something funny","joke"),("sing to me","sing"),("change the speaker volume to sixty five percent","set_volume"),("can you take the milk off the list","list_remove")):
             self.assertEqual(self.ask(said)[1][0],name,said)
         self.assertEqual(self.ask("make sound louder"),("auto",["volume up"]))

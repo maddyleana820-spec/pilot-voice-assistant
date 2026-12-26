@@ -119,13 +119,20 @@ class Player(threading.Thread):
 VOLUME = .35
 LOCK = threading.Lock()
 _player = None
-_hushed = 0.
+_hushed = _spoke = 0.
 
 
-def hush(seconds=1.5):
+def hush(seconds=1.5, pilot=False):
     """Someone is speaking. The robot calls this again as long as it lasts."""
-    global _hushed
+    global _hushed, _spoke
     _hushed = time.monotonic()+seconds
+    if pilot:
+        _spoke = _hushed
+
+
+def speaking():
+    """Whether Pilot speaks, or was just called. The voices on the radio don't count, or they would turn themselves down."""
+    return time.monotonic()<_spoke
 
 
 def quiet():

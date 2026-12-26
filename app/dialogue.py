@@ -22,6 +22,7 @@ import outside
 import papers
 import planner
 import prefs
+import radio
 import press
 import recall
 import reflex
@@ -386,7 +387,7 @@ class Dialogue:
         elif kind=="extra":
             unsure = what[0]=="app_volume" and what[1][0] not in around.LOUD or what[0]=="list_read" and not extras.items(what[1][0])
             if what[0]=="play":
-                unsure, limit = True, .95
+                unsure, limit = not str(what[1][0]).startswith("radio "), .95  # "Radio Ga Ga" is a song.
         elif kind=="screen":
             unsure, limit = True, .9
         elif kind=="tool":
@@ -404,6 +405,9 @@ class Dialogue:
     def _sleeping(self, said):
         """Going quiet or to sleep."""
         key = said.key
+        found = radio.playing() and not self.pending and radio.request(key)
+        if found:
+            return "extra", found  # "Stop" and "next station" mean the radio.
         if key in ("go to sleep", "stop listening", "mute the microphone", "turn off the microphone", "mute my microphone", "mute yourself"):
             self.sleep()
             return "mute", ""

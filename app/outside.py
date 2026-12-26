@@ -16,7 +16,7 @@ from urllib.request import HTTPSHandler, build_opener
 FILE = Path(__file__).resolve().parent/"online.json"
 DAYS = 7
 LOCAL = {"127.0.0.1","localhost","::1",""}
-WHY = (("open-meteo.com","the weather"),("frankfurter.dev","exchange rates"),("news.google.com","news headlines"),("youtube.com","finding a video"),("wikipedia.org","facts"),("wiktionary.org","facts"),("datamuse.com","word meanings"),("themealdb.com","recipes"),("speed.cloudflare.com","a speed test"),("coinbase.com","a price"),
+WHY = (("open-meteo.com","the weather"),("frankfurter.dev","exchange rates"),("news.google.com","news headlines"),("youtube.com","finding a video"),("wikipedia.org","facts"),("wiktionary.org","facts"),("datamuse.com","word meanings"),("themealdb.com","recipes"),("speed.cloudflare.com","a speed test"),("coinbase.com","a price"),("radio-browser.info","the list of radio stations"),
        ("stackexchange.com","research"),("imap.gmail.com","reading your email"),("smtp.gmail.com","sending your email"),("googleapis.com","your Google account"),("graph.microsoft.com","your Microsoft account"),
        ("support.google.com","learning a skill"),("support.","learning a skill"),("videolan.org","learning a skill"),("huggingface.co","downloading a voice or model"),("github.com","downloading a voice or model"))
 ASKED = re.compile(r"(?:(?:can you |please )?(?:tell me |show me )?)?(?:what (?:did|have) you (?:send|sent|share|shared|do|done|been doing|upload|uploaded) (?:online|on the internet|to the internet)|"
@@ -46,7 +46,7 @@ def today():
     return days().get(time.strftime("%Y-%m-%d"),{})
 
 
-def note(address):
+def note(address, why=""):
     """Count one contact. A failure here must never stop the request itself."""
     host = (urlsplit(address).hostname if "://" in address else address) or ""
     if host in LOCAL:
@@ -56,7 +56,7 @@ def note(address):
             saved = days()
             sites = saved.setdefault(time.strftime("%Y-%m-%d"),{})
             count = sites.get(host,[0])[0]
-            sites[host] = [count+1,reason(host),time.strftime("%H:%M")]
+            sites[host] = [count+1,why or reason(host),time.strftime("%H:%M")]
             tmp = FILE.with_suffix(".tmp")
             tmp.write_text(json.dumps(saved,indent=1),encoding="utf-8")
             tmp.replace(FILE)
