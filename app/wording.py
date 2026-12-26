@@ -331,7 +331,7 @@ _EVERYDAY = tuple((re.compile(said),known) for said, known in (
     (r"how much (?:space|room|storage) (?:is|do i have|have i got) (?:left|free)(?: on (?:my|the|this) (?:computer|laptop|pc|disk|drive))?|(?:is|am i running) (?:my (?:disk|drive|computer) (?:almost )?full|out of space)","how much disk space is left"),
     (r"(?:is|are) (?:my |the |our )?(?:wi-?fi|internet|connection|network) (?:working|ok|okay|down|on|slow|connected)(?: today)?|am i (?:online|connected)(?: to the internet)?|(?:my |the )?(?:wi-?fi|internet) is (?:slow|not working)","check my internet connection"),
     (r"(?:take|get|grab) (?:a |me a )?(?:picture|photo|shot|snapshot) of (?:my|the|this) (?:screen|desktop|display)|(?:capture|snap) (?:my|the|this) screen","take a screenshot"),
-    (r"(?:can you )?be quiet for a (?:while|bit|moment)|(?:leave me alone|don't (?:disturb|bother) me) for a (?:while|bit)|give me some quiet","be quiet for 30 minutes"),
+    (r"(?:can you )?be quiet for a (?:while|bit|moment)|(?:leave me alone|don't (?:disturb|bother) me) for a (?:while|bit)|give me some quiet|go away|leave me alone","be quiet for 30 minutes"),
     (r"(?:fix|correct|check) (?:the |my )?(?:spelling|grammar|typos|mistakes)(?: here| in this| in here)?","fix the spelling of this"),
     (r"(?:say|repeat) (?:that|it) (?:again )?(?:slower|more slowly)|slow down when you (?:talk|speak)|you(?:'re| are) (?:talking|speaking) too fast","speak slower")))
 

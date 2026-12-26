@@ -82,7 +82,7 @@ class LearningTests(unittest.TestCase):
 
     def test_question_ends_a_lesson(self):
         self.d.start_lesson("turn on dark mode")
-        self.assertEqual(self.d.accept("who are you?"),("ask","who are you?"))
+        self.assertEqual(self.d.accept("who was Einstein?"),("ask","who was Einstein?"))
         self.assertIsNone(self.d.teaching)
 
     def test_secrets_are_refused(self):

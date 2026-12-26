@@ -62,6 +62,24 @@ def do_no_device(kind):
     return f"I'm not connected to {_THINGS[kind]}, so I can't do that.{extra}"
 
 
+_ABOUT = {"name":"I'm Pilot, your assistant on this computer.",
+          "maker":"I'm Pilot, a free open-source program that runs on your own computer. The language and voice models I use were made by others.",
+          "rename":"My name stays Pilot, but I can sound different. Say, change your voice.",
+          "call":"I can't make phone calls. I can open WhatsApp, where you can call. Say, open WhatsApp.",
+          "emergency":"I can't make phone calls. Please call the emergency number on a phone right now, or ask someone near you to do it.",
+          "draw":"I can't draw, but I can look for pictures. Say, show me pictures of cats."}
+_ASKED = (("name",r"(?:what(?:'s| is| was)|tell me|say) your name(?: again)?|who are you|do you have a name"),
+          ("maker",r"who (?:made|built|created|developed|programmed|designed|invented) you|who(?:'s| is) your (?:maker|creator|developer|boss|owner)"),
+          ("rename",r"(?:change|set) your name(?: to .{1,20})?|(?:i(?:'ll| will| want to)|can i|let me) call you .{1,20}|your (?:new )?name is (?:now )?.{1,20}"),
+          ("call",r"(?:(?:can you|could you|please) )?(?:call|phone|ring|dial) (?:my )?(?:mum|mom|mother|dad|father|sister|brother|wife|husband|boss|friend|grandma|grandpa|[\d +-]{3,16})(?: for me| please| now)?|make a (?:phone )?call"),
+          ("emergency",r"(?:(?:can you|could you|please|quick|quickly) )?(?:call|phone|ring|dial|get)(?: me)? (?:the |an |a )?(?:police|ambulance|fire (?:brigade|department|service)|emergency(?: services)?|911|112|999|100|108)(?: please| now| for me| quickly)*|i need (?:an ambulance|the police)"),
+          ("draw",r"(?:(?:can you|could you|please) )?(?:draw|paint|sketch)(?: me)? (?:a|an|some) [a-z ]{2,30}"))
+
+
+def do_about(kind):
+    return _ABOUT[kind]
+
+
 # Favorite songs ------------------------------------------------------------------------
 
 def _now_playing():
@@ -200,6 +218,9 @@ def _trip(key):
 
 def request(t, key):
     """(name, details) for one of these requests, or None."""
+    for kind, pattern in sorted(_ASKED,key=lambda one:one[0]!="emergency"):  # A number such as 112 is never just a call.
+        if re.fullmatch(pattern,key):
+            return "about",(kind,)
     m = re.fullmatch(r"(?:(?:can|could|would) you )?(?:please )?(?:(?:turn|switch) (?:on|off|up|down)|turn|switch|dim|brighten|change|set|make|start|stop|activate|deactivate|lower|raise|increase|reduce|put on|put off|run|close|open|lock|unlock|make sure) (?:the )?"+_DEVICE+r"(?P<thing>lights?|lamps?|bulbs?|plug|socket|outlet|wemo|hue|vacuum|roomba|hoover|coffee (?:machine|maker)|heating|heater|thermostat|air ?con(?:ditioning|ditioner)?|ac|oven|ceiling fan|garage door|front door)(?: (?:cleaner|socket|plug|lights?|lamps?))?(?: (?:on|off|up|down|(?:to|in|by|at|for|a|are|is|brighter|darker|dimmer|blue|red|green|pink|orange|purple|white|yellow|warm|warmer|cooler|please|now|cleaning|the|less|more)\b.*))?",key)
     if m and not re.search(r"\b(?:screen|keyboard|night light|light mode|dark mode|traffic|flash ?light|back ?light|light theme|story|spotlight)\b",key):
         word = m["thing"].split()[0]

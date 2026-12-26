@@ -49,6 +49,13 @@ class ErrandTests(unittest.TestCase):
         for said in ("turn off the screen","turn on night light","dim the screen","turn on dark mode"):
             self.assertNotIn("no_device",str(self.ask(said)),said)
 
+    def test_honest_about_itself(self):
+        for said, kind in {"what's your name":"name","who are you":"name","who made you":"maker","change your name to Max":"rename","call mum":"call","call the police":"emergency","I need an ambulance":"emergency","call 112":"emergency","draw me a cat":"draw"}.items():
+            self.assertEqual(self.ask(said),("extra",("about",(kind,))),said)
+            self.assertTrue(extras.run(("about",(kind,))))
+        for said in ("who made you sad","call it a day","who are you talking to","draw a conclusion from this text for me please and thanks","ring the bell"):
+            self.assertNotIn("about",str(self.ask(said)[1])[:9],said)
+
     def test_favorite_songs(self):
         with patch("sound.media",return_value={"title":"Rock and Roll, Part 2","artist":"Someone"}):
             self.assertIn("remember Rock and Roll, Part 2 by Someone",extras.run(self.ask("I love this song")[1]))
