@@ -21,6 +21,7 @@ import pc
 import outside
 import papers
 import planner
+import podcasts
 import prefs
 import radio
 import press
@@ -405,9 +406,9 @@ class Dialogue:
     def _sleeping(self, said):
         """Going quiet or to sleep."""
         key = said.key
-        found = radio.playing() and not self.pending and radio.request(key)
+        found = not self.pending and (radio.playing() and radio.request(key) or podcasts.playing() and podcasts.request(key))
         if found:
-            return "extra", found  # "Stop" and "next station" mean the radio.
+            return "extra", found  # "Stop" and "next station" mean the radio, or a podcast.
         if key in ("go to sleep", "stop listening", "mute the microphone", "turn off the microphone", "mute my microphone", "mute yourself"):
             self.sleep()
             return "mute", ""

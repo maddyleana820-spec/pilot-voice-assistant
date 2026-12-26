@@ -21,6 +21,7 @@ KINDS = {"jazz":"jazz","rock":"rock","pop":"pop","classical":"classical","classi
          "electronic":"electronic","techno":"techno","house":"house","hip hop":"hiphop","rap":"rap","metal":"metal","folk":"folk","latin":"latin","soul":"soul","lounge":"lounge","chill":"chillout","chillout":"chillout","ambient":"ambient",
          "oldies":"oldies","80s":"80s","eighties":"80s","90s":"90s","nineties":"90s","70s":"70s","christmas":"christmas","k-pop":"kpop","kpop":"kpop","indie":"indie","dance":"dance","piano":"piano","bollywood":"bollywood","lofi":"lofi","lo-fi":"lofi"}
 _AGENT = {"User-Agent":"PilotVoiceAssistant/1.2"}
+OPTIONS = {"protocol_whitelist":"http,https,tcp,tls,crypto,hls","user_agent":_AGENT["User-Agent"]}  # Only the network, so that a station can't make it read a file.
 _found, _at = [], 0  # The stations of the last search, and which one plays.
 
 
@@ -64,12 +65,12 @@ class Radio(threading.Thread):
         self.done, self.level = threading.Event(), 0.
         self.ready = threading.Event()  # Set with the first sound, or when it failed.
         self.heard = False
+        self.patience = 1  # How often to try before the first sound.
 
     def pieces(self):
         """The sound as it arrives."""
         import av
-        # Only the network, so that a station can't make it read a file.
-        with av.open(self.link,timeout=(8,8),options={"protocol_whitelist":"http,https,tcp,tls,crypto,hls","user_agent":_AGENT["User-Agent"]}) as station:
+        with av.open(self.link,timeout=(8,8),options=OPTIONS) as station:
             change = av.AudioResampler(format="flt",layout="stereo",rate=RATE)
             for frame in station.decode(audio=0):
                 for part in change.resample(frame):
@@ -96,7 +97,7 @@ class Radio(threading.Thread):
                     except (av.error.FFmpegError,OSError,ValueError) as error:
                         logging.warning("The station stopped (%s)",type(error).__name__)
                     tries += 1
-                    if not self.heard:
+                    if not self.heard and tries>=self.patience:
                         break
                     self.done.wait(1)
         except (OSError,sd.PortAudioError) as error:
