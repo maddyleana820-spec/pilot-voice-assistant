@@ -1,6 +1,6 @@
 # Changelog
 
-## Coming next
+## 1.2.1 (26 December 2026)
 
 - "Stop the music" only ever stops. Before, it could start a paused song
 - Honest, instant answers about itself: its name, who made it, and that it can't make phone calls or draw
