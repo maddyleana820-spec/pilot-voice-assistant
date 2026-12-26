@@ -30,7 +30,7 @@ class Base:
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
-        for target, value in (("prefs.FILE",self.folder/"settings.json"),("prefs._values",None),("learning.BASE",self.folder),("organizer.BASE",self.folder),("organizer.DATABASE",self.folder/"tasks.sqlite3")):
+        for target, value in (("prefs.FILE",self.folder/"settings.json"),("prefs._values",None),("learning.BASE",self.folder),("organizer.BASE",self.folder),("organizer.DATABASE",self.folder/"tasks.sqlite3"),("youtube._when",0.)):
             p = patch(target,value)
             p.start()
             self.addCleanup(p.stop)

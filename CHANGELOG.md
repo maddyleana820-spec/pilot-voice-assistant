@@ -1,6 +1,17 @@
 # Changelog
 
-## Coming next
+## 1.3.0 (26 December 2026)
+
+Four bigger open-source projects as add-ons, each in its own folder and its own process, and a smart home connection.
+
+- **Websites** with Playwright MCP: "go to wikipedia.org and find out how tall the Eiffel Tower is". It works in a browser window of its own, stops before buying, sending or agreeing to anything, and never types passwords
+- **Exact text from pictures** with PaddleOCR: "copy the text from this window", "read the text in my last screenshot"
+- **The camera** with Ultralytics YOLO: "what am I holding?", "is anyone behind me?". One picture when asked, after you allowed it, forgotten right away
+- **More expressive voices** with CosyVoice 3: "use the Cosy voice". They learned their sound from Pilot's own computer voices. They sound livelier but start two to four seconds later
+- **Lamps, plugs, heating, locks and scenes** through your own Home Assistant. Unlocking and opening doors needs a yes
+- Two new settings pages, Smart home and Add-ons, and `Add-Features.cmd` to install the add-ons
+- "Unlock the front door" no longer trips Pilot up
+- A half-finished "search for" no longer searches YouTube for the word "for"
 
 - "Add call the plumber to my to do list" makes a task, not a new list called "do"
 

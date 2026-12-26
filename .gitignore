@@ -8,6 +8,7 @@ __pycache__/
 app/.gpu/
 app/.dml/
 app/voices/
+app/addons/
 
 # Personal files that Pilot makes while running
 app/Library/

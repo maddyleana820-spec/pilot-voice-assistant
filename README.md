@@ -32,6 +32,9 @@ Talk to a small robot on your desktop. It opens apps, plays music, writes emails
 | **Keeping track** | "I drank a glass of water" · "I spent 12 euros on lunch" · "Track reading as a habit" |
 | **Cooking and moving** | "Give me a recipe for pancakes" · "Next step" · "Start a 10 minute workout" |
 | **Finding out** | "Look into electric cars and tell me when you're done" · "What does this error mean?" |
+| **Websites** (add-on) | "Go to wikipedia.org and find out how tall the Eiffel Tower is" |
+| **Seeing and reading** (add-ons) | "What am I holding?" · "Copy the text from this window" |
+| **Smart home** | "Turn off the kitchen lights" · "Set the heating to 21 degrees" · "Is the front door locked?" |
 | **Teaching it** | "When I say movie time, open Netflix and set volume to 40" |
 
 You don't need exact commands. "It's way too loud" and "We're out of milk" work too.
@@ -73,13 +76,24 @@ It also has:
 2. Open Ollama, then double-click `app\Setup.cmd`. It downloads the voices and models, which can take a while.
 3. Double-click `app\Start.cmd`, wait for the robot's eyes to turn blue, and say **"Pilot, open calculator"**.
 
+4. Optional: double-click `app\Add-Features.cmd` for the add-ons. Each one is a separate project with its own licence.
+
+   | Add-on | Adds | Needs |
+   |---|---|---|
+   | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Doing things on websites | [Node.js](https://nodejs.org), Microsoft Edge |
+   | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | Exact text from windows, pictures and scans | About 1 GB |
+   | [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) | Seeing things and people through the camera | About 1 GB and a camera |
+   | [CosyVoice](https://github.com/QwenAudio/CosyVoice) | Two more expressive voices | About 10 GB, [Git](https://git-scm.com), an NVIDIA card with 8 GB or more |
+
+   Lamps, heating and locks work through your own [Home Assistant](https://www.home-assistant.io). Connect it in Settings, under Smart home.
+
 More detail, tuning and troubleshooting are in the [user guide](docs/USER-GUIDE.md).
 
 ## Privacy
 
 - Listening, thinking, speaking and looking at the screen all happen on your computer.
 - Pilot goes online only for things that need it, such as weather, news, radio, podcasts, looking up facts, videos and email you connect. Ask "What did you send online?" and it tells you which websites it contacted.
-- It asks before anything risky: sending email, shutting down, erasing data, or opening a website it hasn't opened before.
+- It asks before anything risky: sending email, shutting down, erasing data, opening a website it hasn't opened before, using the camera for the first time, unlocking a door, or pressing a button that buys or sends something on a website.
 - Settings, lists, memories and voice recordings are plain files in the `app` folder. They are listed in `.gitignore`, so they aren't committed by accident.
 
 Speech is not a password. Anyone near the microphone can give commands. See [SECURITY.md](SECURITY.md).
@@ -107,17 +121,18 @@ A small model trained on about 8,600 example sentences handles common requests s
 | Folder | What is in it |
 |---|---|
 | [`app`](app) | The program, its launchers and pictures. Start reading at `live.py` (the main loop) and `dialogue.py` (what a sentence means). |
-| [`tests`](tests) | 550 automatic tests. They need no microphone, models or internet. |
+| [`tests`](tests) | 590 automatic tests. They need no microphone, models or internet. |
 | [`docs`](docs) | The user guide, connecting accounts, and the older push-to-talk mode. |
 
 ## Limits
 
 - English only. Translations are spoken in some other languages.
 - Tested on one computer, mostly with recorded and computer-made speech. Expect rough edges.
+- The add-ons are new. Website jobs can go wrong on complicated pages, and the camera only knows about 80 everyday things.
 - It can mishear you, and its answers can be wrong. Check anything important.
 
 ## License
 
-Pilot's own code and pictures are under the [MIT License](LICENSE). The libraries, voices and models that Setup downloads have their own licences, and some are stricter, including GPL parts and services for non-commercial use only. Read [THIRD_PARTY.md](THIRD_PARTY.md) before you sell or repackage it.
+Pilot's own code and pictures are under the [MIT License](LICENSE). The libraries, voices and models that Setup downloads have their own licences, and some are stricter, including GPL parts and services for non-commercial use only. One small file, `app/addon_camera.py`, is under the AGPL 3.0, like the YOLO library it runs. It is a separate program that Pilot works without. Read [THIRD_PARTY.md](THIRD_PARTY.md) before you sell or repackage it.
 
 Built with the help of [Claude Code](https://claude.com/claude-code).

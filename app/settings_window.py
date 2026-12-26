@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QAbstractButton, QComboBox, QFrame, QHBoxLayout, 
                                QPushButton, QScrollArea, QSlider, QStackedWidget, QTimeEdit, QVBoxLayout, QWidget)
 
 import access
+import addons
 import briefing
 import everyday
 import extras
@@ -25,6 +26,7 @@ import practice
 from home import Home
 import prefs
 import reflex
+import smarthome
 from soft import VOICES
 
 STYLE = """
@@ -58,7 +60,7 @@ QScrollBar:vertical {background:transparent; width:10px;}
 QScrollBar::handle:vertical {background:#2a3955; border-radius:5px; min-height:30px;}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {background:none; height:0;}
 """
-PAGES = ["Talk","Today","Media","Routines","General","Accessibility","Voice","Listening","Practice","Robot","Privacy","Alerts","Email","Pet","Lists","Tracker","Memory","Speed","Help"]
+PAGES = ["Talk","Today","Media","Routines","General","Accessibility","Voice","Listening","Practice","Robot","Privacy","Alerts","Email","Smart home","Add-ons","Pet","Lists","Tracker","Memory","Speed","Help"]
 EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left · Set volume to 30 · How much battery is left? · Gaming mode"),
             ("Your day","Brief me · What's the weather tomorrow? · Remind me at 5 PM to call Emma · Wake me up at 7 · Focus for 25 minutes"),
             ("Lists","Add milk and eggs to my shopping list · What's on my shopping list? · Remove milk from my shopping list"),
@@ -281,7 +283,7 @@ class Settings(Home,QWidget):
         self.meter = self.heard = self.answer = None
         for name in PAGES:
             self.side.addItem(name)
-            self.pages.addWidget(getattr(self,"page_"+name.lower())())
+            self.pages.addWidget(getattr(self,"page_"+name.lower().replace(" ","_").replace("-",""))())
         self.side.currentRowChanged.connect(self.turn)
         QShortcut(QKeySequence(Qt.Key_Escape),self,self.close)
         QShortcut(QKeySequence("Ctrl+PgDown"),self,lambda:self.side.setCurrentRow((self.side.currentRow()+1)%len(PAGES)))
@@ -316,7 +318,7 @@ class Settings(Home,QWidget):
         for name in names:
             i = PAGES.index(name)
             old, spot = self.pages.widget(i), self.pages.widget(i).verticalScrollBar().value()
-            new = getattr(self,"page_"+name.lower())()
+            new = getattr(self,"page_"+name.lower().replace(" ","_").replace("-",""))()
             showing = self.pages.currentIndex()
             self.pages.insertWidget(i,new)
             self.pages.removeWidget(old)
@@ -325,7 +327,7 @@ class Settings(Home,QWidget):
             QTimer.singleShot(0,new,lambda n=new,s=spot:n.verticalScrollBar().setValue(s))
 
     def turn(self, i):
-        if PAGES[i] in ("Today","Media","Routines","Accessibility","Privacy","Listening","Practice","Lists","Memory","Speed","Email","Pet"):
+        if PAGES[i] in ("Today","Media","Routines","Accessibility","Privacy","Listening","Practice","Lists","Memory","Speed","Email","Smart home","Add-ons","Pet"):
             self.rebuild([PAGES[i]])
         if PAGES[i]!="Practice":
             self.stop_practice()
@@ -820,6 +822,66 @@ class Settings(Home,QWidget):
         if QMessageBox.question(self,"Pilot","Disconnect Gmail? Pilot forgets the sign-in. Your emails stay as they are.")==QMessageBox.Yes:
             mail.disconnect()
             self.rebuild(["Email"])
+
+    def page_smart_home(self):
+        page = Page("Smart home","Lamps, plugs, heating, blinds, locks and scenes by voice, through your own Home Assistant. Unlocking and opening doors always needs your yes.")
+        if smarthome.connected():
+            page.group("Connected")
+            page.row("Home Assistant","The token is encrypted and only works on this Windows account",button("Disconnect",self.drop_home))
+            page.row("What can I control?","",button("Tell me",lambda:self.live.ask("What devices do I have")))
+            page.row("Try saying","Turn on the kitchen lights · Dim the bedroom light to 30 percent · Set the heating to 21 degrees · Which lights are on? · Turn on movie night scene")
+            return page
+        page.group("Connect Home Assistant")
+        page.row("1. Home Assistant","A free program for a small computer or box at home that speaks to more than a thousand brands of devices. You need it running first.",button("Open its website",lambda:os.startfile("https://www.home-assistant.io/installation/")))
+        address, token, said = QLineEdit(smarthome.ADDRESS), QLineEdit(placeholderText="Long-lived access token"), hint("Your lamps are controlled over your own network. Nothing goes through the internet.")
+        address.setFixedWidth(260)
+        token.setFixedWidth(260)
+        token.setEchoMode(QLineEdit.Password)
+        address.setAccessibleName("Home Assistant address")
+        token.setAccessibleName("Access token")
+        page.row("2. Its address","The one you see in the browser when you open it",address)
+        def connect():
+            where, secret = address.text(), token.text()
+            token.clear()
+            def job():
+                answer = smarthome.connect(where,secret)
+                if smarthome.connected():
+                    self.changed.emit("Smart home")
+                return answer
+            self.work(said,job)
+        token.returnPressed.connect(connect)
+        page.row("3. An access token","In Home Assistant, click your name, then Security, then Create token. Name it Pilot and paste it here.",token,button("Connect",connect,True))
+        page.card.addWidget(said)
+        page.card.addSpacing(8)
+        return page
+
+    def drop_home(self):
+        if QMessageBox.question(self,"Pilot","Disconnect Home Assistant? Pilot forgets the token. Your devices stay as they are.")==QMessageBox.Yes:
+            smarthome.disconnect()
+            self.rebuild(["Smart home"])
+
+    def page_addons(self):
+        page = Page("Add-ons","Bigger open-source projects that give Pilot more abilities. Each one is a separate download in its own folder, and everything they do stays on this computer.")
+        says = {"web":"Go to wikipedia.org and find out how tall the Eiffel Tower is","reader":"Copy the text from this picture","camera":"What am I holding?","cosyvoice":"Use the Cosy voice"}
+        for name, (what,size,project,license) in addons.ALL.items():
+            page.group(project)
+            if addons.installed(name):
+                page.row(what,f"Installed. Say: {says[name]}")
+            else:
+                page.row(what,f"Not installed, {size}. License: {license}",button("Add",lambda _=False,n=name:self.add_on(n)))
+        page.group("Camera")
+        page.row("Pilot may use the camera","One picture when you ask for it, looked at on this computer and forgotten right away",self.switch("Pilot may use the camera",prefs.get("camera"),lambda on:self.save("camera",on)))
+        page.group("Always built in")
+        page.row("Listening","Whisper and Silero VAD hear you, on this computer")
+        page.row("Classic voices","Piper speaks with the quick classic voices, such as Amy and Ryan")
+        return page
+
+    def add_on(self, name):
+        """The download runs in a window of its own, so that its progress can be seen."""
+        import subprocess
+        import sys
+        from pathlib import Path
+        subprocess.Popen(["cmd","/c",str(addons.APP/"Add-Features.cmd"),name],cwd=str(addons.APP),creationflags=subprocess.CREATE_NEW_CONSOLE,env={**os.environ,"PILOT_PYTHON":str(Path(sys.executable).with_name("python.exe"))})
 
     def page_pet(self):
         page = Page("Pet and games")

@@ -253,7 +253,10 @@ class Jobs:
     def work(self, number, kind, what):
         stopped = lambda:number not in self.running
         try:
-            if kind=="page":
+            if kind in ("web","web_go"):
+                import website
+                lead, result = "", website.work(what,stopped) if kind=="web" else website.approved(stopped)
+            elif kind=="page":
                 address = what if what.lower().startswith("http") else "https://"+what
                 title, text = readable(fetch(address))
                 self.read[what] = text[:5000]

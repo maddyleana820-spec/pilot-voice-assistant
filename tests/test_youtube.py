@@ -36,6 +36,11 @@ class YouTubeTests(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
+    def test_half_a_sentence_is_not_a_search(self):
+        with patch("youtube._when",time.monotonic()):
+            self.assertIsNone(youtube.request("Search for"))
+            self.assertEqual(youtube.request("Search for cats"),("tube",("search","cats")))
+
     def said(self, text):
         return Dialogue().accept(text)
 

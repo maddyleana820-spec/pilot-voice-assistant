@@ -58,7 +58,7 @@ def request(text):
     if windows.ALSO.search(t.lower()):  # Several requests. They are split first.
         return None
     if there or recent():
-        m = re.fullmatch(r"(?:search|look|find)(?: (?:for|up))? (?!(?:on |in )?youtube\b)(.{2,100}?)(?: on youtube)?",t,re.I)
+        m = re.fullmatch(r"(?:search|look|find)(?: (?:for|up))? (?!(?:for|up)$|(?:on |in )?youtube\b)(.{2,100}?)(?: on youtube)?",t,re.I)
         if m and (there or re.match(r"search\b",t,re.I)) and not re.search(r"\b(?:web|internet|online|google|bing|files?|computer|mail|email|notes)\b",m[1],re.I):
             return "tube",("search",m[1])
     m = re.fullmatch(r"(?:play|watch|put on) (?:me )?(.{2,100})",t,re.I) if there else None

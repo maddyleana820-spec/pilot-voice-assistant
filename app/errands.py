@@ -59,7 +59,7 @@ _THINGS = {"light":"lamps","lamp":"lamps","bulb":"lamps","plug":"smart plugs","s
 
 def do_no_device(kind):
     extra = " I can change your screen's brightness, though." if _THINGS[kind]=="lamps" else " I can find a café near you, though." if kind=="coffee" else ""
-    return f"I'm not connected to {_THINGS[kind]}, so I can't do that.{extra}"
+    return f"I'm not connected to {_THINGS[kind]}, so I can't do that.{extra} If you use Home Assistant, you can connect it in my settings, under Smart home."
 
 
 _ABOUT = {"name":"I'm Pilot, your assistant on this computer.",
@@ -223,8 +223,7 @@ def request(t, key):
             return "about",(kind,)
     m = re.fullmatch(r"(?:(?:can|could|would) you )?(?:please )?(?:(?:turn|switch) (?:on|off|up|down)|turn|switch|dim|brighten|change|set|make|start|stop|activate|deactivate|lower|raise|increase|reduce|put on|put off|run|close|open|lock|unlock|make sure) (?:the )?"+_DEVICE+r"(?P<thing>lights?|lamps?|bulbs?|plug|socket|outlet|wemo|hue|vacuum|roomba|hoover|coffee (?:machine|maker)|heating|heater|thermostat|air ?con(?:ditioning|ditioner)?|ac|oven|ceiling fan|garage door|front door)(?: (?:cleaner|socket|plug|lights?|lamps?))?(?: (?:on|off|up|down|(?:to|in|by|at|for|a|are|is|brighter|darker|dimmer|blue|red|green|pink|orange|purple|white|yellow|warm|warmer|cooler|please|now|cleaning|the|less|more)\b.*))?",key)
     if m and not re.search(r"\b(?:screen|keyboard|night light|light mode|dark mode|traffic|flash ?light|back ?light|light theme|story|spotlight)\b",key):
-        word = m["thing"].split()[0]
-        return "no_device",(next(k for k in _THINGS if word.startswith(k)),)
+        return "no_device",(next((k for word in m["thing"].split() for k in _THINGS if word.startswith(k)),"light"),)
     if re.fullmatch(r"(?:(?:can|could) you )?(?:please )?(?:make|brew|get|fix|bring)(?: me)? (?:an? |some |my )?(?:cup of |strong |hot )*(?:coffee|espresso|cappuccino|latte)(?: please| now)?|i (?:want|need)(?: some| a)?(?: cup of)? coffee(?: now| please)?|(?:turn|switch) on the coffee",key):
         return "no_device",("coffee",)
     if re.fullmatch(r"(?:i (?:really )?(?:love|like|enjoy) this (?:song|track|one|tune)|(?:save|keep|remember|like|favou?rite|heart|add) (?:this|the|the current) (?:song|track|tune)(?: (?:to|in|as)(?: my| a)? favou?rites?(?: songs)?)?|(?:make|mark) (?:this|this song) (?:as )?(?:a |my )?favou?rite(?: song)?|this (?:song|one) is (?:great|awesome|amazing|my (?:new )?favou?rite))(?: a lot| so much| very much)?",key):

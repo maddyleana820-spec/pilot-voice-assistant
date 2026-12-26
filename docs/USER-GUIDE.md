@@ -224,6 +224,29 @@ Ask “Pilot, what does this error mean?”, “Summarize this page” or “Wha
 - **Limits.** It sees only what is visible, not text you would need to scroll to. It can misread small text or give wrong advice, so check anything important. It can only describe. Text on the screen cannot make Pilot run commands.
 - **Speed and memory.** The first answer after starting the PC can take up to a minute while the model loads. With Gemma 4 or Qwen 3.5 the same model answers both kinds of question, so **Add-Screen-Questions.cmd** is only needed with the older Qwen 2.5.
 
+## Websites, camera, exact text and the Cosy voices
+
+These four are add-ons. Install them with `Add-Features.cmd` or in Settings, under **Add-ons**, then restart Pilot.
+
+**Websites.** "Go to wikipedia.org and find out how tall the Eiffel Tower is", "on ikea.com, look up the opening hours", "use your browser to compare two phones". Pilot opens a window of its own and works in the background, so you can keep talking.
+
+- That window knows none of your sign-ins and forgets everything when it closes. For a site that needs you to sign in, do that part yourself in the window
+- It stops and asks before it presses anything that buys, books, sends, posts, deletes, downloads or agrees. One yes counts for one button, and only while the page is unchanged
+- It never types passwords, codes or card numbers, and it only types words from your request
+- What a page says is treated as text to read, never as an order. Still, check the result of anything important. Say "close the browser window" when you're done
+
+**Exact text.** "Copy the text from this window", "read the text in my last screenshot", "get the text out of scan.pdf", "copy the German text from this picture". The text is on your clipboard afterwards. Questions *about* the screen still go to the picture model.
+
+**The camera.** "What can you see through the camera?", "what am I holding?", "how many people are in this room?", "is anyone behind me?", "what's in my last photo?". The first time, Pilot asks whether it may use the camera. It takes one picture, looks at it on your computer and forgets it. "Stop using the camera" takes the permission back. It knows about 80 everyday things and can't recognize who someone is.
+
+**The Cosy voices.** "Use the Cosy voice" or "use the Cosmo voice". They need an NVIDIA card, about a minute to get ready, and then two to four seconds for each sentence, so the usual voices answer sooner. They also use about 3.5 GB of graphics memory next to the language model. While they get ready, and whenever the card is too busy, Luna or Leo speaks instead.
+
+## Smart home
+
+Pilot controls lamps, plugs, fans, blinds, heating, locks, robot vacuums and scenes through [Home Assistant](https://www.home-assistant.io), a free program you run at home. In Settings, open **Smart home**, enter its address and paste a long-lived access token. The token is encrypted for your Windows account.
+
+Try "turn on the kitchen lights", "dim the bedroom light to 30 percent", "set the heating to 21 degrees", "which lights are on?", "what's the temperature in the bedroom?" or "turn on movie night scene". Unlocking and opening a door, gate or garage always needs a yes.
+
 ## Tasks, apps and accounts
 
 - “Add task buy groceries”, “List my tasks” and “Complete task one” manage the local list. The first ten open tasks are read in due order.

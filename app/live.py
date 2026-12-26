@@ -51,6 +51,7 @@ import scribe
 import skills
 import sound
 import vision
+import website
 import windows
 import youtube
 from streaming import Reply, prime, warmup
@@ -903,7 +904,11 @@ class Live:
                 text = None
                 if item.kind in ("idea","mail"):
                     self.trick = ("wave",time.monotonic())
-                await asyncio.to_thread(self.speak,item.sentence,generation)
+                cut = await asyncio.to_thread(self.speak,item.sentence,generation)
+                if item.kind=="research" and not cut and website.waiting():  # It wants to press something that needs a yes.
+                    d = self.dialogue
+                    d.pending, d.private_request, d.asked_again = ["press it on the website"], ("extra",("web_go",())), False
+                    d.confirm_by = time.monotonic()+15
                 if item.kind=="idea":
                     self.hold(self.offered)
                 if item.kind=="research":  # "Tell me more about the second one" works afterwards.
@@ -952,6 +957,8 @@ class Live:
         if kind == "again":
             return self.last_reply or "I haven't said anything yet."
         if kind == "extra":
+            if value[0]=="read_screen":
+                value = (value[0],(*value[1],self.window))  # Not Pilot's own window.
             return await asyncio.to_thread(extras.run,value)
         if kind == "notes":
             return await asyncio.to_thread(self.take_notes,value)

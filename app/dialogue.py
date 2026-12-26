@@ -25,7 +25,10 @@ import calm
 import podcasts
 import prefs
 import radio
+import addons
 import press
+import sight
+import smarthome
 import recall
 import reflex
 import scribe
@@ -57,7 +60,8 @@ OFFLINE = "Looking things up online is turned off. You can turn it on in my sett
 DICTATION = 120  # Seconds of silence after which dictation ends by itself.
 PAGES = {"today":"Today","routine":"Routines","routines":"Routines","practice":"Practice","voice practice":"Practice","voice":"Voice","voices":"Voice","sound":"Voice","microphone":"Listening","mic":"Listening","listening":"Listening","robot":"Robot","privacy":"Privacy","accessibility":"Accessibility","memory":"Memory","list":"Lists","lists":"Lists",
          "email":"Email","gmail":"Email","mail":"Email","pet":"Pet","cat":"Pet","game":"Pet","games":"Pet","tracker":"Tracker","habit":"Tracker","habits":"Tracker","email account":"Email","email accounts":"Email",
-         "alert":"Alerts","alerts":"Alerts","notification":"Alerts","notifications":"Alerts"}
+         "alert":"Alerts","alerts":"Alerts","notification":"Alerts","notifications":"Alerts",
+         "smart home":"Smart home","home assistant":"Smart home","add-ons":"Add-ons","add-on":"Add-ons","add ons":"Add-ons","addons":"Add-ons","addon":"Add-ons"}
 SEND = re.compile(r"(?:(?:yes|yeah|yep|yup|sure|okay|ok|confirm|please|do it|go ahead|send it|send that|send the email|absolutely|definitely|now|that's right|correct)[ ,.!]*)+")
 SUGGEST = re.compile(r"(?:(?:do you have |have you got |got |give me )?(?:any |some |a |an )?(?:suggestions?|ideas?|recommendations?)(?: for me)?|(?:please )?(?:suggest|recommend)(?: me)? (?:something|things|anything)(?: to do)?|"
                      r"what (?:do you suggest|should i do(?: now| next)?)|i'm (?:so |really |a bit )?bored|entertain me)")
@@ -598,7 +602,7 @@ class Dialogue:
         if re.fullmatch(r"(?:start |begin |turn on )(?:dictation|dictating|typing what i say)|take dictation|write (?:down )?what i say|type what i say",key):
             self.dictating = time.monotonic()+DICTATION
             return "say","Click where I should write and start talking. Say stop dictation when you're done."
-        page = re.fullmatch(r"(?:(?:please )?(?:open|show|show me|go to|change) )?(?:(?:your|the pilot|pilot|pilot's|my pilot|the) )?(?:(voices?|sound|microphone|mic|listening|robot|privacy|accessibility|memory|lists?|e-?mail|gmail|mail|pet|cat|games?|tracker|habits?|email accounts?|alerts?|notifications?) )?(?:settings|options|preferences)(?: (?:window|menu))?",key)
+        page = re.fullmatch(r"(?:(?:please )?(?:open|show|show me|go to|change) )?(?:(?:your|the pilot|pilot|pilot's|my pilot|the) )?(?:(voices?|sound|microphone|mic|listening|robot|privacy|accessibility|memory|lists?|e-?mail|gmail|mail|pet|cat|games?|tracker|habits?|email accounts?|alerts?|notifications?|smart home|home assistant|add-? ?ons?) )?(?:settings|options|preferences)(?: (?:window|menu))?",key)
         if page and (not page[1] or re.search(r"\b(?:your|pilot|pilot's)\b",key) or page[1] not in ("sound","microphone","privacy","accessibility")):
             return "settings",PAGES.get(page[1],"General")
         notes = scribe.request(said.text)
@@ -742,6 +746,18 @@ class Dialogue:
             self.private_request = ("extra",("event_cancel",(*extra[1],True)))
             self.confirm_by = time.monotonic()+12
             return "say",f"That deletes {len(found)} events{' '+extra[1][1] if extra[1][1] else ''}. Are you sure?"
+        if extra and extra[0]=="home" and smarthome.connected() and smarthome.risky(extra[1]):
+            self.pending = ["open the home"]
+            self.private_request = ("extra",extra)
+            self.confirm_by = time.monotonic()+12
+            return "say",smarthome.risky(extra[1])
+        if extra and extra[0]=="look" and addons.installed("camera") and not prefs.get("camera"):
+            self.pending = ["use the camera"]
+            self.private_request = ("extra",("look",(*extra[1],True)))
+            self.confirm_by = time.monotonic()+15
+            return "say",sight.FIRST
+        if extra and extra[0]=="read_screen" and not self.look:
+            return "say","Screen questions are turned off. You can turn them on in my settings."
         if extra and extra[0]=="press_name" and press.CAREFUL.search(extra[1][0]):
             self.pending = ["press a button"]
             self.private_request = ("extra",("press_name",(*extra[1],True)))

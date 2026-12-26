@@ -1,5 +1,6 @@
 from natural import Natural, PRESETS
-from soft import Soft, VOICES, GENDER, installed
+from soft import Soft, VOICES, GENDER as SOFT_GENDER, installed
+import cosy
 import json
 import re
 from pathlib import Path
@@ -7,10 +8,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CATALOG = json.loads((ROOT/"voices.json").read_text())
 
-ALIASES = {"loona":"Luna","lunar":"Luna","una":"Luna","soft":"Luna","softer":"Luna","gentle":"Luna","natural":"Luna","human":"Luna","nicer":"Luna","ivey":"Ivy","ema":"Emma","jorge":"George","lilly":"Lily","zoey":"Zoe","ava":"Eva","meah":"Mia","aimee":"Amy", "aimie":"Amy", "jenni":"Jenny", "kristen":"Kristin",
+GENDER = {**SOFT_GENDER,"Cosy":"female","Cosmo":"male"}
+ALIASES = {"cozy":"Cosy","cosyvoice":"Cosy","cosie":"Cosy","cosey":"Cosy","cosmos":"Cosmo","loona":"Luna","lunar":"Luna","una":"Luna","soft":"Luna","softer":"Luna","gentle":"Luna","natural":"Luna","human":"Luna","nicer":"Luna","ivey":"Ivy","ema":"Emma","jorge":"George","lilly":"Lily","zoey":"Zoe","ava":"Eva","meah":"Mia","aimee":"Amy", "aimie":"Amy", "jenni":"Jenny", "kristen":"Kristin",
            "christine":"Kristin", "corey":"Cori", "cory":"Cori", "clare":"Claire", "clear":"Claire",
            "allen":"Alan", "allan":"Alan", "jo":"Joe"}
-NAMES = {n.lower():n for n in [*VOICES,*PRESETS,*CATALOG]} | ALIASES
+NAMES = {n.lower():n for n in [*VOICES,*cosy.VOICES,*PRESETS,*CATALOG]} | ALIASES
 
 
 def command(text):
@@ -39,6 +41,7 @@ def command(text):
 
 class Voices:
     def __init__(self, folder, loader):
+        folder = Path(folder)
         self.folder = folder
         self.loader = loader
         self.preference = folder/"selected.txt"
@@ -50,6 +53,8 @@ class Voices:
                               if (model/"voice_styles"/(code+".json")).is_file()] + self.available
         if installed(folder/"kokoro"):
             self.available = [*VOICES,*self.available]
+        if cosy.available(folder):
+            self.available += cosy.VOICES
         try:
             saved = self.preference.read_text().strip()
         except (OSError, UnicodeError):
@@ -71,6 +76,8 @@ class Voices:
             return False
 
     def load(self, name):
+        if name in cosy.VOICES:
+            return cosy.Cosy(Soft(self.folder/"kokoro",cosy.VOICES[name]),name)
         if name in VOICES:
             return Soft(self.folder/"kokoro",name)
         if name in PRESETS:
@@ -100,6 +107,8 @@ class Voices:
             target = self.available[index % len(self.available)]
         if target not in self.available:
             target = {"Luna":"Nova","Leo":"Ryan"}.get(target,target)
+        if target in cosy.VOICES and target not in self.available:
+            return self.voice, cosy.addons.missing("cosyvoice")
         if target not in self.available:
             return self.voice, f"{target} isn't installed. Run setup again."
         try:

@@ -17,6 +17,7 @@ import commands
 import everyday
 import extras
 import pc
+import smarthome
 import windows
 from everyday import request as everyday_request
 from organizer import number, request as local_request
@@ -303,6 +304,8 @@ def risky(steps):
         kind, value = resolve(step) or ("",None)
         if kind=="plan" and not risky(later_steps(value[0])):
             continue
+        if kind=="extra" and value[0]=="home" and smarthome.risky(value[1]):
+            return True  # Unlocking a door is asked about every time.
         if kind in ("site","tool","settings","pc","extra","briefing","mail","paper","research"):  # An email is always read out before it is sent.
             continue
         if kind in ("keys","appkeys") and not _LOSES.fullmatch(" ".join(value[:-1] if kind=="appkeys" else value)):
