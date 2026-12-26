@@ -638,7 +638,7 @@ class Dialogue:
         if topic is not None:
             return ("news",(text,topic)) if self.online else ("say",OFFLINE)
         web = re.fullmatch(r"(?:search|google|look up)(?: (?:the )?(?:web|internet|online|google))?(?: for)? (.{2,150})",key)
-        if web and re.match(r"google|search (?:the )?(?:web|internet|online|google)",key):
+        if web and re.match(r"google (?!(?:is|was|were|has|had|can|does|did|and|or|will|made|just)\b)|search (?:the )?(?:web|internet|online|google)",key):
             return "search",web[1]
         skill = re.fullmatch(r"(?:please )?(?:learn|find out|figure out|look up|teach yourself)(?: how)? to (.{3,100})",key)
         if skill:
@@ -808,7 +808,7 @@ class Dialogue:
                 return self.offer([step[1]],spoken=True)
             if step:
                 return self.run_taught([text]) if step[0]!="site" else self.propose_site(step[1])
-            if key.startswith(("open ","launch ","can you open ","could you open ")):
+            if key.startswith(("open ","launch ","can you open ","could you open ")) and not re.match(r"open (?:(?:your|my) (?:mind|heart|eyes|mouth)|(?:a |an )?questions?|ended|to|for|until|till)\b",key):
                 self.start_lesson(text)
                 return "say",f"I don't know how to {re.sub(r'^(?:can|could) you ','',key)} yet. What should I do when you say that? For example, go to its website. Or say never mind."
 

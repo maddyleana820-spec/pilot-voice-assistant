@@ -2,7 +2,7 @@
 import json
 import threading
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import test_isolated  # noqa: F401
 
@@ -38,6 +38,8 @@ def ask(text):
 
 
 class PodcastTests(unittest.TestCase):
+    real = podcasts.Episode
+
     def setUp(self):
         for name, new in {"podcasts.Episode":FakeEpisode,"radio._public":lambda link:True}.items():
             one = patch(name,new)
@@ -103,6 +105,19 @@ class PodcastTests(unittest.TestCase):
         self.assertEqual(podcasts.do_episode(-1),"Here's One.")
         podcasts._ended(old)  # What was replaced doesn't start anything.
         self.assertEqual(podcasts._items[podcasts._at][0],"One")
+
+    def test_place_is_kept_while_it_plays(self):
+        podcasts._what, podcasts._items, podcasts._at = ("book","Island"), [("One","https://a/1")], 0
+        frame = MagicMock(time=65.0)
+        recording = MagicMock()
+        recording.__enter__.return_value.decode.return_value = [frame]
+        with patch("av.open",return_value=recording), patch("av.AudioResampler") as change:
+            change.return_value.resample.return_value = [MagicMock()]
+            one = PodcastTests.real("One","https://a/1",30)
+            podcasts._player = one
+            for _ in one.pieces():
+                one.done.set()
+        self.assertEqual(prefs.get("listening")["place"],65)
 
     def test_failures(self):
         with patch("podcasts.find_podcast",return_value=None):

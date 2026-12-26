@@ -81,7 +81,7 @@ class Episode(radio.Radio):
     """One recording, from a place in it."""
     def __init__(self, title, link, start=0):
         super().__init__(title,link)
-        self.patience = 2
+        self.patience, self.kept = 2, start
         self.kind, self.place = "episode: "+title, start
 
     def pieces(self):
@@ -95,6 +95,9 @@ class Episode(radio.Radio):
                     yield part.to_ndarray().reshape(-1,2)
                 if frame.time is not None:
                     self.place = frame.time
+                    if self is _player and abs(self.place-self.kept)>20:  # In case the computer goes off.
+                        self.kept = self.place
+                        _save(self.place)
                 if self.done.is_set() and self.level<=.001:
                     return
         if not self.done.is_set():

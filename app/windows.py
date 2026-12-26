@@ -64,7 +64,7 @@ def request(text):
     if not m or re.fullmatch(r"(?:please |can you |could you |would you |just )*shut ?down[ .!?]*(?:please)?",text.lower().strip()):
         return None  # "Shut down" means the computer.
     name = re.sub(r"^(?:the|my|this|that) (?=\w)|(?<=\w) (?:app|application|window|windows|program)$","",(m[1] or "").strip()).strip()
-    if re.search(r"\b(?:tab|tabs|computer|pc|laptop|system|music|song|songs|sound|noise|eyes|door|lights?|everything|all)\b",name) or name=="up":
+    if re.match(r"(?:call(?! of)|friends?|enough|your|to)\b",name) or re.search(r"\b(?:tab|tabs|computer|pc|laptop|system|music|song|songs|sound|noise|eyes|door|lights?|everything|all)\b",name) or name=="up":
         return None
     return "" if name in _THIS or (m[1] or "") in _THIS else name
 

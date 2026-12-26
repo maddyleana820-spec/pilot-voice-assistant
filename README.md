@@ -23,6 +23,8 @@ Talk to a small robot on your desktop. It opens apps, plays music, writes emails
 |---|---|
 | **Control the computer** | "Open Spotify" · "Put Word on the left" · "Set volume to 30" · "Gaming mode" |
 | **Music and videos** | "Play Believer by Imagine Dragons" · "Next video" · "Skip ahead 30 seconds" |
+| **Radio, podcasts, books** | "Play jazz radio" · "Play the podcast Science Friday" · "Continue my book" |
+| **Out and about** | "Find a restaurant near me" · "When is the next train to Berlin?" · "How's the traffic?" |
 | **Your day** | "Brief me" · "Remind me at 5 PM to call Emma" · "Add milk to my shopping list" |
 | **Writing** | "Start dictation" · "Make this more polite" · "Translate this to Spanish" |
 | **Email** | "Anything important in my inbox?" · "Reply saying thanks" |
@@ -39,11 +41,14 @@ It also has:
 - **A voice with feelings.** It laughs, sighs and changes tone, and you can interrupt it at any time.
 - **Learning from mistakes.** Say "That's not what I said", and it remembers the right words.
 - **Accessibility settings.** Large text, high contrast, less movement, subtitles, and full use without a voice or a mouse.
-- **A desktop cat, nine small games and voice quizzes**, because why not.
+- **Chess by voice.** Say "knight to f3", and Pilot answers with its own move.
+- **A desktop cat, eleven small games and voice quizzes**, because why not.
 
 <p align="center">
   <img src="docs/images/talk.png" alt="The Talk page, with a text box and a place to correct what Pilot misheard" width="49%">
   <img src="docs/images/practice.png" alt="The Practice page, asking the user to read a sentence aloud" width="49%">
+  <img src="docs/images/today.png" alt="The Today page, with weather, calendar, to-do list, water and habits" width="49%">
+  <img src="docs/images/chess.png" alt="A chess game and a Solitaire game" width="49%">
   <img src="docs/images/tracker.png" alt="The Tracker page, with water, habits, focus time and spending" width="49%">
   <img src="docs/images/games.png" alt="The games 2048, Bricks, Four in a Row, Mines and Echo" width="49%">
 </p>
@@ -72,7 +77,7 @@ More detail, tuning and troubleshooting are in the [user guide](docs/USER-GUIDE.
 ## Privacy
 
 - Listening, thinking, speaking and looking at the screen all happen on your computer.
-- Pilot goes online only for things that need it, such as weather, news, looking up facts, videos and email you connect. Ask "What did you send online?" and it tells you which websites it contacted.
+- Pilot goes online only for things that need it, such as weather, news, radio, podcasts, looking up facts, videos and email you connect. Ask "What did you send online?" and it tells you which websites it contacted.
 - It asks before anything risky: sending email, shutting down, erasing data, or opening a website it hasn't opened before.
 - Settings, lists, memories and voice recordings are plain files in the `app` folder. They are listed in `.gitignore`, so they aren't committed by accident.
 
@@ -101,7 +106,7 @@ A small model trained on about 8,600 example sentences handles common requests s
 | Folder | What is in it |
 |---|---|
 | [`app`](app) | The program, its launchers and pictures. Start reading at `live.py` (the main loop) and `dialogue.py` (what a sentence means). |
-| [`tests`](tests) | 450 automatic tests. They need no microphone, models or internet. |
+| [`tests`](tests) | 550 automatic tests. They need no microphone, models or internet. |
 | [`docs`](docs) | The user guide, connecting accounts, and the older push-to-talk mode. |
 
 ## Limits

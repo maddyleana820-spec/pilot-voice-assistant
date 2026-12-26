@@ -1,6 +1,6 @@
 # Changelog
 
-## Coming next
+## 1.2.0 (26 December 2026)
 
 - A Today page: calendar, to-do list, reminders, water and habits at a glance
 - A Routines page: make, change, run and schedule your own, or start from six ready ones
@@ -18,7 +18,6 @@
 - A command said twice, such as "zoom in twice", and more words for tabs, full screen and browsing data
 - Wind, UV and weather for the weekend or the whole week
 - "Close everything except Chrome", always after a question
-
 - Requests in many more words: when a sentence isn't understood, Pilot tries it again in plainer words before it asks the language model. On 1,900 real spoken requests, twice as many now get a direct answer
 - Your words appear next to the robot while you're still talking (Settings, Listening; needs a graphics card)
 - The small language model learned 17 new kinds of requests from 470 more sentences

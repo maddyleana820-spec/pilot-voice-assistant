@@ -152,7 +152,7 @@ def request(t, key):
     if re.fullmatch(r"(?:give me |i need )?(?:a |another )?(?:journal|journaling|diary|writing) prompt|what should i write (?:about )?in my (?:diary|journal)",key):
         return "journal_prompt",()
     sites = "|".join(sorted(_SEARCH,key=len,reverse=True))
-    m = re.fullmatch(r"(?:search|look(?: up)?|check)(?: on| in)? (?P<a>"+sites+r") (?:for )?(?P<b>.{2,100})|(?:search|look|find)(?: for| up)? (?P<d>.{2,100}?) (?:on|in|at) (?P<c>"+sites+r")|(?P<e>google) (?P<f>(?!docs|sheets|maps|drive|calendar|images)[a-z0-9].{2,100})",key)
+    m = re.fullmatch(r"(?:search|look(?: up)?|check)(?: on| in)? (?P<a>"+sites+r") (?:for )?(?P<b>.{2,100})|(?:search|look|find)(?: for| up)? (?P<d>.{2,100}?) (?:on|in|at) (?P<c>"+sites+r")|(?P<e>google) (?P<f>(?!docs|sheets|maps|drive|calendar|images|(?:is|was|were|has|had|can|does|did|and|or|will|made|just)\b)[a-z0-9].{2,100})",key)
     if m:
         return "site_search",(m["a"] or m["c"] or m["e"],m["b"] or m["d"] or m["f"])
     m = re.fullmatch(r"uninstall (?:the |my )?(.{2,40})",key)
