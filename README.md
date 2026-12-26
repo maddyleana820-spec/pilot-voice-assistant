@@ -48,9 +48,10 @@ It also has:
   <img src="docs/images/talk.png" alt="The Talk page, with a text box and a place to correct what Pilot misheard" width="49%">
   <img src="docs/images/practice.png" alt="The Practice page, asking the user to read a sentence aloud" width="49%">
   <img src="docs/images/today.png" alt="The Today page, with weather, calendar, to-do list, water and habits" width="49%">
-  <img src="docs/images/chess.png" alt="A chess game and a Solitaire game" width="49%">
+  <img src="docs/images/media.png" alt="The Media page, with radio, podcasts, audiobooks and calm sounds" width="49%">
   <img src="docs/images/tracker.png" alt="The Tracker page, with water, habits, focus time and spending" width="49%">
   <img src="docs/images/games.png" alt="The games 2048, Bricks, Four in a Row, Mines and Echo" width="49%">
+  <img src="docs/images/chess.png" alt="A chess game and a Solitaire game" width="98%">
 </p>
 
 ## Install

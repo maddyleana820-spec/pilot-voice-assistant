@@ -58,7 +58,7 @@ QScrollBar:vertical {background:transparent; width:10px;}
 QScrollBar::handle:vertical {background:#2a3955; border-radius:5px; min-height:30px;}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {background:none; height:0;}
 """
-PAGES = ["Talk","Today","Routines","General","Accessibility","Voice","Listening","Practice","Robot","Privacy","Alerts","Email","Pet","Lists","Tracker","Memory","Speed","Help"]
+PAGES = ["Talk","Today","Media","Routines","General","Accessibility","Voice","Listening","Practice","Robot","Privacy","Alerts","Email","Pet","Lists","Tracker","Memory","Speed","Help"]
 EXAMPLES = [("Computer","Open Spotify · Close Chrome · Put Word on the left · Set volume to 30 · How much battery is left? · Gaming mode"),
             ("Your day","Brief me · What's the weather tomorrow? · Remind me at 5 PM to call Emma · Wake me up at 7 · Focus for 25 minutes"),
             ("Lists","Add milk and eggs to my shopping list · What's on my shopping list? · Remove milk from my shopping list"),
@@ -325,7 +325,7 @@ class Settings(Home,QWidget):
             QTimer.singleShot(0,new,lambda n=new,s=spot:n.verticalScrollBar().setValue(s))
 
     def turn(self, i):
-        if PAGES[i] in ("Today","Routines","Accessibility","Privacy","Listening","Practice","Lists","Memory","Speed","Email","Pet"):
+        if PAGES[i] in ("Today","Media","Routines","Accessibility","Privacy","Listening","Practice","Lists","Memory","Speed","Email","Pet"):
             self.rebuild([PAGES[i]])
         if PAGES[i]!="Practice":
             self.stop_practice()
@@ -340,6 +340,8 @@ class Settings(Home,QWidget):
 
     def tick(self):
         self.restyle()
+        if PAGES[self.side.currentRow()]=="Media":
+            self.media_tick()
         page = PAGES[self.pages.currentIndex()]
         if page=="Listening":
             self.meter.setValue(min(100,round((self.live.mic_level**.5)*230)))

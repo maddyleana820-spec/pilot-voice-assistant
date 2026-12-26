@@ -59,7 +59,7 @@ class RadioTests(unittest.TestCase):
 
     def test_while_it_plays(self):
         self.assertNotIn("radio",self.name("next"))
-        with patch("radio.playing",return_value="Some FM"):
+        with patch("calm.playing",return_value="radio: Some FM"):
             for said, wanted in {"stop":"radio_stop","pause":"radio_stop","quiet":"radio_stop","next station":"radio_next","change the channel":"radio_next","what station is this":"radio_name"}.items():
                 self.assertEqual(self.name(said),wanted,said)
             self.assertNotIn("radio",self.name("what time is it"))
@@ -102,6 +102,27 @@ class RadioTests(unittest.TestCase):
         with patch("radio.search",return_value=found), patch("radio._public",return_value=False), patch("radio.Radio") as started:
             radio.do_radio("jazz")
         started.assert_not_called()
+
+    def test_sleep_timer(self):
+        self.assertEqual(ask("play jazz radio for 20 minutes"),("extra",("radio",("jazz",1200))))
+        self.assertNotEqual(self.name("set a sleep timer for 30 minutes"),"sleep_timer")  # An ordinary timer, as nothing plays.
+        one = FakeRadio("One","http://a/1")
+        calm.start(one)
+        one.ready.wait(2)
+        for said, seconds in {"set a sleep timer for 30 minutes":1800,"stop the radio in 10 minutes":600,"stop playing in an hour":3600}.items():
+            self.assertEqual(ask(said),("extra",("sleep_timer",(seconds,))),said)
+        with patch("radio.threading.Timer") as timer:
+            self.assertEqual(radio.do_sleep_timer(600),"It will stop in 10 minutes.")
+            end = timer.call_args[0][1]
+        two = FakeRadio("Two","http://a/2")
+        calm.start(two)
+        end()
+        self.assertEqual(radio.playing(),"Two")  # It was meant for the first one.
+        with patch("radio.threading.Timer") as timer:
+            radio.do_sleep_timer(600)
+            timer.call_args[0][1]()
+        self.assertEqual(radio.playing(),"")
+        self.assertEqual(radio.do_sleep_timer(600),"Nothing is playing.")
 
     def test_softer_while_pilot_speaks(self):
         heard = []

@@ -1,4 +1,4 @@
-"""The Today and Routines pages of the Settings window, and the welcome for someone who starts Pilot for the first time."""
+"""The Today, Media and Routines pages of the Settings window, and the welcome for someone who starts Pilot for the first time."""
 from contextlib import closing
 from datetime import date, datetime
 import time
@@ -8,9 +8,13 @@ from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLineEdit, QMessageBox
 
 import agenda
 import briefing
+import errands
 import everyday
+import extras
 import learning
+import podcasts
 import prefs
+import radio
 import tracker
 
 # (what to say, steps). Every step is something Pilot understands; test_home.py checks that.
@@ -59,6 +63,11 @@ def make(phrase, wanted):
         return "Write one to eight steps, with commas between them."
     learning.teach(phrase,steps)
     return ""
+
+
+def on_air():
+    """What Pilot plays now: a station, an episode or a chapter. Otherwise ""."""
+    return radio.playing() or (podcasts._items[podcasts._at][0] if podcasts.playing() else "")
 
 
 class Home:
@@ -119,6 +128,50 @@ class Home:
             page.group("Birthdays")
             page.row(birthday,"")
         return page
+
+    def page_media(self):
+        from settings_window import Page, button
+        page = Page("Media","Radio, podcasts and books, without another app. You can also ask for them by voice.")
+        ask = self.live.ask
+        kept, now = prefs.get("listening"), on_air()
+        self.shown = now
+        page.group()
+        if now:
+            page.row(now,"Playing now",button("Next",lambda:ask("next station" if radio.playing() else "next episode")),button("Stop",lambda:ask("stop"),True))
+        elif kept.get("name"):
+            page.row("Continue "+str(kept["name"]),"From where you stopped",button("Continue",lambda:ask("continue my podcast"),True))
+        else:
+            page.row("Nothing is playing","")
+        self.wanted = {}
+        for name, about, before, example in (("Radio","Thousands of stations from a free list","play the station ","BBC Radio 4, or a town"),("Podcasts","The newest episode of any podcast","play the podcast ","Science Friday"),
+                                              ("Audiobooks","Older books that are free for everyone, read by volunteers","play the audiobook ","Treasure Island")):
+            page.group(name)
+            box = QLineEdit(placeholderText=example)
+            box.setAccessibleName(f"{name}: what to play")
+            box.setMaxLength(60)
+            go = lambda box=box,before=before:box.text().strip() and ask(before+box.text().strip())
+            box.returnPressed.connect(go)
+            self.wanted[name] = box
+            page.row(about,"")
+            line = QHBoxLayout()
+            line.setContentsMargins(0,0,0,12)
+            line.setSpacing(10)
+            line.addWidget(box,1)
+            line.addWidget(button("Play",go))
+            page.card.addLayout(line)
+            if name=="Radio":
+                page.row("By kind","",*[button(kind.capitalize(),lambda kind=kind:ask(f"play {kind} radio")) for kind in ("jazz","classical","pop","news","lounge")])
+        page.group("Calm sounds")
+        page.row("Made on this computer","",*[button(kind.capitalize(),lambda kind=kind:ask(f"play {kind} sounds")) for kind in ("rain","ocean","forest","fire")])
+        page.group("Songs you love")
+        songs = [song for _,_,song in extras.items(errands.FAVORITES)]
+        page.row(f"{len(songs)} song{'s' if len(songs)!=1 else ''}" if songs else "None yet",", ".join(songs[-4:]) if songs else "Say “I love this song” while it plays.",*([button("Play",lambda:ask("play my favorite songs"))] if songs else []))
+        return page
+
+    def media_tick(self):
+        """Show a new station or episode, unless something is being typed."""
+        if self.shown!=on_air() and not any(box.hasFocus() and box.text() for box in self.wanted.values()):
+            self.rebuild(["Media"])
 
     def page_routines(self):
         from settings_window import Combo, Page, button, hint

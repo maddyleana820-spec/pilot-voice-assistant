@@ -131,7 +131,31 @@ def _tune(first):
     return "None of those stations is on the air right now."
 
 
-def do_radio(what=""):
+def do_sleep_timer(seconds):
+    """Stop what plays now after a while. Something started later is left alone."""
+    import everyday
+    import podcasts
+    now = calm._player
+    if not calm.playing():
+        return "Nothing is playing."
+
+    def end():
+        if calm._player is now and calm.playing():
+            podcasts.do_listen_pause() if podcasts.playing() else calm.stop()
+    timer = threading.Timer(seconds,end)
+    timer.daemon = True
+    timer.start()
+    return f"It will stop in {everyday.duration(seconds)}."
+
+
+def do_radio(what="", seconds=0):
+    said = _radio(what)
+    if seconds and playing():
+        do_sleep_timer(seconds)
+    return said
+
+
+def _radio(what):
     global _found
     what = what or prefs.get("station")
     try:
@@ -173,6 +197,16 @@ _PLAY = r"(?:play|start|turn on|switch on|put on|listen to|i want to (?:listen t
 
 def request(key):
     """(name, details) for one of these requests, or None."""
+    import everyday
+    m = re.fullmatch(r"(?:(?:set|start) )?(?:a |the )?sleep timer (?:for|to|of) (.+)|(?:stop|turn off|pause|switch off)(?: (?:playing|it|this|that|the (?:radio|podcast|audio ?book|book|sound|sounds|rain|music)))? (?:in|after) (.+)",key)
+    seconds = everyday.take_duration(m[1] or m[2])[0] if m and calm.playing() else 0
+    if seconds:
+        return "sleep_timer",(seconds,)
+    m = re.fullmatch(r"(.*\b(?:radio|station|fm|radio \w+)) for (.+)",key)
+    seconds = everyday.take_duration(m[2])[0] if m else 0
+    if seconds:
+        found = request(m[1])
+        return ("radio",(*found[1],seconds)) if found and found[0]=="radio" else None
     if playing():
         if re.fullmatch(r"(?:stop|pause|turn (?:it|that) off|stop (?:it|playing|the music|that)|pause (?:it|the music)|enough|silence|quiet)",key):
             return "radio_stop",()

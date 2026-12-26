@@ -145,6 +145,39 @@ class PageTests(Base):
         w.drop_routine("study time")
         self.assertNotIn("Study time",words("Routines"))
 
+    def test_every_media_button_is_understood(self):
+        import errands
+        import extras
+        import prefs
+        from dialogue import Dialogue
+        from settings_window import PAGES
+        self.folder = self.base
+        with patch("pc._startup_link",lambda:self.base/"Pilot.lnk"):
+            w = self.window()
+        self.addCleanup(prefs.put,"listening",{})
+        prefs.put("listening",{"kind":"book","name":"Island","items":[["One","https://a/1"]],"at":0,"place":60})
+        extras.do_list_add(errands.FAVORITES,"Believer")
+        said = []
+        w.live.ask = said.append
+        w.rebuild(["Media"])
+        for name, box in w.wanted.items():
+            box.setText({"Radio":"BBC Radio 4","Podcasts":"Science Friday","Audiobooks":"Treasure Island"}[name])
+        for one in w.pages.widget(PAGES.index("Media")).findChildren(QPushButton):
+            one.click()
+        kinds = []
+        for text in said:
+            dialogue = Dialogue()
+            dialogue.wake = False
+            with patch("windows.windows",return_value=[]):
+                kind, what = dialogue.accept(text)
+            self.assertEqual(kind,"extra",text)
+            kinds.append(what[0])
+        self.assertEqual(kinds,["listen_on",*["radio"]*6,"podcast","audiobook",*["calm"]*4,"favorite"])
+        with patch("home.on_air",return_value="Some FM"):
+            w.wanted["Radio"].clear()
+            w.media_tick()
+            self.assertEqual(w.shown,"Some FM")
+
     def test_the_welcome_comes_once(self):
         self.app = QApplication.instance() or QApplication([])
         self.assertTrue(home.is_new())

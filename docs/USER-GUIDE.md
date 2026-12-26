@@ -14,6 +14,7 @@ Right-click the robot and choose **Settings…**, or say “Open your settings�
 - **Voice.** Which voice, tone, speaking speed, volume and quiet at night.
 - **Listening.** Which microphone and speakers, a live level bar, how easily you can interrupt, how long a pause ends your sentence, noise removal and **Only listen to me**. If a chosen device is unplugged, Pilot uses the Windows default.
 - **Robot.** Design, size, position, click through, subtitles and their text size.
+- **Media.** Radio, podcasts, audiobooks, calm sounds and the songs you love, without speaking.
 - **Privacy.** Internet, the websites Pilot contacted today, screen questions and learning about you.
 - **Alerts.** A spoken briefing at a time you choose, and a warning when the battery reaches 15 percent.
 - **Lists** and **Memory.** Everything on your lists, reminders, timers, facts and taught commands, each with a button to remove it.
@@ -137,7 +138,7 @@ The conversation notes and documents were inspired by [LobsterAI](https://github
 - **Clipboard history and screen time** are off until you turn them on under **Privacy**. The history is only in memory and skips password managers. Screen time notes which app was in front and for how long, never what you did there.
 - **Texts and words.** Select text and say "Make this uppercase", "Sort these lines" or "Turn this into bullet points". Ask for spellings, meanings, rhymes, or the word of the day.
 - **Out and about.** “Find a restaurant near me”, “When is the next train to Berlin?”, “Get me a taxi”, “Flights to Rome”, “What movies are playing?”, “Events near me”, “Apple stock price” or “How's the traffic?” Pilot opens the right page, which sends your words to that site. Booking, ordering and posting are always up to you.
-- **Radio.** “Play the radio”, “Play jazz radio”, “Play BBC Radio 4”, then “Next station”, “What station is this?” or “Stop”. The list of stations comes from radio-browser.info, a free directory. The station you play sees your internet address, as any website does.
+- **Radio.** “Play the radio”, “Play jazz radio”, “Play BBC Radio 4”, then “Next station”, “What station is this?” or “Stop”. “Play jazz radio for 20 minutes” or “Set a sleep timer for 30 minutes” stops it by itself. The list of stations comes from radio-browser.info, a free directory. The station you play sees your internet address, as any website does.
 - **Podcasts and audiobooks.** “Play the podcast Science Friday” or “Play the audiobook Treasure Island”. “Skip ahead 2 minutes”, “Previous episode”, “Next chapter”, “Stop”, and later “Continue my book” from the same place. Podcasts are found with Apple's public podcast list. Books are LibriVox recordings from the Internet Archive, so only older ones that are free for everyone.
 - **Your songs.** Say “I love this song” while it plays, then “Play my favorite songs” any time. They are kept as a list on this computer.
 - **Chess by voice.** While the chess board is open, say “knight to f3”, “e2 to e4” or “castle”. Pilot tells you its answer. Also “Give me a hint” and “Take that move back”.
