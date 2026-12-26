@@ -173,6 +173,30 @@ class TimelyTests(Base):
             else:
                 self.assertFalse([f for f in found if f.startswith(("what's the news","news about","how's the traffic","events"))],said)
 
+    def test_calendar_and_weather_wordings(self):
+        for said, wanted in {"my schedule":("events",("today",)),"do I have plans on Saturday":("events",("saturday",)),"which event is next":("event_next",()),"when am I free tomorrow":("events",("tomorrow",))}.items():
+            self.assertEqual(self.ask(said),("extra",wanted),said)
+        for said, day in {"is it going to freeze tonight":"today","what should I wear tomorrow":"tomorrow","is it a good day for a picnic":"today"}.items():
+            kind, what = self.ask(said)
+            self.assertEqual((kind,what[0],what[1]["day"]),("tool","weather",day),said)
+
+    def ask(self, said):
+        dialogue = Dialogue()
+        dialogue.wake = False
+        with patch("windows.windows",return_value=[]):
+            return dialogue.accept(said)
+
+    def test_questions_about_a_list(self):
+        extras.do_list_add("shopping","milk, two eggs and bread")
+        for said, wanted in {"Is milk on my shopping list?":"Yes, milk is on","Did I add eggs to the shopping list?":"Yes, two eggs is on","Is there any rice on my shopping list?":"No, rice isn't on","How many things are on my shopping list?":"There are 3 things",
+                             "What's the last thing on my shopping list?":"is bread","What's left on my shopping list?":"milk, two eggs and bread"}.items():
+            kind, what = self.ask(said)
+            self.assertEqual(kind,"extra",said)
+            self.assertIn(wanted,extras.run(what),said)
+        self.assertNotIn("list_has",str(self.ask("is there anything on my to do list")))
+        extras.do_list_clear("shopping")
+        self.assertEqual(extras.do_list_count("shopping"),"There are no things on your shopping list.")
+
 
 if __name__=="__main__":
     unittest.main()

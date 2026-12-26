@@ -45,6 +45,8 @@ def _day_in(key):
 
 def _weather(key):
     """Rain, coats and temperatures, for a day and a place."""
+    if re.fullmatch(r"(?:is it|will it|is it going to|will it be|is it going to be|is it a) (?:freez(?:e|ing)|storm(?:ing|y)?|thunder(?:ing)?|cloudy|foggy|chilly|nice|mild|good day (?:for|to go to) (?:the beach|the park|a walk|a picnic|a bike ride|a run))(?: (?:out|outside|overnight|right now|now|today|tonight|"+_DAY+r"))*|what should i wear(?: outside)?(?: (?:today|tonight|tomorrow))?|(?:do i need|should i (?:wear|take|bring)) (?:an? |my )?(?:hat|umbrella|coat|jacket|scarf|sweater|gloves)(?: (?:today|tonight|tomorrow|outside))*",key):
+        return ("weather "+("today" if re.search("tonight|overnight",key) else _day_in(key))).strip()
     m = re.search(r"\b(rain(?:ing|y|coat)?|umbrella|snow(?:ing)?|weather|forecast|temperature|climate|jacket|coat|sweater|gloves|scarf|boots|shorts|sun ?glasses|sunny|windy|chilly|freezing|(?:cold|warm|hot|nice) outside|like outside|outside like|(?<=the )(?:high|low)(?:est temperature)?(?= (?:be |for |of |in )?(?:today|tomorrow|this)))\b",key)
     if (not m or not re.match(_ASK,key) or len(key.split())<3 or _TWO.search(key) or re.search(r"\b(?:in|at) the (?!morning|afternoon|evening|next)\w+",key) or
             re.search(r"\b(?:cook\w*|bak\w+|fry\w*|eggs?|oven|kitchen|room|fridge|cpu|gpu|processor|audio|volume|typical\w*|usually|generally|often|activities|best|smell|diary|opinion|first|birthday|following|noise|sounds?|rid|chicken|turkey|i (?:love|hate|like))\b",key)):
@@ -82,6 +84,10 @@ def _at_clock(text):
 
 def _calendar(key):
     day = _day_in(key)
+    if re.fullmatch(r"(?:my |the |today )*(?:schedule|agenda|calendar)(?: (?:please|today|for today))*|do i have (?:any )?(?:plans|anything (?:on|planned|going on|happening)?)(?: for| on)? ?"+_DAY+r"(?: (?:at|around) .+)?|(?:which|what) days? (?:of )?(?:this|next) week (?:do i have plans|am i (?:busy|free))|when am i free(?: "+_DAY+r")?",key):
+        return f"what's on my calendar {day or ('next week' if 'next week' in key else 'this week' if 'week' in key else 'today')}"
+    if re.fullmatch(r"(?:what|which) (?:event|meeting|appointment)(?: of mine)? (?:is|comes) (?:up )?next|what comes next (?:on|in) my (?:calendar|schedule|day)",key):
+        return "when is my next event"
     if re.fullmatch(r"(?:am i|will i be|i'm i) (?:busy|free|available|booked)(?: .*)?|(?:is )?(?:there )?(?:anything|something|what's|what is) (?:happening|planned|scheduled|going on|coming up|booked) (?:for |on )?(?:me )?"+_DAY+r"|where am i supposed to be .+|how(?:'s| is) my (?:schedule|calendar|day)(?: .*)?",key) and not re.search(r"\bin (?:the world|my (?:city|town)|\w+ city)|\bnews\b|screen|media",key):
         return f"what's on my calendar {day or 'today'}"
     if re.match(_ASK,key) and not _TWO.search(key) and not _NOT_MINE.search(key) and re.search(r"\b(?:my|i|i'm|calendar|schedule|agenda|appointments?|meetings?)\b",key) and re.search(r"\b(?:appointments?|meetings?|events?|schedule|calendar|agenda)\b",key) and not re.match(r"(?:do|did) you|let (?!me\b)|find|tell (?!me\b)",key) and not re.search(r"\b(?:cancel|delete|remove|clear|get rid|add|create|current events|city|near|notes|mean|email|history|movie|set)\b",key):
@@ -109,6 +115,13 @@ def _calendar(key):
 
 
 def _lists(key):
+    m = re.fullmatch(r"(?:what(?:'s| is| do i have| have i got)?(?: still| left| remaining)+|is there (?:still )?anything(?: left)?|do i (?:still )?have anything(?: left)?)(?: (?:on|in)) (?:my |the )?([a-z]+(?: [a-z]+){0,2}) list|read (?:my |the )?([a-z]+(?: [a-z]+)?) list(?: back)?(?: to me)?(?: again)?",key)
+    if m and "play" not in key:
+        return f"what's on my {m[1] or m[2]} list"
+    if re.fullmatch(r"how many (?:tasks|to-?dos)(?: (?:do i (?:still )?have|are there|are|left|still|open|to do))*|do i have (?:any )?tasks(?: left| today)?",key):
+        return "what's on my to do list"
+    if re.fullmatch(r"(?:name|list|tell me) (?:all )?(?:of )?my lists",key):
+        return "what lists do i have"
     if re.fullmatch(r"(?:(?:show|read|tell|give)(?: me)?|what|what are|what's|which|do i have|i (?:need|want) to (?:see|hear)|i would like to hear|where is|where are|is there anything on|(?:can you )?tell me what)(?: out)?(?: any| all| of| my| the| all my| what)* ?(?:lists?|list i have)(?: do i have| i have| (?:are )?available| do you have| have i got| today| out loud)*",key):
         return "what lists do i have"
     m = (re.fullmatch(r"(?:what's|what is|what do i have|what have i got|tell me what's|tell me what is|tell me (?:the )?items (?:that are )?|read(?: me)?(?: out)?(?: the items)?|let me (?:see|hear)|show(?: me)?(?: what's)?|check|see|view|open|list)(?: (?:on|in))? (?:my |the )?((?!to-?do\b|to do\b|task\b|play\b|alarm\b|friend|contact|price|wine\b|guest\b)[a-z]+(?: [a-z]+)?) list",key))
@@ -278,6 +291,8 @@ def _post(key):
 
 
 def _remind(key):
+    if re.fullmatch(r"how many (?:pending |open |active )?reminders (?:do i have|are there|are set)(?: pending| left| set| today)*",key):
+        return "list my reminders"
     if re.fullmatch(r"(?:do i have|are there|what are|show me|tell me|give me|read|list|what)(?: any| all| my| the)*(?: active| current| upcoming)? reminders?(?: (?:do i have|are set|set|for .+|today|tomorrow|this week|i have))*|(?:tell|give) me (?:the )?(?:details of )?(?:my )?next reminder",key):
         return "list my reminders"
     if re.fullmatch(r"(?:give|show|read|tell)(?: me)? (?:my |the )?to-? ?do list(?: for (?:today|tomorrow|this week))?",key):

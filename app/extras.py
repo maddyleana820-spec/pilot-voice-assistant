@@ -226,6 +226,24 @@ def do_list_read(name):
     return f"Your {name} list is empty." if not found else f"On your {name} list: {_joined(found[:15])}"+(f", and {len(found)-15} more." if len(found)>15 else ".")
 
 
+def do_list_has(name, text):
+    """"Is milk on my shopping list?" Plurals count too."""
+    found = [item for _,_,item in items(name)]
+    one = text.casefold().rstrip("s")
+    match = next((i for i in found if i.casefold().rstrip("s")==one),None) or next((i for i in found if re.search(rf"\b{re.escape(one)}s?\b",i,re.I)),None)
+    return f"Yes, {match} is on your {name} list." if match else f"No, {text} isn't on your {name} list. Say, add {text} to my {name} list."
+
+
+def do_list_count(name):
+    count = len(items(name))
+    return f"There's {count} thing on your {name} list." if count==1 else f"There are {count or 'no'} things on your {name} list."
+
+
+def do_list_last(name):
+    found = items(name)
+    return f"The last thing on your {name} list is {found[-1][2]}." if found else f"Your {name} list is empty."
+
+
 def do_list_names():
     count = {}
     for _,name,_ in items():
@@ -487,6 +505,15 @@ def request(text):
     m = re.fullmatch(r"(?:remove|take|cross|delete) (.{1,80}?) (?:from|off|off of) "+name,key)
     if m:
         return "list_remove",(_list(m[2]),m[1])
+    m = re.fullmatch(r"(?:is there|are there|did i (?:already )?(?:add|put)|have i (?:already )?(?:added|put)|do i (?:already )?have|have i got|is|are)(?: any| an?| the)? (?!there\b|any\b)(.{2,40}?)(?: already)? (?:on|to|in) "+name,key)
+    if m and not re.search(r"\bto-? ?do list$",key) and m[1] not in ("anything","something","anything left","something left","stuff","things","much"):
+        return "list_has",(_list(m[2]),m[1])
+    m = re.fullmatch(r"how (?:many (?:things|items|entries)(?: (?:do i have|are|are there|are left|is|have i got))?|long is|much is)(?: still| left)*(?: (?:on|in))? "+name,key)
+    if m:
+        return "list_count",(_list(m[1]),)
+    m = re.fullmatch(r"(?:(?:what(?:'s| is| was)|tell me|read(?: me)?) )?the (?:last|latest|newest) (?:thing|item|entry)(?: (?:i (?:added|put)))? (?:on|to|in) "+name,key)
+    if m:
+        return "list_last",(_list(m[1]),)
     if key in ("what lists do i have","show my lists","what are my lists"):
         return "list_names",()
     m = re.fullmatch(r"start a new list(?: (.{2,30}))?",key)
