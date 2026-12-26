@@ -192,6 +192,25 @@ class TimelyTests(Base):
         self.assertEqual(self.ask("close call of duty"),("close","call of duty"))
         self.assertEqual(self.ask("google pizza near me")[0] in ("search","extra"),True)
 
+    def test_everyday_wordings(self):
+        for said, want in {"it's too loud":("auto",["volume down"]),"turn the radio down a bit":("auto",["volume down"]),"I can't hear you":("auto",["volume up"]),"skip this one":("auto",["next track"]),
+                           "make the screen less bright":("pc",("brightness","-")),"my laptop is so slow":("auto",["computer usage"]),"how much space is left on my computer":("auto",["storage status"]),
+                           "is my wifi working":("extra",("speed",())),"take a picture of my screen":("auto",["take screenshot"]),"can you be quiet for a while":("extra",("hush",(1800,))),
+                           "add eggs, bread and butter to the list":("extra",("list_add",("shopping","eggs, bread and butter"))),"take the eggs off the list":("extra",("list_remove",("shopping","eggs"))),
+                           "what did I spend this week":("extra",("spent",("this week",""))),"I just had lunch for 300 rupees":("extra",("spend",(300.0,"rupees","lunch","today"))),
+                           "what's 5 foot 7 in cm":("extra",("convert",(170.18,"cm"))),"play something for studying":("extra",("play",("study music","youtube")))}.items():
+            self.assertEqual(self.ask(said),want,said)
+        for said, want in {"stop the music":("extra",("player",("stop",))),"turn off the music":("extra",("player",("stop",))),"show me my desktop":("auto",["show desktop"]),"reopen the tab I closed":("auto",["reopen tab"]),
+                           "scroll down a bit":("auto",["scroll down"]),"paste it here":("auto",["paste"]),"tell me my day":("briefing",""),"I need to focus for half an hour":("extra",("focus",(30,))),
+                           "is my battery ok":("tool",("system_status",{})),"did I miss any reminders":("tool",("list_reminders",{}))}.items():
+            self.assertEqual(self.ask(said),want,said)
+        self.assertEqual(self.ask("tell me when it's 5")[1][1]["kind"],"alarm")
+        self.assertEqual(self.ask("find me a good pizza place")[0],"extra")
+        for said in ("stop the music and tell me a story about it","find me a good reason","tell me when it's over","sing something in the shower every day, that is my advice"):
+            self.assertEqual(self.ask(said)[0],"ask",said)
+        for said in ("I had surgery for 3 hours","I can't hear you when the train passes, what should I do","my friend's laptop is slow, which one should they buy","why is the music in cinemas too loud","I got married for love","I had a dog for 10 years"):
+            self.assertEqual(self.ask(said)[0],"ask",said)
+
     def test_loosely_worded_questions(self):
         for said, want in {"I'm hungry for lasagna, how is it made":("recipe",("lasagna",)),"how far away is Bangalore":("far",("bangalore","")),
                            "is it going to be dark by six":("sun",("sunset",)),"what time will it be light tomorrow":("sun",("sunrise",1))}.items():

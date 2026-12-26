@@ -18,6 +18,7 @@ $i=$s.GetPlaybackInfo();$l=$s.GetTimelineProperties();$at=$l.Position
 if([string]$i.PlaybackStatus -eq 'Playing'){$at=$at+([DateTimeOffset]::Now-$l.LastUpdatedTime)}
 $ok=$null
 switch('ACTION'){
+'stop'{if([string]$i.PlaybackStatus -ne 'Playing'){'{}';exit};$ok=Wait-Op ($s.TryPauseAsync()) ([bool])}
 'shuffle'{$ok=Wait-Op ($s.TryChangeShuffleActiveAsync($true)) ([bool])}
 'unshuffle'{$ok=Wait-Op ($s.TryChangeShuffleActiveAsync($false)) ([bool])}
 'repeat'{$ok=Wait-Op ($s.TryChangeAutoRepeatModeAsync($r::Track)) ([bool])}
@@ -28,7 +29,7 @@ switch('ACTION'){
 }
 @{ok=$ok;at=[int]$at.TotalSeconds;end=[int]$l.EndTime.TotalSeconds}|ConvertTo-Json -Compress
 '''
-_ACTIONS = {"shuffle":"Shuffling.","unshuffle":"Shuffle is off.","repeat":"I'll keep this one on repeat.","repeat_all":"I'll repeat the whole list.",
+_ACTIONS = {"stop":"Okay.","shuffle":"Shuffling.","unshuffle":"Shuffle is off.","repeat":"I'll keep this one on repeat.","repeat_all":"I'll repeat the whole list.",
             "unrepeat":"Repeat is off.","restart":"From the top.","jump":"","left":""}
 
 
@@ -59,7 +60,7 @@ def do_player(action, seconds=0):
     if action=="left":
         return f"{_length(info['end']-info['at'])} left.".capitalize() if info["end"]>info["at"] else "This player doesn't say how long it is."
     if not info.get("ok"):
-        what = {"shuffle":"shuffle","unshuffle":"change shuffle","restart":"start over","jump":"jump"}.get(action,"change repeat")
+        what = {"stop":"stop it","shuffle":"shuffle","unshuffle":"change shuffle","restart":"start over","jump":"jump"}.get(action,"change repeat")
         return f"This player doesn't let me {what}."
     return _ACTIONS[action] or f"{'Forward' if seconds>0 else 'Back'} {_length(abs(seconds))}."
 
@@ -67,7 +68,8 @@ def do_player(action, seconds=0):
 # Requests ------------------------------------------------------------------------------
 
 _IT = r"(?:the |this |that |my )?(?:song|track|music|video|songs|playlist|tune|album|podcast|episode|movie|film|it|this|that)"
-_PLAIN = (("unshuffle",r"(?:turn (?:off )?(?:the )?shuffl(?:e|ing)(?: off)?|stop shuffling|no shuffle|shuffle off|disable shuffle|don't shuffle)(?: "+_IT+")?"),
+_PLAIN = (("stop",r"(?:stop|turn off|switch off|shut off|kill|halt|cut)(?: playing)? (?:the |this |my |that )?(?:music|songs?|track|tune)|(?:music|song) (?:off|stop)|no more music"),
+          ("unshuffle",r"(?:turn (?:off )?(?:the )?shuffl(?:e|ing)(?: off)?|stop shuffling|no shuffle|shuffle off|disable shuffle|don't shuffle)(?: "+_IT+")?"),
           ("shuffle",r"(?:turn (?:on )?(?:the )?shuffle(?: on)?|shuffle|shuffle on|enable shuffle|mix up|put (?:on )?shuffle(?: on)?)(?: "+_IT+r")?|(?:put|play) "+_IT+r" (?:on|in) (?:shuffle|random order|a random order)"),
           ("unrepeat",r"(?:turn off (?:the )?(?:repeat|loop)|(?:turn (?:the )?)?(?:repeat|loop) off|stop (?:repeating|looping)|no repeat|don't repeat|disable repeat)(?: "+_IT+")?"),
           ("repeat_all",r"(?:repeat|loop) (?:the |my |this )?(?:whole |entire )?(?:playlist|album|list|queue)|repeat (?:all|everything)|repeat all songs"),

@@ -1,5 +1,10 @@
 # Changelog
 
+## Coming next
+
+- "Stop the music" only ever stops. Before, it could start a paused song
+- About 30 everyday wordings get a direct answer instead of waiting for the language model, such as "it's too loud", "my laptop is slow", "skip this one", "tell me my day" and "add eggs to the list"
+
 ## 1.2.0 (26 December 2026)
 
 - A Today page: calendar, to-do list, reminders, water and habits at a glance
