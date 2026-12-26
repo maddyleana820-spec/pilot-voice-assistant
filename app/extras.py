@@ -498,7 +498,7 @@ def request(text):
     m = re.fullmatch(r"(?:what's the |what is the |what )?time (?:is it |is it now |is it right now |right now |now )?in ([^\d]{2,50})",key)
     if m:
         return "time_in",(m[1],)
-    name = r"(?:my |the |our )?((?!the\b|my\b|our\b|me\b|to-?do\b|to do\b|task\b|reminder\b|play\b|voice\b|this\b|that\b|a\b)[a-z]+(?: [a-z]+)?) list"
+    name = r"(?:my |the |our )?((?!the\b|my\b|our\b|me\b|to-?do\b|to do\b|do\b|task\b|reminder\b|play\b|voice\b|this\b|that\b|a\b)[a-z]+(?: [a-z]+)?) list"
     m = re.fullmatch(r"(?:add|put) (.{1,200}) (?:to|on|onto) "+name,key)
     if m:
         return "list_add",(_list(m[2]),m[1])

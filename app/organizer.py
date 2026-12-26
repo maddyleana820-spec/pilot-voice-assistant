@@ -145,6 +145,7 @@ def request(text):
     if key in ("system status","check system status","battery status","check battery"):
         return "system_status",{}
     for pattern, name, arg in [
+        (r"(?:add|put) (.+?) (?:to|on|onto) (?:my |the |our )?(?:to-?do|to do|task)s?(?: list)?","add_task","title"),
         (r"(?:add (?:a )?task|new task|add to my list)[: ,]+(.+)","add_task","title"),
         (r"(?:take (?:a )?note|save (?:a )?note|remember this)[: ,]+(.+)","save_note","text"),
         (r"(?:find|search for|look for|where is) (?:a |my |the )?files? (?:named |called |containing )?(.+)","find_files","query")]:

@@ -1,5 +1,9 @@
 # Changelog
 
+## Coming next
+
+- "Add call the plumber to my to do list" makes a task, not a new list called "do"
+
 ## 1.2.1 (26 December 2026)
 
 - "Stop the music" only ever stops. Before, it could start a paused song
